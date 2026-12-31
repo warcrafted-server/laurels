@@ -95,9 +95,3 @@ function NS.Settings:List()
     return result
 end
 NS.Settings:Define({ key = "general.debug", type = "toggle", default = false, section = "general", label = "DEBUG", order = 1, hidden = true })
-local languages, labels = { "auto" }, { auto = "LANGUAGE_AUTO" }
-for _, locale in ipairs(NS.Locales.choices) do
-    languages[#languages + 1] = locale
-    labels[locale] = "LANGUAGE_" .. string.upper(locale)
-end
-NS.Settings:Define({ key = "general.language", type = "choice", default = "auto", values = languages, valueLabels = labels, section = "general", label = "LANGUAGE", order = 4 })

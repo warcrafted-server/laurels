@@ -23,6 +23,11 @@ end
 local function check(tabs, key)
     for _, tab in ipairs(tabs or {}) do tab:SetChecked(tab.key == key) end
 end
+local legacyTitle
+local function titleOf(frame)
+    local text = type(frame.GetTitleText) == "function" and frame:GetTitleText() or frame.TitleContainer and frame.TitleContainer.TitleText
+    return type(text) == "table" and text:GetText() or nil
+end
 local function place(owner, key)
     hidePages()
     active, shownIn = key, owner
@@ -57,6 +62,9 @@ end
 ---------------------------------------------------------------- ventana de Legado
 local function legacyOff()
     if shownIn == LegacySystemFrame then
+        -- Al ir a otra página de Legado, Blizzard ya ha puesto su título: solo se quita el nuestro.
+        local ours = PAGES[active].built
+        if legacyTitle and ours and titleOf(LegacySystemFrame) == ours.title then LegacySystemFrame:SetTitle(legacyTitle) end
         hidePages()
         shownIn = nil
     end
@@ -66,6 +74,7 @@ local function legacyOn(key)
     if window then window:Hide() end
     for _, page in ipairs(LegacySystemFrame.Pages or {}) do page:Hide() end
     for _, tab in ipairs(LegacySystemFrame.Tabs or {}) do tab:SetChecked(false) end
+    if shownIn ~= LegacySystemFrame then legacyTitle = titleOf(LegacySystemFrame) end
     place(LegacySystemFrame, key)
     check(legacyTabs, key)
 end
@@ -78,15 +87,17 @@ local function legacyBack()
 end
 local function attach()
     if legacyTabs or not LegacySystemFrame or type(LegacySystemFrame.SelectPage) ~= "function" then return end
-    local above = LegacySystemFrame.Tabs and LegacySystemFrame.Tabs[#LegacySystemFrame.Tabs]
-    if not above then return end
+    if not (LegacySystemFrame.Tabs and LegacySystemFrame.Tabs[1]) then return end
     legacyTabs = {}
-    for index, key in ipairs(ORDER) do
-        local tab = buildTab(LegacySystemFrame, key, legacyOn)
-        tab:SetPoint("TOPLEFT", above, "BOTTOMLEFT", 0, index == 1 and -14 or -2)
-        above, legacyTabs[index] = tab, tab
+    -- Abajo del todo, a la misma distancia del borde que la primera de Blizzard arriba: así caben las que añadan.
+    for index = #ORDER, 1, -1 do
+        local tab = buildTab(LegacySystemFrame, ORDER[index], legacyOn)
+        if index == #ORDER then tab:SetPoint("BOTTOMLEFT", LegacySystemFrame, "BOTTOMRIGHT", 0, 60)
+        else tab:SetPoint("BOTTOMLEFT", legacyTabs[index + 1], "TOPLEFT", 0, 2) end
+        legacyTabs[index] = tab
     end
     hooksecurefunc(LegacySystemFrame, "SelectPage", legacyOff)
+    LegacySystemFrame:HookScript("OnHide", function() if shownIn == LegacySystemFrame then legacyBack() end end)
 end
 
 ---------------------------------------------------------------- ventana propia

@@ -7,6 +7,8 @@ NS.Data.hiddenStatistics = {
     [15329] = true, [15330] = true, [15331] = true, [15332] = true, [15333] = true,
     [15334] = true, [15335] = true, [15578] = true, [19563] = true, [61515] = true,
     [63590] = true, [63592] = true, [63593] = true,
+    -- «Media de oro ganado al día»: el cliente devuelve el total, no la media.
+    [753] = true,
 }
 
 -- El cliente no las guarda: se cuentan desde que se instala el addon.

@@ -75,4 +75,79 @@ play(529, { { pvpStatID = 122, pvpStatValue = 4 }, { pvpStatID = 123, pvpStatVal
 assert(Count.Get("best:ab:assaults") == 4 and Count.Get("best:ab:assaults_and_defenses") == 2 and Count.Get("won:ab:minutes:6") == 1)
 play(489, { { pvpStatID = 44, pvpStatValue = 5 } }, ALLIANCE, 420)
 assert(Count.Get("best:ws:returns") == 5 and Count.Get("won:ws:minutes:7") == 0, "han de ser menos de 7 minutos")
+-- Skyborne: la víctima es siempre del otro bando, con el número de raza de ese bando.
+local who, kills, scores, carrying = "Alliance", 50, nil, nil
+mock.client({
+    UnitFactionGroup = function() return who end,
+    GetPlayerInfoByGUID = function() return nil, "WARRIOR", nil, "Skyborne" end,
+    GetPVPLifetimeStats = function() return kills end,
+    C_UnitAuras = { GetPlayerAuraBySpellID = function() return carrying end },
+    C_UIWidgetManager = {
+        GetTopCenterWidgetSetID = function() return 1 end,
+        GetAllWidgetsBySetID = function() return scores and { { widgetID = 1, widgetType = 0 }, { widgetID = 2, widgetType = 0 } } or {} end,
+        GetIconAndTextWidgetVisualizationInfo = function(id) return { text = scores[id] .. "/3", orderIndex = id } end,
+    },
+})
+Battle.KillingBlow("Player-1-0002")
+who = "Horde"
+Battle.KillingBlow("Player-1-0002")
+who = "Alliance"
+assert(Count.Get("hitrace:96") == 1 and Count.Get("hitrace:95") == 1 and Count.Get("hitclass:1") == 2)
+
+-- Tres capturas sin morir: la última llega con la partida ya acabada.
+instance, duration, scores = 489, 0, { 0, 0 }
+mock.event("PLAYER_ENTERING_WORLD")
+mock.pass(3)
+for capture = 1, 3 do
+    carrying = {}
+    mock.event("UNIT_AURA", "player")
+    mock.pass(30)
+    carrying, scores = nil, { capture, 0 }
+    if capture == 3 then
+        info = { name = "Jugador", faction = ALLIANCE, killingBlows = 0, deaths = 0, stats = {} }
+        mock.event("PVP_MATCH_COMPLETE", ALLIANCE, 600)
+    end
+    mock.event("UNIT_AURA", "player")
+    mock.pass(3)
+end
+assert(Count.Get("best:ws:deathlesscaps") == 3, Count.Get("best:ws:deathlesscaps"))
+assert(Count.Get("fastcapture") == 1 and Count.Get("won:ws:shutout") == 1)
+
+-- Recargar con la partida terminada no la vuelve a contar.
+duration = 600
+mock.event("PLAYER_ENTERING_WORLD", false, true)
+assert(Battle.Current().done)
+mock.event("PVP_MATCH_COMPLETE", ALLIANCE, 600)
+mock.pass(3)
+assert(Count.Get("won:ws:shutout") == 1)
+
+-- Marcador que no se puede leer: no se inventa una captura.
+instance, info = 0, nil
+mock.event("PLAYER_ENTERING_WORLD")
+instance, duration, scores = 489, 0, nil
+mock.event("PLAYER_ENTERING_WORLD")
+carrying = {}
+mock.event("UNIT_AURA", "player")
+mock.pass(5)
+carrying = nil
+mock.event("UNIT_AURA", "player")
+mock.pass(3)
+assert(not Battle.Current().caps)
+
+-- Muertes con honor: el primer total y los saltos grandes no son muertes nuevas.
+instance, duration = 30, 0
+mock.client({ C_Map = { GetBestMapForUnit = function() return nil end } })
+mock.event("PLAYER_ENTERING_WORLD")
+NS.World.InArea = function(area) return area == 3057 end
+kills = 90
+mock.event("PLAYER_PVP_KILLS_CHANGED")
+assert(not Battle.Current().quarry)
+NS.Read.ready = false
+kills = 92
+mock.event("PLAYER_PVP_KILLS_CHANGED")
+assert(not Battle.Current().quarry)
+NS.Read.ready = true
+kills = 95
+mock.event("PLAYER_PVP_KILLS_CHANGED")
+assert(Battle.Current().quarry == 3)
 mock.clean()

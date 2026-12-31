@@ -93,7 +93,9 @@ assert(mock.options.boxes.Laurels_alerts and mock.options.boxes.Laurels_minimap 
 
 -- Dentro de la ventana de Legado: se quita su página y se le devuelve al volver.
 local legacy = CreateFrame("Frame", nil, UIParent)
+legacy.titleValue = "Recompensas"
 legacy.SetTitle = function(self, text) self.titleValue = text end
+legacy.GetTitleText = function(self) return { GetText = function() return self.titleValue end } end
 legacy.Pages, legacy.Tabs, legacy.currentPage = {}, {}, 1
 for index = 1, 2 do
     legacy.Pages[index] = CreateFrame("Frame", nil, legacy)
@@ -109,10 +111,15 @@ mock.event("ADDON_LOADED", "Blizzard_LegacySystem")
 local tabs = {}
 for index = before + 1, #mock.frames do if mock.frames[index].key then tabs[#tabs + 1] = mock.frames[index] end end
 assert(#tabs == 2, #tabs)
+table.sort(tabs, function(a) return a.key == "achievements" end)
+-- Estadísticas, abajo del todo; Logros, encima de ella.
+assert(tabs[2].point[1] == "BOTTOMLEFT" and tabs[2].point[3] == "BOTTOMRIGHT" and tabs[2].point[5] == 60)
+assert(tabs[1].point[2] == tabs[2] and tabs[1].point[3] == "TOPLEFT")
 tabs[1].mouseUp(tabs[1], "LeftButton", true)
 assert(legacy.titleValue == NS.L.ACHIEVEMENTS and not legacy.Pages[1]:IsShown())
 assert(Page.Get():GetParent() == legacy and Page.Get():IsShown())
 legacy:SelectPage(2)
 assert(legacy.Pages[2]:IsShown() and not Page.Get():IsShown())
+assert(legacy.titleValue == "Recompensas")
 mock.event("ADDON_LOADED", "Blizzard_LegacySystem")
 mock.clean()

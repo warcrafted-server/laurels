@@ -40,6 +40,15 @@ function CreateFrame(frameType, name, parent, template)
     function frame:EnableMouse(value) self.mouseEnabled = value end
     function frame:StartMoving() self.moving = true end
     function frame:StopMovingOrSizing() self.moving = false end
+    function frame:ClearFocus() self.focused = false end
+    function frame:CreateAnimationGroup()
+        local group = { plays = 0 }
+        function group:CreateAnimation() return { SetFromAlpha = function() end, SetToAlpha = function() end, SetDuration = function() end } end
+        function group:SetToFinalAlpha() end
+        function group:Play() self.plays = self.plays + 1 end
+        function group:Stop() end
+        return group
+    end
     function frame:SetText(value) self.text = value end
     function frame:GetText() return self.text end
     function frame:SetChecked(value) self.checked = value end

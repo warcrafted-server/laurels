@@ -1,8 +1,8 @@
 # TODO
 
-## Antes de publicar la 0.1.0
+## Con la 0.1.0
 
-- [ ] Comprobarla en el juego (`docs/COMPROBACIONES.md`), con LuaGuard activo y sin errores.
+- [ ] Comprobar en el juego lo que falta de `docs/COMPROBACIONES.md`, con LuaGuard activo.
 - [ ] Capturas (`docs/img/laurels-0.1.0-{logros,categoria,estadisticas,aviso}.png`) y láminas de la galería.
 - [ ] Pegar en CurseForge el texto entero de `LICENSE` (ahora hay un enlace).
 - [ ] Página en la web de los addons.
@@ -12,6 +12,10 @@
 - [ ] Resto de idiomas del juego.
 - [ ] Mazmorras propias de WoW Forever e islas de la Lanza Negra.
 - [ ] Vista de todos los personajes de la cuenta.
+- [ ] Media de oro ganado al día: el cliente da el total en lugar de la media. Está oculta hasta poder calcularla.
+- [ ] «Casi conseguidos» en el resumen, contador de resultados al buscar y mayús + clic para enlazar un logro en el chat.
+- [ ] Nombres de los ocho caramelos de «¡Sé mío!», para saber cuál falta.
+- [ ] La búsqueda no hace caso del filtro: avisarlo o ignorarlo mientras se busca.
 
 ## Descartado
 

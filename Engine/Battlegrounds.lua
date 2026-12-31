@@ -80,6 +80,12 @@ local function teamScores()
     return { [ALLIANCE] = list[1][1], [HORDE] = list[2][1] }
 end
 
+local function readScore()
+    local score = teamScores()
+    if not score then return end
+    match.score = { mine = score[match.side], theirs = score[enemy(match.side)] }
+    match.behind = math.max(match.behind or 0, match.score.theirs - match.score.mine)
+end
 local function watch()
     if not match or match.done then return end
     match.seen = math.max(match.seen or 0, safe(call(api("C_PvP", "GetActiveMatchDuration"))) or 0)
@@ -88,11 +94,7 @@ local function watch()
         for id in pairs(pois()) do if BASES[id] == match.side then held = held + 1 end end
         match.held = held
     end
-    local score = teamScores()
-    if score then
-        match.score = { mine = score[match.side], theirs = score[enemy(match.side)] }
-        match.behind = math.max(match.behind or 0, match.score.theirs - match.score.mine)
-    end
+    readScore()
 end
 
 -- Alterac perfecto: ninguna torre propia caída, las cuatro contrarias destruidas o tomadas y el capitán vivo.
@@ -220,14 +222,17 @@ end
 local function killsChanged()
     local total = safe(call(GetPVPLifetimeStats))
     if not total then return end
-    -- Un salto grande es el cliente cargando el total, no muertes nuevas.
-    if lifetime and total > lifetime and total - lifetime <= 10 then honorKills(total - lifetime) end
+    -- Un salto grande, o uno antes de tener los datos, es el cliente cargando el total, no muertes nuevas.
+    if Read.ready and lifetime and total > lifetime and total - lifetime <= 10 then honorKills(total - lifetime) end
     lifetime = total
 end
 
 function Battle.KillingBlow(guid)
     local _, class, _, race = call(GetPlayerInfoByGUID, guid)
-    class, race = CLASSES[safe(class)], RACES[safe(race)]
+    class, race = safe(class), safe(race)
+    class = class and CLASSES[class]
+    -- Los Skyborne son de los dos bandos, con un número cada uno: la víctima es del contrario.
+    if race == "Skyborne" then race = Read.Faction() == "Alliance" and 96 or 95 else race = race and RACES[race] end
     if class then Count.Add("hitclass:" .. class) end
     if race then Count.Add("hitrace:" .. race) end
     if not match then return end
@@ -252,12 +257,10 @@ function Battle.Died()
 end
 
 local function auraOf(unit, spell)
-    for _, filter in ipairs({ "HELPFUL", "HARMFUL" }) do
-        for index = 1, 40 do
-            local aura = call(api("C_UnitAuras", "GetAuraDataByIndex"), unit, index, filter)
-            if type(aura) ~= "table" then break end
-            if safe(aura.spellId) == spell then return true end
-        end
+    for index = 1, 40 do
+        local aura = call(api("C_UnitAuras", "GetAuraDataByIndex"), unit, index, "HELPFUL")
+        if type(aura) ~= "table" then break end
+        if safe(aura.spellId) == spell then return true end
     end
     return false
 end
@@ -276,18 +279,19 @@ local function findCarrier()
     end
 end
 local function ownFlag()
-    if not match or match.kind ~= "ws" or match.done then return end
+    -- La tercera captura acaba la partida: se sigue mirando la bandera que ya se llevaba.
+    if not match or match.kind ~= "ws" then return end
     local carrying = call(api("C_UnitAuras", "GetPlayerAuraBySpellID"), CARRIES[match.side]) ~= nil
-    if carrying and not match.flagAt then
+    if carrying and not match.flagAt and not match.done then
         watch()
-        match.flagAt, match.flagScore = GetTime(), match.score and match.score.mine or 0
+        match.flagAt, match.flagScore = GetTime(), match.score and match.score.mine
     elseif not carrying and match.flagAt then
         local current, took, before = match, GetTime() - match.flagAt, match.flagScore
         match.flagAt = nil
         C_Timer.After(1.5, function()
             if match ~= current then return end
-            watch()
-            if not match.score or match.score.mine <= before then return end
+            readScore()
+            if not before or not match.score or match.score.mine <= before then return end
             match.caps = (match.caps or 0) + 1
             Count.Best("best:ws:deathlesscaps", match.caps)
             if took < 75 then Count.Best("fastcapture", 1) end
@@ -304,7 +308,7 @@ local function tick(mine)
     if match.beat % 5 == 1 then watch() end
     C_Timer.After(1, function() tick(mine) end)
 end
-local function entered()
+local function entered(_, _, reloading)
     serial = serial + 1
     lifetime = nil
     local _, instance = World.Instance()
@@ -315,9 +319,12 @@ local function entered()
         return
     end
     local duration = safe(call(api("C_PvP", "GetActiveMatchDuration"))) or 0
-    -- Tras un /reload se sigue con la misma partida.
+    -- Tras un /reload o al volver a entrar se sigue con la misma partida, si no es otra nueva del mismo campo.
     local saved = LaurelsCharDB.match
-    if saved and saved.kind == kind and duration >= (saved.seen or 0) and time() - (saved.at or 0) < 7200 then
+    local over = safe(call(api("C_PvP", "IsMatchComplete")))
+    local same = saved and saved.kind == kind and time() - (saved.at or 0) < 7200
+        and (reloading or duration >= (saved.seen or 0) and (not saved.done or over ~= false))
+    if same then
         match = saved
         match.flagAt = nil
     else
@@ -333,4 +340,5 @@ function Battle.Current() return match end
 NS.Events:On("PLAYER_ENTERING_WORLD", entered)
 NS.Events:On("PVP_MATCH_COMPLETE", completed)
 NS.Events:On("PLAYER_PVP_KILLS_CHANGED", killsChanged)
+NS.Events:On("PLAYER_TARGET_CHANGED", function() if match and match.kind == "ws" and not match.done then findCarrier() end end)
 NS.Events:On("UNIT_AURA", function(_, unit) if unit == "player" then ownFlag() end end)

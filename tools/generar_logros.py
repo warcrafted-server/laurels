@@ -327,7 +327,7 @@ class Generador:
         if que == "varita":
             limpio = lambda t: re.sub(r"^Transformed by Hallowed Wand - |^Transformado en | por la varita de Halloween$", "", t)
             orden = {"Pirate": 20397, "Ninja": 20398, "Leper Gnome": 20399, "Skeleton": 20411, "Wisp": 20414,
-                     "Bat": 20409, "Ghost": 20410}
+                     "Bat": 20410, "Ghost": 20409}
             salida = []
             for en, es in textos.items():
                 es, en = limpio(es), limpio(en)

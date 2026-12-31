@@ -17,17 +17,9 @@ assert(not NS.Settings:Set("test.amount", 6))
 
 -- Orden por sección y orden. Si añades ajustes al kit, añádelos aquí.
 local listed = NS.Settings:List()
-local expected = { "general.debug", "general.minimap", "alerts.show", "general.language", "test.amount", "test.choice" }
+local expected = { "general.debug", "general.minimap", "alerts.show", "test.amount", "test.choice" }
 assert(#listed == #expected, #listed)
 for index, key in ipairs(expected) do assert(listed[index].key == key, key) end
-
--- El selector de idioma ofrece «auto» y todos los idiomas con textos propios.
-local language = NS.Settings.definitions["general.language"]
-assert(language.values[1] == "auto" and #language.values == 1 + #NS.Locales.choices)
-for _, locale in ipairs(NS.Locales.choices) do
-    assert(NS.L["_" .. locale], locale)
-    assert(language.valueLabels[locale] == "LANGUAGE_" .. string.upper(locale))
-end
 
 mock.event("ADDON_LOADED", "Laurels")
 assert(LaurelsDB.settings.test.choice == "b")

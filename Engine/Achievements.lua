@@ -5,13 +5,17 @@ local Achievements, Read, Rules = NS.Achievements, NS.Read, NS.Rules
 local BATCH = 60
 
 local list = NS.Data.achievements
-local byType, previous = {}, {}
+local byType, byCount, previous = {}, {}, {}
 for order, entry in ipairs(list) do
     Achievements.byId[entry[1]] = entry
     entry.order = order
     for _, rule in ipairs(entry[9]) do
         byType[rule[1]] = byType[rule[1]] or {}
         byType[rule[1]][entry] = true
+        if rule[1] == "count" then
+            byCount[rule[2]] = byCount[rule[2]] or {}
+            byCount[rule[2]][entry] = true
+        end
     end
 end
 for _, entry in ipairs(list) do
@@ -107,7 +111,7 @@ function Achievements.OnChange(fn) Achievements.listeners[#Achievements.listener
 function Achievements.OnEarned(fn) Achievements.earnedListeners[#Achievements.earnedListeners + 1] = fn end
 
 ---------------------------------------------------------------- comprobación
-local queue, queued, running, silent = {}, {}, false, 0
+local queue, queued, running = {}, {}, false
 local function push(entry)
     if queued[entry] or Achievements.EarnedAt(entry[1]) or not Achievements.Mine(entry) then return end
     queued[entry] = true
@@ -118,7 +122,7 @@ local function award(entry)
     -- Lo que ya se cumplía al instalar el addon, o al llegar un logro nuevo, no tiene fecha ni aviso.
     local before = not LaurelsCharDB.settled or not LaurelsCharDB.known[id]
     LaurelsCharDB.earned[id] = before and 0 or time()
-    if before then silent = silent + 1 else
+    if before then LaurelsCharDB.silent = (LaurelsCharDB.silent or 0) + 1 else
         for _, fn in ipairs(Achievements.earnedListeners) do fn(entry) end
     end
     Achievements.Mark("ach")
@@ -126,9 +130,8 @@ end
 local function step()
     if not Read.ready then running = false return end
     Read.Begin()
-    Read.NoteCharacter()
     for _ = 1, BATCH do
-        local entry = table.remove(queue)
+        local entry = table.remove(queue, 1)
         if not entry then break end
         queued[entry] = nil
         local _, _, _, done = Achievements.Progress(entry)
@@ -141,9 +144,9 @@ local function step()
         Achievements.settling = nil
         LaurelsCharDB.settled = true
     end
-    if silent > 0 and LaurelsCharDB.settled then
-        NS.Say(NS.L.ALREADY_EARNED:format(silent))
-        silent = 0
+    if LaurelsCharDB.silent and LaurelsCharDB.settled then
+        NS.Say(NS.L.ALREADY_EARNED:format(LaurelsCharDB.silent))
+        LaurelsCharDB.silent = nil
     end
     for _, fn in ipairs(Achievements.listeners) do fn() end
 end
@@ -153,7 +156,10 @@ function Achievements.Mark(...)
     end
     if Read.ready and not running then
         running = true
-        C_Timer.After(1, step)
+        C_Timer.After(1, function()
+            if Read.ready then Read.NoteCharacter() end
+            step()
+        end)
     end
 end
 local function markAll()
@@ -181,7 +187,9 @@ local function on(event, ...)
 end
 on("PLAYER_LEVEL_UP", "level", "maxclasses", "maxfaction")
 on("ACHIEVEMENT_EARNED", "zone", "stat")
-on("CRITERIA_UPDATE", "stat", "gold", "zone", "boss")
+on("CRITERIA_UPDATE", "stat", "gold", "boss")
+on("ZONE_CHANGED", "zone")
+on("ZONE_CHANGED_NEW_AREA", "zone")
 on("UPDATE_FACTION", "faction", "exalted")
 on("SKILL_LINES_CHANGED", "skill", "primary", "weapons")
 on("QUEST_TURNED_IN", "quest", "questcount")
@@ -191,11 +199,11 @@ on("NEW_MOUNT_ADDED", "mount", "mounts")
 on("COMPANION_LEARNED", "mount", "mounts")
 on("SPELLS_CHANGED", "spell")
 on("KNOWN_TITLES_UPDATE", "title")
-on("PLAYERBANKSLOTS_CHANGED", "banktabs", "item")
+on("PLAYERBANKSLOTS_CHANGED", "banktabs", "item", "tabards")
 on("BANK_TABS_CHANGED", "banktabs")
-on("BANKFRAME_OPENED", "banktabs", "item")
+on("BANKFRAME_OPENED", "banktabs", "item", "tabards")
 NS.Count.OnChange(function(key)
     if not started then return end
-    Achievements.Mark("count")
-    if key:sub(1, 5) == "boss:" then Achievements.Mark("boss") end
+    for entry in pairs(byCount[key] or {}) do push(entry) end
+    if key:sub(1, 5) == "boss:" then Achievements.Mark("boss") else Achievements.Mark() end
 end)

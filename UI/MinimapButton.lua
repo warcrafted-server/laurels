@@ -121,7 +121,7 @@ local function createButton()
     highlight:SetPoint("TOPLEFT", button, "TOPLEFT", 0, 0)
     button:SetScript("OnEnter", NS.Log:Wrap("Minimap:Tooltip", tooltip))
     button:SetScript("OnLeave", function()
-        if GameTooltip and not inCombat() then
+        if GameTooltip then
             GameTooltip:Hide()
         end
     end)

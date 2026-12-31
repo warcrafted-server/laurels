@@ -14,14 +14,3 @@ for _, locale in ipairs(NS.Locales.all) do
         assert(loaded.L._active[key] ~= nil and loaded.L._active[key] ~= "", locale .. " " .. key)
     end
 end
-
--- Un idioma elegido en los ajustes manda sobre el del cliente.
-GetLocale = function() return "enUS" end
-local chosen = mock.loadAddon("Laurels")
-mock.event("ADDON_LOADED", "Laurels")
-assert(chosen.Settings:Set("general.language", "esES"))
-chosen.SetLocale()
-assert(chosen.L._active == chosen.L._esES and chosen.L.ACHIEVEMENTS == "Logros")
-assert(chosen.Settings:Set("general.language", "auto"))
-chosen.SetLocale()
-assert(chosen.L._active == chosen.L._enUS)

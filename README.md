@@ -29,7 +29,7 @@ Para trabajar con el código, mira [docs/DESARROLLO.md](docs/DESARROLLO.md).
 
 ## Opciones
 
-Esc → Opciones → AddOns → Laurels: botón del minimapa, avisos de logros, idioma y «Lo que viene».
+Esc → Opciones → AddOns → Laurels: botón del minimapa, avisos de logros y «Lo que viene».
 
 ## Idiomas
 

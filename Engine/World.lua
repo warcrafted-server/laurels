@@ -7,16 +7,22 @@ local safe, call, api = Read.Safe, Read.Call, Read.Api
 local HEARTHSTONE, LOVE_FOOL, WHELP, BOBBER = 8690, 16111, 10161, 35591
 local ORPHAN_CALLS = { [23012] = true, [23013] = true }
 local WINTER_HATS, FRUITCAKE = { 21524, 21525 }, 25990
-local SLOW_FALLS = { 130, 1706 }
+local SLOW_FALLS = {
+    130, 1706, 10729, 12438, 16593, 17168, 23010, 24742, 24927, 27986, 461329, 466270, 1251394, 1259416, 1271020,
+    1285839, 1292399, 1308663,
+}
 local ROSE_PETALS = 27571
 -- Hechizo → objeto que se usa.
 local ITEM_SPELLS = {
     [27662] = 22200, [27720] = 22236, [27723] = 22237, [27721] = 22238, [27722] = 22239,
-    [24717] = 20397, [24718] = 20398, [24719] = 20399, [24737] = 20409, [24733] = 20410,
-    [24724] = 20411, [24741] = 20414,
 }
 -- Estos caramelos no lanzan ningún hechizo: solo se ven al pulsar el objeto.
 local SILENT_ITEMS = { [21816] = true, [21817] = true, [21818] = true, [21819] = true, [21820] = true, [21821] = true, [21822] = true, [21823] = true }
+-- Varitas de Halloween: las usa otro sobre ti, así que se reconoce el disfraz, distinto para cada sexo.
+local COSTUMES = {
+    [20397] = { 24708, 24709 }, [20398] = { 24710, 24711 }, [20399] = { 24712, 24713 }, [20409] = { 24735, 24736 },
+    [20410] = { 24732 }, [20411] = { 24723 }, [20414] = { 24740 },
+}
 local TARGET_SPELLS = { [21343] = 17202, [26004] = 21519 }
 local BURSTS = { [26327] = { "useburst:21576:25", 25 }, [25822] = { "useburst:21747:30", 30 } }
 local CRAFTS = { [21143] = 17197, [21144] = 17198 }
@@ -132,18 +138,35 @@ local function cast(_, unit, _, spellID)
     end
 end
 
+local function costume(_, unit)
+    if unit ~= "player" then return end
+    for item, spells in pairs(COSTUMES) do
+        if Count.Get("use:" .. item) == 0 then
+            for _, spell in ipairs(spells) do
+                if call(api("C_UnitAuras", "GetPlayerAuraBySpellID"), spell) then Count.Best("use:" .. item, 1) end
+            end
+        end
+    end
+end
+
 ---------------------------------------------------------------- emociones
 local PITY_PLACES = {
     { "pity:ring", area = 1741 }, { "pity:ring", area = 2177 }, { "pity:smith", area = 3421 },
     { "pity:stratholme", instance = 329 }, { "pity:naxxramas", instance = 533 },
 }
+local huggedAt
 local function emote(token, unit)
     token = safe(token)
     if type(token) ~= "string" then return end
     token = token:upper()
     unit = type(unit) == "string" and safe(call(UnitExists, unit)) and unit or "target"
     if token == "HUG" then
-        if safe(call(UnitIsPlayer, unit)) and safe(call(UnitIsDead, unit)) and safe(call(UnitIsEnemy, "player", unit)) then Count.Add("hug") end
+        -- El cliente puede pasar por los dos enganches con un solo abrazo.
+        if huggedAt == GetTime() then return end
+        if safe(call(UnitIsPlayer, unit)) and safe(call(UnitIsDead, unit)) and safe(call(UnitIsEnemy, "player", unit)) then
+            huggedAt = GetTime()
+            Count.Add("hug")
+        end
         return
     end
     if token ~= "LOVE" and token ~= "PITY" then return end
@@ -171,6 +194,7 @@ local function killed(guid)
     if not key and npc ~= WHELP then return end
     local now = GetTime()
     if dead[guid] and now - dead[guid] < 60 then return end
+    for other, when in pairs(dead) do if now - when >= 60 then dead[other] = nil end end
     dead[guid] = now
     if key then Count.Add("kill:" .. key) end
     if npc == WHELP then
@@ -214,7 +238,7 @@ end
 ---------------------------------------------------------------- caídas
 -- Yardas de caída por el tiempo en el aire; un salto primero sube y resta altura.
 local GRAVITY, JUMP, TOP_SPEED = 19.29, 7.96, 60.15
-local falling, jumped, slowed = nil, -10, false
+local falling, jumped, slowed, lastTick = nil, -10, false, 0
 function World.FallHeight(seconds, fromJump)
     local start = fromJump and JUMP or 0
     local toTop = (TOP_SPEED + start) / GRAVITY
@@ -222,7 +246,11 @@ function World.FallHeight(seconds, fromJump)
     return GRAVITY * time1 * time1 / 2 - start * time1 + math.max(seconds - toTop, 0) * TOP_SPEED
 end
 local function watchFall()
+    if Count.Get("fall") > 0 then return end
     local now = GetTime()
+    -- Tras una pantalla de carga o un tirón no se sabe cuánto se ha caído de verdad.
+    if now - lastTick > 0.5 then falling = nil end
+    lastTick = now
     if safe(call(IsFalling)) then
         if not falling then falling, slowed = now, false end
         for _, spell in ipairs(SLOW_FALLS) do
@@ -287,7 +315,8 @@ local function rollWon(_, link, _, rollType, roll)
     roll, rollType, link = safe(roll), safe(rollType), safe(link)
     if roll ~= 100 then return end
     local _, _, quality = call(api("C_Item", "GetItemInfo"), link)
-    if (safe(quality) or 0) < 3 then return end
+    quality = safe(quality) or safe(call(api("C_Item", "GetItemQualityByID"), link)) or 0
+    if quality < 3 then return end
     if rollType == 1 then Count.Best("roll:need", 1) elseif rollType == 2 then Count.Best("roll:greed", 1) end
 end
 
@@ -326,6 +355,7 @@ NS.Events:On("PLAYER_LOGIN", function()
     end
 end)
 NS.Events:On("UNIT_SPELLCAST_SUCCEEDED", cast)
+NS.Events:On("UNIT_AURA", costume)
 NS.Events:On("PARTY_KILL", partyKill)
 NS.Events:On("UNIT_DIED", unitDied)
 NS.Events:On("PLAYER_DEAD", died)

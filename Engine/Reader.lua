@@ -64,14 +64,13 @@ function Read.Faction()
     local faction = safe(call(UnitFactionGroup, "player"))
     return faction
 end
-function Read.Money() return safe(call(GetMoney)) or 0 end
 
 ---------------------------------------------------------------- estadísticas del cliente
 -- Cantidad de una estadística; los importes de oro solo están en su criterio.
 function Read.Stat(id)
     local text = safe(call(GetStatistic, id))
-    local value = tonumber(text)
-    if value then return value end
+    -- «1.234» es un número ya agrupado: la cantidad exacta está en el criterio.
+    if type(text) == "number" or type(text) == "string" and text:match("^%d+$") then return tonumber(text) end
     local _, _, _, quantity = call(GetAchievementCriteriaInfo, id, 1)
     return tonumber((safe(quantity))) or 0
 end
@@ -112,10 +111,17 @@ local function skills()
         return found
     end)
 end
-function Read.Skill(id)
+local function rankNow(id)
     local rank = skills()[id] or 0
     if TWIN[id] then rank = math.max(rank, skills()[TWIN[id]] or 0) end
-    return remember("skill:" .. id, rank)
+    return rank
+end
+function Read.Skill(id) return remember("skill:" .. id, rankNow(id)) end
+-- Las estadísticas enseñan lo que se sabe hoy, no una profesión ya olvidada.
+local function maxedNow(list)
+    local count = 0
+    for _, id in ipairs(list) do if rankNow(id) >= 300 then count = count + 1 end end
+    return count
 end
 local function best(list)
     local top = 0
@@ -165,10 +171,12 @@ function Read.Exalted() return factionsAt(EXALTED) end
 local function mounts()
     return cached("mounts", function()
         local result = { spells = {}, count = 0 }
+        local mine = Read.Faction() == "Alliance" and 1 or 0
         local ids = call(api("C_MountJournal", "GetMountIDs"))
         for _, id in ipairs(type(ids) == "table" and ids or {}) do
-            local name, spellID, _, _, _, _, _, _, _, _, collected = call(api("C_MountJournal", "GetMountInfoByID"), id)
-            if name and safe(collected) and safe(spellID) then
+            local name, spellID, _, _, _, _, _, factional, side, hidden, collected = call(api("C_MountJournal", "GetMountInfoByID"), id)
+            local usable = not safe(hidden) and not (safe(factional) and safe(side) ~= mine)
+            if name and safe(collected) and safe(spellID) and usable then
                 result.spells[spellID] = true
                 result.count = result.count + 1
             end
@@ -308,9 +316,9 @@ Read.extra = {
     exalted = function() return factionsAt(EXALTED) end,
     revered = function() return factionsAt(REVERED) end,
     honored = function() return factionsAt(HONORED) end,
-    primaryMaxed = function() return atLeast(PRIMARY, 300) end,
-    secondaryMaxed = function() return atLeast(SECONDARY, 300) end,
-    weaponsMaxed = function() return atLeast(WEAPONS, 300) end,
+    primaryMaxed = function() return maxedNow(PRIMARY) end,
+    secondaryMaxed = function() return maxedNow(SECONDARY) end,
+    weaponsMaxed = function() return maxedNow(WEAPONS) end,
     firstAid = function() return Read.Skill(129) end,
     bankTabs = function() return Read.BankTabs() end,
     mounts = function() return Read.MountCount() end,

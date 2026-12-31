@@ -4,4 +4,4 @@ Cada versión corresponde a un commit. Para publicarla, se crea el tag `vX.Y.Z` 
 
 | Versión | Commit | Qué trae | Probada en el juego | Publicada |
 |---|---|---|---|---|
-| 0.1.0 | pendiente | Primera versión: 324 logros, estadísticas y aviso al conseguirlos | no | no |
+| 0.1.0 | v0.1.0 | Primera versión: 324 logros, estadísticas y aviso al conseguirlos | en parte (31-12) | no |

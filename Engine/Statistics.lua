@@ -34,7 +34,10 @@ function Statistics.Categories()
         end
     end
     table.sort(found, function(a, b) return a.order < b.order end)
-    if #found > 0 then catalog = found end
+    -- Al entrar pueden estar las categorías y aún no sus filas: entonces se vuelve a preguntar.
+    local total = 0
+    for _, category in ipairs(found) do total = total + #category.rows end
+    if total > 0 then catalog = found end
     return found
 end
 

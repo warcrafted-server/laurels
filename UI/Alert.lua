@@ -49,6 +49,12 @@ local function build()
     end)
     frame:SetScript("OnEnter", function(self) Parts.Tooltip(self, self.name, { self.text, NS.L.ALERT_CLICK }) end)
     frame:SetScript("OnLeave", Parts.HideTooltip)
+    frame.Fade = frame:CreateAnimationGroup()
+    local alpha = frame.Fade:CreateAnimation("Alpha")
+    alpha:SetFromAlpha(0)
+    alpha:SetToAlpha(1)
+    alpha:SetDuration(0.3)
+    frame.Fade:SetToFinalAlpha(true)
 end
 
 local turn = 0
@@ -70,7 +76,8 @@ function Alert.Next()
     frame.Points:SetText(entry[3] > 0 and entry[3] or "")
     frame.Shield:SetShown(entry[3] > 0)
     frame:Show()
-    if UIFrameFadeIn then UIFrameFadeIn(frame, 0.3, 0, 1) end
+    frame.Fade:Stop()
+    frame.Fade:Play()
     if PlaySound then PlaySound(SOUND) end
     local mine = turn
     C_Timer.After(SECONDS, function() if mine == turn then Alert.Next() end end)

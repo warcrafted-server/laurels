@@ -127,6 +127,20 @@ assert(S.Value(347) == "3")
 assert(#S.Search("ingerida") == 1 and #S.Search("ingerida")[1].rows == 1)
 assert(#S.Search("no existe") == 0)
 
+assert(NS.Data.hiddenStatistics[753], "la media diaria llega como total")
+
+-- Varita de Halloween: se reconoce por el disfraz que deja, una sola vez.
+mock.client({ C_UnitAuras = { GetPlayerAuraBySpellID = function(id) return id == 24709 and {} or nil end } })
+mock.event("UNIT_AURA", "player")
+mock.event("UNIT_AURA", "player")
+assert(Count.Get("use:20397") == 1 and Count.Get("use:20398") == 0)
+
+-- El oro viene en cobre; si llega como texto con monedas no se adivina.
+stats[328] = "1234567"
+assert(NS.Read.Stat(328) == 1234567)
+stats[328] = "123|TInterface:0|t"
+assert(NS.Read.Stat(328) == 0)
+
 -- Al salir el cliente da ceros: ya no se lee.
 mock.event("PLAYER_LEAVING_WORLD")
 assert(not NS.Read.ready)

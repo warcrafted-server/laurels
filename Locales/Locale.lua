@@ -18,10 +18,7 @@ NS.L = setmetatable({}, { __index = function(t, key)
 end })
 
 function NS.SetLocale()
-    local language = NS.Settings and NS.Settings:Get("general.language") or "auto"
-    if language == "auto" then
-        language = type(GetLocale) == "function" and GetLocale() or "enUS"
-    end
+    local language = type(GetLocale) == "function" and GetLocale() or "enUS"
     language = NS.Locales.alias[language] or language
     NS.L._active = rawget(NS.L, "_" .. language) or rawget(NS.L, "_enUS")
 end

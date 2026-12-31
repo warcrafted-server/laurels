@@ -94,6 +94,8 @@ function Parts.Search(parent, changed)
     box:SetAutoFocus(false)
     if box.Instructions then box.Instructions:SetText(NS.L.SEARCH) end
     box:HookScript("OnTextChanged", function(self) changed(strtrim(self:GetText() or "")) end)
+    -- En combate el teclado vuelve a los hechizos.
+    NS.Events:On("PLAYER_REGEN_DISABLED", function() box:ClearFocus() end)
     return box
 end
 

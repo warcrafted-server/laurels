@@ -4,7 +4,7 @@ Una sección por versión. Márcala cuando se haya probado en el juego y anota e
 
 ## 0.1.0
 
-Pendiente de comprobar.
+Vista en el juego el 31-12-2026 (antes de la auditoría): carga, pestañas en la ventana de Legado, páginas de Logros y Estadísticas. Lo demás, pendiente.
 
 ### Lo que ve todo el mundo
 
@@ -14,7 +14,7 @@ Pendiente de comprobar.
 - [ ] Categorías, subcategorías, buscador (también sin acentos) y filtro; ningún texto cortado.
 - [ ] Al pulsar un logro se despliega con lo que falta.
 - [ ] El recuadro del botón del minimapa acaba en «Addon: Laurels» o lleva el nombre por título; clic derecho, menú.
-- [ ] Esc → Opciones → AddOns → Laurels: botón del minimapa, avisos, idioma y «Lo que viene».
+- [ ] Esc → Opciones → AddOns → Laurels: botón del minimapa, avisos y «Lo que viene».
 - [ ] En combate no da errores.
 
 ### Lo que cuenta el addon y solo se puede confirmar jugando
