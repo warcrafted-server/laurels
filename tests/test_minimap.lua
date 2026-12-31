@@ -23,7 +23,7 @@ assert(NS.Host.IsShown())
 button:RunScript("OnClick", "LeftButton")
 assert(not NS.Host.IsShown())
 button:RunScript("OnClick", "RightButton")
-assert(mock.lastMenu.entries[1].text == "Laurels" and #mock.lastMenu.entries == 6)
+assert(mock.lastMenu.entries[1].text == "Laurels" and #mock.lastMenu.entries == 8)
 local toggled, opened = 0, 0
 NS.UI.Toggle = function() toggled = toggled + 1 end
 NS.Menu.Open = function() opened = opened + 1 end
@@ -33,7 +33,7 @@ assert(toggled == 1 and opened == 1)
 
 button:RunScript("OnEnter")
 assert(GameTooltip.shown and GameTooltip.lines[1] == "Laurels")
-assert(#GameTooltip.lines == 4 and GameTooltip.lines[2] == "Version 0.7.1")
+assert(#GameTooltip.lines == 4 and GameTooltip.lines[2] == "Version 0.8.0")
 
 button:RunScript("OnDragStart")
 mock.cursorX, mock.cursorY = 100, 200

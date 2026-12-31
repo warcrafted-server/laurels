@@ -59,6 +59,7 @@ NS.L._enUS = {
     ROUTE_DOOR = "Go",
     LINE_MARK = "Click: go here.",
     LINE_UNMARK = "Click: stop going here.",
+    LINE_UNSEEN = "We don't know where it appears yet. If you see it, Laurels writes it down.",
     ROUTE_LEFT = "%s · %d left",
     ROUTE_TIP_go = "Trailwise guides you through the areas you are missing, starting with the nearest one.",
     ROUTE_TIP_stop = "Stops guiding you for this achievement.",

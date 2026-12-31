@@ -59,6 +59,7 @@ NS.L._esES = {
     ROUTE_DOOR = "Ir",
     LINE_MARK = "Clic: ir hasta aquí.",
     LINE_UNMARK = "Clic: dejar de ir hasta aquí.",
+    LINE_UNSEEN = "Aún no sabemos dónde aparece. Si lo ves, Laurels lo apunta.",
     ROUTE_LEFT = "%s · quedan %d",
     ROUTE_TIP_go = "Trailwise te guía por las zonas que te faltan, empezando por la más cercana.",
     ROUTE_TIP_stop = "Deja de guiarte por este logro.",

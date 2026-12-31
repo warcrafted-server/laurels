@@ -3,7 +3,8 @@ Enum = { TooltipDataType = { Unit = 1, Item = 0, Object = 2 } }
 TooltipDataProcessor = { callbacks = {}, registrations = 0 }
 function TooltipDataProcessor.AddTooltipPostCall(kind, fn)
     TooltipDataProcessor.registrations = TooltipDataProcessor.registrations + 1
-    TooltipDataProcessor.callbacks[kind] = fn
+    local before = TooltipDataProcessor.callbacks[kind]
+    TooltipDataProcessor.callbacks[kind] = before and function(...) before(...) fn(...) end or fn
 end
 function IsShiftKeyDown() return mock.shiftDown == true end
 mock.hooks = {}
@@ -218,6 +219,9 @@ function mock.menu(owner, generator)
     generator(owner, root)
     return root
 end
+C_Map = { GetBestMapForUnit = function() return nil end }
+function IsResting() return false end
+IsInInstance = IsInInstance or function() return false, "none" end
 MenuUtil = { CreateContextMenu = function(owner, generator) mock.lastMenu = mock.menu(owner, generator) end }
 mock.options = { boxes = {}, buttons = {} }
 Settings = {
@@ -266,7 +270,7 @@ SlashCmdList = {}
 function time() return mock.clock or 123 end
 function GetLocale() return "enUS" end
 function GetBuildInfo() return "1.0", "build-1", "today", 16001 end
-function GetAddOnMetadata(_, key) if key == "Version" then return "0.7.1" elseif key == "Author" then return "WarCrafted" end end
+function GetAddOnMetadata(_, key) if key == "Version" then return "0.8.0" elseif key == "Author" then return "WarCrafted" end end
 function IsAddOnLoaded() return false end
 C_AddOns = { IsAddOnLoaded = function() return false end }
 C_QuestLog = {}

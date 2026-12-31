@@ -7,6 +7,7 @@
 ## Para siguientes versiones
 
 - [ ] Resto de idiomas del juego.
+- [ ] Raros sin sitio conocido: llegan con cada actualización de WowData (`tools/generar_raros.py`). Posible apoyo: preguntar por ellos a Questie, solo si el jugador lo tiene instalado; sus datos no pueden ir en este repositorio.
 - [ ] Mazmorras propias de WoW Forever e islas de la Lanza Negra.
 - [ ] Rarezas de Clarofluvial y Monte Hyjal: faltan las posiciones de casi todas; de momento solo suman a la serie.
 - [ ] Recuadro del ratón: ancianos y personajes de festivales.

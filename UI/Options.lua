@@ -33,6 +33,9 @@ local function build()
     checkbox("minimap", L.MINIMAP, L.MINIMAP_TIP, NS.MinimapShown, NS.SetMinimapShown)
     local label, tip = NS.Updates.Option()
     checkbox("updates", label, tip, NS.Updates.IsEnabled, NS.Updates.SetEnabled)
+    local diary = NS.Campfire.Texts()
+    layout:AddInitializer(CreateSettingsButtonInitializer(diary.openRow, diary.openButton, function() NS.CampfireDo.Open(1) end, diary.openTip, true))
+    for _, option in ipairs(NS.Campfire.Options()) do checkbox(option[1], option[2], option[3], option[4], option[5]) end
     Settings.RegisterAddOnCategory(category)
 end
 NS.Events:On("PLAYER_LOGIN", build)

@@ -2,6 +2,16 @@
 
 Una sección por versión. Márcala cuando se haya probado en el juego y anota el resultado en la columna «Probada» de `docs/PUBLICACIONES.md`.
 
+## 0.8.0
+
+Con archivos nuevos: hay que cerrar y volver a abrir el juego.
+
+- [ ] Abrir un logro de «Rarezas» pendiente: los raros con sitio conocido llevan chincheta y un clic lleva hasta allí; los demás dicen que aún no se sabe dónde aparecen.
+- [ ] Al ver un raro sin sitio conocido (placa, objetivo o aviso del minimapa), su línea pasa a llevar chincheta.
+- [ ] Tras unos segundos en el sitio sin que esté, la marca pasa al siguiente. Mientras se pelea con él, no se mueve.
+- [ ] Al derrotarlo, la marca se quita.
+- [ ] El diario del explorador se abre desde el menú del minimapa y desde las opciones.
+
 ## 0.7.1
 
 Con Trailwise 0.5.6 y su ruta de misiones encendida:

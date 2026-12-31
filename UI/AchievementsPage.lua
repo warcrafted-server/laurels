@@ -87,7 +87,10 @@ function Page.Details(entry)
         for _, row in ipairs(rows) do
             local label = Achievements.Label(row.rule)
             if row.need > 1 and not row.done then label = ("%s (%s/%s)"):format(label, Parts.Number(row.have), Parts.Number(row.need)) end
-            lines[#lines + 1] = { label = label, done = row.done, open = row.rule[1] == "ach" and row.rule[2] or nil }
+            local rare = not row.done and not earned and NS.Rares.Is(row.rule)
+            local stop = rare and NS.Rares.Stop(entry, row.rule) or nil
+            lines[#lines + 1] = { label = label, done = row.done, open = row.rule[1] == "ach" and row.rule[2] or nil,
+                stop = stop, unseen = rare and not stop }
         end
     end
     if #lines == 0 then
@@ -193,6 +196,7 @@ local function buildLine(card, index)
     end)
     function line:Hint()
         local hint = self.stop and (self.guiding and NS.L.LINE_UNMARK or NS.L.LINE_MARK) or self.open and NS.L.LINE_OPEN
+            or self.unseen and NS.L.LINE_UNSEEN
         if hint then self.Label:SetTextColor(1, 1, 1) end
         if hint or self.Label:IsTruncated() then
             Parts.Tooltip(self, self.full, hint and { hint } or nil)
@@ -318,7 +322,7 @@ local function paint(row, item)
             local column = index > perColumn and 1 or 0
             line:ClearAllPoints()
             line:SetPoint("TOPLEFT", 40 + column * (COLUMN + 14), -(CARD - 2) - (index - 1 - column * perColumn) * LINE)
-            line.full, line.done, line.open = data.label, data.done, data.open
+            line.full, line.done, line.open, line.unseen = data.label, data.done, data.open, data.unseen
             line.Label:SetText(data.label)
             line.Check:SetShown(data.done)
             line.stop = data.stop and NS.Route.CanPoint(data.stop) and data.stop or nil
@@ -504,3 +508,4 @@ function Page.Get()
 end
 Achievements.OnChange(function() Page.Refresh(true) end)
 NS.Route.OnChange(function() Page.Refresh(true) end)
+NS.Rares.OnChange(function() Page.Refresh(true) end)

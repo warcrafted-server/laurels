@@ -12,6 +12,7 @@ ignore = {
 globals = {
     "Laurels", "LaurelsDB", "LaurelsCharDB", "Laurels_OnCompartmentClick",
     "SlashCmdList", "SLASH_LAURELS1", "SLASH_LAURELS2",
+    "CampfireData", "CampfireAsked", -- Campfire.lua
 }
 -- Globales del cliente que el addon solo lee. Añade aquí las que use tu código.
 read_globals = {

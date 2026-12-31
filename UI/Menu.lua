@@ -8,6 +8,7 @@ function NS.Menu.Open(owner)
         root:CreateButton(NS.L.STATISTICS, function() NS.Host.Open("statistics") end)
         if NS.Route.Active() then root:CreateButton(NS.L.ROUTE_STOP, NS.Route.Stop) end
         root:CreateDivider()
+        for _, item in ipairs(NS.CampfireDo.Menu() or {}) do root:CreateButton(item[1], item[2]) end
         root:CreateButton(NS.L.SETTINGS, function() NS.Options:Open() end)
         root:CreateButton(NS.L.ABOUT, function() NS.Options:About() end)
     end)

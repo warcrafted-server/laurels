@@ -1,11 +1,11 @@
 local _, NS = ...
--- Guía hasta lo que falta de un logro: todas las subzonas seguidas, o un solo punto (una subzona o la entrada de una
--- mazmorra). El camino lo pone Trailwise si está instalado; sin él, un solo punto se marca en el mapa del juego.
+-- Guía hasta lo que falta de un logro: todas las subzonas seguidas, o un solo punto (una subzona, un raro o la entrada
+-- de una mazmorra). El camino lo pone Trailwise si está instalado; sin él, un solo punto se marca en el mapa del juego.
 -- Los puntos sueltos son paradas de Trailwise (`marks`): puede haber varios y conviven con su ruta de misiones. La ruta
 -- entera de un logro, y los puntos con un Trailwise que no admite paradas, van de invitados (`active`), de uno en uno.
 NS.Route = {}
 local Route = NS.Route
-local Read, Places, Achievements = NS.Read, NS.Places, NS.Achievements
+local Read, Places, Achievements, Rares = NS.Read, NS.Places, NS.Achievements, NS.Rares
 local OWNER, STEP = "laurels", 2
 local CLOSE, PATIENCE = 25, 16 -- a estas yardas y tras estos segundos sin descubrirse, se pasa a la siguiente
 
@@ -168,6 +168,7 @@ end
 -- Lo que queda, sin lo descubierto ni lo que no se dejó descubrir.
 local function remaining()
     local left, list = {}, {}
+    if active.list[1].rare then return Rares.Stop(active.entry, active.one) and not active.reached and active.list or list end
     if active.list[1].door then return Places.Door(active.entry) and not active.reached and active.list or list end
     for _, one in ipairs(Places.Missing(active.entry)) do left[one.place[2]] = one end
     for _, stop in ipairs(active.list) do
@@ -192,11 +193,11 @@ end
 
 ---------------------------------------------------------------- puntos sueltos
 local function find(entry, area)
-    if type(area) == "string" then return Places.Door(entry, area) end
+    if type(area) == "string" then return Rares.Stop(entry, area) or Places.Door(entry, area) end
     for _, stop in ipairs(Places.Missing(entry)) do if stop.place[2] == area then return stop end end
 end
 local function tend(world, north, west)
-    local nav, any = stops(), false
+    local nav, any, moved = stops(), false, {}
     if not nav then return end
     for key in pairs(LaurelsCharDB.marks) do
         local id, area = key:match("^(%d+)|(.+)$")
@@ -212,12 +213,19 @@ local function tend(world, north, west)
                 unmark(nil, key)
                 any = true
             elseif not stop or one.stop.door and world == place[3] and Places.Between(north, west, place[4], place[5]) <= CLOSE
-                or not one.stop.door and stuck(one, place, guided and nav or nil, world, north, west) then
+                or not one.stop.door and stuck(one, place, guided and nav or nil, world, north, west)
+                and not (one.stop.rare and Rares.Around(place)) then
+                if stop and stop.rare then
+                    -- Aquí no está: se prueba en el siguiente sitio donde se le ha visto.
+                    Rares.Visited(place)
+                    moved[#moved + 1] = { entry, Rares.Stop(entry, area, true) }
+                end
                 unmark(nav, key, true)
                 any = true
             end
         end
     end
+    for _, one in ipairs(moved) do if one[2] then addMark(nav, one[1], one[2]) end end
     if any then rest() changed() end
 end
 
@@ -244,9 +252,17 @@ local function tick()
     local first = active.list[1]
     if first.door then
         active.reached = world == first.place[3] and Places.Between(north, west, first.place[4], first.place[5]) <= CLOSE
+    elseif first.rare then
+        active.reached = stuck(active, first.place, nav, world, north, west) and not Rares.Around(first.place)
+        if active.reached then Rares.Visited(first.place) end
     elseif not active.mark and stuck(active, first.place, nav, world, north, west) then active.tried[first.place[2]] = true end
     local list = remaining()
-    if not list[1] then return finish(nav) end
+    if not list[1] then
+        local entry, after = active.entry, first.rare and active.reached and Rares.Stop(active.entry, active.one, true)
+        finish(nav)
+        if after then Route.Point(entry, after) end
+        return
+    end
     if #list == #active.list then return end
     active.list = list
     if list[1] ~= first then
