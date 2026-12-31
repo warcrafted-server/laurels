@@ -5,4 +5,4 @@ Cada versión corresponde a un commit. Para publicarla, se crea el tag `vX.Y.Z` 
 | Versión | Commit | Qué trae | Probada en el juego | Publicada |
 |---|---|---|---|---|
 | 0.1.0 | v0.1.0 | Primera versión: 324 logros, estadísticas y aviso al conseguirlos | en parte (31-12) | 2026-12-31 |
-| 0.2.0 | 0978f69 | Criaturas raras: serie y una lista por zona; logro de amor a las alimañas | sí (31-12) | no |
+| 0.2.0 | 0978f69 | Criaturas raras: serie y una lista por zona; logro de amor a las alimañas | sí (31-12) | 2026-12-31 |
