@@ -31,13 +31,13 @@ En [CURSEFORGE_DESCRIPCION.md](CURSEFORGE_DESCRIPCION.md): se copia y se pega en
 
 ## 4. Imágenes
 
-Capturas que tiene que hacer el usuario en el juego:
+Capturas de la 0.10.0, hechas en el juego (31-12-2026):
 
 | Archivo | Qué se ve |
 |---|---|
 | `docs/img/laurels-0.10.0-logros.png` | El resumen de logros con los últimos progresos (principal) |
 | `docs/img/laurels-0.10.0-categoria.png` | Una categoría con un logro abierto y sus requisitos |
-| `docs/img/laurels-0.10.0-ir.png` | Un logro de exploración con las zonas que se pueden marcar |
+| `docs/img/laurels-0.10.0-ir.png` | Logros de mazmorra pendientes, con el botón «Ir» |
 | `docs/img/laurels-0.10.0-recuadro.png` | El recuadro del ratón de una criatura que cuenta para un logro |
 | `docs/img/laurels-0.10.0-cerca.png` | El aviso de algo que falta y está cerca |
 | `docs/img/laurels-0.10.0-raros.png` | Las criaturas raras de una zona |
@@ -56,7 +56,7 @@ Galería, en este orden, desde `addons-web/curseforge/laurels/`:
 | `laurels-2.jpg` | `See exactly what is left for each one` |
 | `laurels-3.jpg` | `Hover to see which achievement it counts for` |
 | `laurels-4.jpg` | `A notice when something you need is near` |
-| `laurels-5.jpg` | `Click a missing zone to mark it on your map` |
+| `laurels-5.jpg` | `One click marks it on your map` |
 | `laurels-6.jpg` | `Rare creatures, zone by zone` |
 | `laurels-7.jpg` | `Your character's full statistics` |
 | `laurels-8.jpg` | `A proper toast when you earn one` |
@@ -83,6 +83,7 @@ Galería, en este orden, desde `addons-web/curseforge/laurels/`:
 | Nombre, categorías, licencia, enlaces | pegados (31-12-2026) |
 | Resumen y descripción de la 0.10.0 | pendientes de pegar |
 | Logo | hecho |
-| Capturas, láminas y galería de la 0.10.0 | pendientes de subir |
+| Capturas y láminas de la 0.10.0 | hechas (31-12-2026) |
+| Galería de la 0.10.0 | pendiente de subir, 8 imágenes |
 | Project ID y `CF_API_KEY` | hechos (31-12-2026) |
 | Texto de la licencia en CurseForge | pegado entero (31-12-2026) |
