@@ -76,6 +76,7 @@ function CreateFrame(frameType, name, parent, template)
     function frame:SetHighlightTexture(value) self.highlightTexture = value end
     function frame:SetPushedTexture(value) self.pushedTexture = value end
     function frame:GetPoint() return unpack(self.point or {}) end
+    function frame:IsMouseOver() return true end
     function frame:IsShown() return self.shown == true end
     function frame:RegisterForClicks(...) self.clicks = { ... } end
     function frame:SetParent(value) self.parent = value end
@@ -265,7 +266,7 @@ SlashCmdList = {}
 function time() return mock.clock or 123 end
 function GetLocale() return "enUS" end
 function GetBuildInfo() return "1.0", "build-1", "today", 16001 end
-function GetAddOnMetadata(_, key) if key == "Version" then return "0.6.0" elseif key == "Author" then return "WarCrafted" end end
+function GetAddOnMetadata(_, key) if key == "Version" then return "0.7.0" elseif key == "Author" then return "WarCrafted" end end
 function IsAddOnLoaded() return false end
 C_AddOns = { IsAddOnLoaded = function() return false end }
 C_QuestLog = {}

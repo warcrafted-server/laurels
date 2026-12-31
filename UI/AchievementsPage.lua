@@ -77,7 +77,11 @@ function Page.Details(entry)
         if only.rule[1] == "zone" then
             local zone = NS.Read.Zone(only.rule[2])
             have, total = zone.have or have, zone.need or total
-            for _, row in ipairs(zone.rows or {}) do lines[#lines + 1] = { label = row.label, done = earned or row.done } end
+            local stops = {}
+            for _, stop in ipairs(NS.Places.Missing(entry)) do stops[stop.row] = stop end
+            for _, row in ipairs(zone.rows or {}) do
+                lines[#lines + 1] = { label = row.label, done = earned or row.done, stop = stops[row] }
+            end
         end
     else
         for _, row in ipairs(rows) do
@@ -148,7 +152,7 @@ local function buildCard(row)
     card.Date = card:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
     card.Date:SetPoint("TOP", card.Shield, "BOTTOM", 0, -3)
     card.Date:SetTextColor(0.55, 0.9, 0.45)
-    -- Comparte sitio con la fecha: solo sale en los logros de exploración pendientes.
+    -- Comparte sitio con la fecha: solo sale en los logros de exploración y de mazmorras pendientes.
     card.Route = CreateFrame("Button", nil, card, "UIPanelButtonTemplate")
     card.Route:SetSize(82, 20)
     card.Route:SetPoint("TOP", card.Shield, "BOTTOM", 0, -2)
@@ -173,24 +177,32 @@ local function buildLine(card, index)
     line.Dot = line:CreateFontString(nil, "ARTWORK", "GameFontDisable")
     line.Dot:SetPoint("CENTER", line.Check)
     line.Dot:SetText("-")
+    line.Pin = line:CreateTexture(nil, "ARTWORK")
+    line.Pin:SetSize(15, 15)
+    line.Pin:SetPoint("CENTER", line.Check)
     line.Label = line:CreateFontString(nil, "ARTWORK", "GameFontHighlightSmall")
     line.Label:SetPoint("LEFT", 19, 0)
     line.Label:SetPoint("RIGHT")
     line.Label:SetJustifyH("LEFT")
     line.Label:SetWordWrap(false)
     line:SetScript("OnClick", function(self)
-        if self.open then Page.Open(self.open) else self:GetParent():GetParent():Click() end
+        if self.stop then
+            NS.Route.Point(self:GetParent():GetParent().item.entry, self.stop)
+            if self:IsMouseOver() then self:Hint() end
+        elseif self.open then Page.Open(self.open) else self:GetParent():GetParent():Click() end
     end)
-    line:SetScript("OnEnter", function(self)
-        if self.open then self.Label:SetTextColor(1, 1, 1) end
-        if self.open or self.Label:IsTruncated() then
-            Parts.Tooltip(self, self.full, self.open and { NS.L.LINE_OPEN } or nil)
+    function line:Hint()
+        local hint = self.stop and (self.guiding and NS.L.LINE_UNMARK or NS.L.LINE_MARK) or self.open and NS.L.LINE_OPEN
+        if hint then self.Label:SetTextColor(1, 1, 1) end
+        if hint or self.Label:IsTruncated() then
+            Parts.Tooltip(self, self.full, hint and { hint } or nil)
         end
-    end)
+    end
+    line:SetScript("OnEnter", line.Hint)
     line:SetScript("OnLeave", function(self) Parts.HideTooltip() self:Colour() end)
     function line:Colour()
         if self.done then self.Label:SetTextColor(0.55, 0.9, 0.45)
-        elseif self.open then self.Label:SetTextColor(1, 0.82, 0)
+        elseif self.open or self.guiding then self.Label:SetTextColor(1, 0.82, 0)
         else self.Label:SetTextColor(0.65, 0.65, 0.65) end
     end
     card.Lines[index] = line
@@ -284,7 +296,7 @@ local function paint(row, item)
     card.Route.state = route
     card.Route:SetShown(route ~= nil)
     if route then
-        card.Route:SetText(route == "stop" and NS.L.ROUTE_STOP or NS.L.ROUTE)
+        card.Route:SetText(route == "stop" and NS.L.ROUTE_STOP or route == "door" and NS.L.ROUTE_DOOR or NS.L.ROUTE)
         card.Route:SetEnabled(route ~= "far")
     end
     for _, texture in ipairs({ card.Back, card.Ribbon, card.Icon, card.IconFrame, card.Shield }) do texture:SetDesaturated(not earned) end
@@ -309,7 +321,11 @@ local function paint(row, item)
             line.full, line.done, line.open = data.label, data.done, data.open
             line.Label:SetText(data.label)
             line.Check:SetShown(data.done)
-            line.Dot:SetShown(not data.done)
+            line.stop = data.stop and NS.Route.CanPoint(data.stop) and data.stop or nil
+            line.guiding = line.stop ~= nil and NS.Route.Points(entry, line.stop)
+            line.Dot:SetShown(not data.done and not line.stop)
+            line.Pin:SetShown(line.stop ~= nil)
+            if line.stop then Parts.Atlas(line.Pin, line.guiding and "Waypoint-MapPin-Tracked" or "Waypoint-MapPin-Untracked") end
             line:Colour()
         end
     end

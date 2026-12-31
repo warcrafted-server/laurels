@@ -47,10 +47,27 @@ function Places.Missing(entry)
         local name = areaName(place[2])
         local row = asset[place[1]] or name and label[name]
         if row and not row.done then
-            list[#list + 1] = { place = place, name = row.label ~= "" and row.label or name }
+            list[#list + 1] = { place = place, name = row.label ~= "" and row.label or name, row = row }
         end
     end
     return list
+end
+
+-- Entrada de la mazmorra de un logro pendiente: la más cercana si tiene varias.
+function Places.Door(entry)
+    if not pending(entry) then return end
+    local world, north, west = Places.Here()
+    local best, least
+    for _, door in ipairs(NS.Data.entrances) do
+        for _, id in ipairs(door[6]) do
+            if id == entry[1] then
+                local yards = door[1] == world and Places.Between(north, west, door[2], door[3]) or math.huge
+                if not best or yards < least then best, least = door, yards end
+            end
+        end
+    end
+    return best and { place = { 0, "door:" .. best[5], best[1], best[2], best[3], 0, 0 }, door = true,
+        name = NS.L._active == NS.L._esES and best[4] or best[5] }
 end
 
 ---------------------------------------------------------------- lo ya avisado, por personaje y durante un día
@@ -88,7 +105,7 @@ local function nearZone(world, north, west)
     local close = {}
     for _, one in ipairs(zones[world] or {}) do
         if toEdge(one.place, north, west) <= EDGE and pending(one.entry) and not told("zone:" .. one.place[2])
-            and not (NS.Route and NS.Route.Active(one.entry)) then
+            and not (NS.Route and NS.Route.Covers(one.entry, one.place[2])) then
             close[#close + 1] = { one = one, yards = Places.Between(north, west, one.place[4], one.place[5]) }
         end
     end

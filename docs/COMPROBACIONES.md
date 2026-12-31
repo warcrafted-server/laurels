@@ -2,6 +2,13 @@
 
 Una sección por versión. Márcala cuando se haya probado en el juego y anota el resultado en la columna «Probada» de `docs/PUBLICACIONES.md`.
 
+## 0.7.0
+
+- [ ] Abrir un logro de exploración pendiente: cada zona que falta lleva una chincheta. Un clic lleva hasta ella y se queda en dorado; otro clic la quita.
+- [ ] Al descubrirla, la marca desaparece sola.
+- [ ] Un logro de mazmorra pendiente lleva el botón «Ir» bajo el escudo y lleva a la entrada; al llegar se quita.
+- [ ] Con Trailwise desactivado, lo mismo pero con la marca del mapa del juego. Si el jugador pone otra marca, no se toca.
+
 ## 0.6.0
 
 Con los archivos nuevos hay que cerrar y volver a abrir el juego. Con Trailwise activo.
