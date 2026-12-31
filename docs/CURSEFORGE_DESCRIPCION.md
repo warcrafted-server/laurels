@@ -4,7 +4,7 @@
 
 **Achievements and Statistics, right where you expect them.**
 
-- **369 achievements** across both factions, sorted by category: quests, exploration, dungeons and raids, professions, reputation, world events and player vs. player.
+- **369 achievements** across both factions, sorted by category: quests, exploration, rare creatures zone by zone, dungeons and raids, professions, reputation, world events and player vs. player.
 - **Statistics** for your character: kills, deaths, quests, gold, travel and much more.
 - See what is left for each achievement, and get a toast when you earn one.
 
@@ -36,7 +36,7 @@ Exclusive to **WoW Forever**, in English and Spanish.
 
 **Logros y estadísticas, donde los buscarías.**
 
-- **369 logros** entre las dos facciones, ordenados por categorías: misiones, exploración, mazmorras y bandas, profesiones, reputación, eventos del mundo y jugador contra jugador.
+- **369 logros** entre las dos facciones, ordenados por categorías: misiones, exploración, criaturas raras zona a zona, mazmorras y bandas, profesiones, reputación, eventos del mundo y jugador contra jugador.
 - **Estadísticas** de tu personaje: muertes, misiones, oro, viajes y mucho más.
 - Mira qué te falta para cada logro y recibe un aviso al conseguirlo.
 
