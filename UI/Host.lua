@@ -11,6 +11,7 @@ local PAGES = {
     statistics = { page = function() return NS.StatisticsPage.Get() end, icon = "Interface\\Icons\\INV_Misc_Book_09", label = "STATISTICS" },
 }
 local window, legacyTabs
+function Host.Icon(key) return PAGES[key].icon end
 local active = "achievements"
 local shownIn
 

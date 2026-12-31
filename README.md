@@ -23,6 +23,7 @@ Para trabajar con el código, mira [docs/DESARROLLO.md](docs/DESARROLLO.md).
 - **Ir hasta lo que falta:** abre un logro de exploración y pulsa la zona con la chincheta, o pulsa **Ir** en uno de mazmorra. Se marca en el mapa del juego; con Trailwise, es una parada más de su ruta y puedes marcar varias. Otro clic lo quita.
 - **Raros:** los que te faltan también se pulsan si se sabe dónde aparecen; si no, Laurels lo apunta en cuanto los ves.
 - **Diario del explorador:** apunta lo que descubres y te da un enlace para compartirlo, si quieres. No guarda datos de tu cuenta ni de otros jugadores. Se apaga en las opciones.
+- **Clasificación de logros:** el enlace del diario lleva también tus logros. Si lo compartes y marcas que se vea tu nombre, sales en la [clasificación de la web](https://campfire.techmarc.es/es/ranking/achievements).
 - **Ruta de exploración (opcional):** si tienes [Trailwise](https://campfire.techmarc.es/trailwise), los logros de exploración pendientes llevan el botón **Ruta**, que te guía por las zonas que te faltan. Sin él, todo lo demás funciona igual.
 
 ## Qué cuenta y desde cuándo

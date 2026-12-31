@@ -6,7 +6,7 @@
 ## Notes-esMX: Laurels: logros y estadísticas para WoW Forever, como en retail: cientos de logros y todos los números de tu personaje, con el aspecto del juego.|n|n|cffffd100Visita nuestra web:|r campfire.techmarc.es
 ## Author: WarCrafted
 ## Category: Campfire Addons
-## Version: 0.8.0
+## Version: 0.9.0
 ## X-Curse-Project-ID: 1922361
 ## X-Website: https://github.com/warcrafted-server/laurels
 ## SavedVariables: LaurelsDB
@@ -44,6 +44,7 @@ Engine/Statistics.lua
 Engine/Places.lua
 Engine/Rares.lua
 Engine/Route.lua
+Engine/Share.lua
 UI/Web.lua
 UI/Parts.lua
 UI/AchievementsPage.lua
@@ -52,6 +53,7 @@ UI/Host.lua
 UI/Alert.lua
 UI/Tooltip.lua
 UI/Nearby.lua
+UI/Welcome.lua
 UI/Options.lua
 UI/Menu.lua
 UI/MinimapButton.lua

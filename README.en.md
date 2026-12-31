@@ -21,6 +21,7 @@ Get it from CurseForge, or copy the `Laurels` folder from the latest [release](h
 - **Go to what is missing:** open an exploration achievement and click an area with the pin, or click **Go** on a dungeon one. It is marked on the game map; with Trailwise, it becomes one more stop of its route and you can mark several. Click again to remove it.
 - **Rare creatures:** the ones you are missing can be clicked too when we know where they appear; otherwise Laurels writes it down as soon as you see them.
 - **Explorer's Diary:** notes what you discover and gives you a link to share it, if you want to. It keeps no data about your account or other players. It can be turned off in the options.
+- **Achievement ranking:** the diary link also carries your achievements. If you share it and choose to show your name, you appear in the [website ranking](https://campfire.techmarc.es/ranking/achievements).
 - **Exploration route (optional):** with [Trailwise](https://campfire.techmarc.es/trailwise) installed, pending exploration achievements have a **Route** button that guides you through the areas you are missing. Without it, everything else works the same.
 
 ## What counts, and since when

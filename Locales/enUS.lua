@@ -84,5 +84,12 @@ NS.L._enUS = {
     TIP_MUG = "Fill the mug at the keg and drink it: you haven't tried it yet.",
     TIP_CATCH = "You still have to fish it up.",
     ALERT_TITLE = "Achievement Earned",
+    WELCOME_TITLE = "Your achievements are in the Legacy window",
+    WELCOME_LEGACY = "Legacy",
+    WELCOME_WHERE = "Open it from the game's menu bar: they are the last two tabs on the right. There is also a Laurels button on the minimap.",
+    WELCOME_RANK = "Achievement ranking",
+    WELCOME_HOW = "You can appear in the website's ranking if you want: copy a link, paste it there and decide whether your name is shown.",
+    WELCOME_SEE = "See my achievements",
+    WELCOME_JOIN = "Join the ranking",
     ALERT_CLICK = "Left click: open it. Right click: dismiss.",
 }

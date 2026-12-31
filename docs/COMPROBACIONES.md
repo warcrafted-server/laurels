@@ -2,6 +2,14 @@
 
 Una sección por versión. Márcala cuando se haya probado en el juego y anota el resultado en la columna «Probada» de `docs/PUBLICACIONES.md`.
 
+## 0.9.0
+
+Con archivos nuevos: hay que cerrar y volver a abrir el juego.
+
+- [ ] Unos segundos después de entrar sale la ventana «Tus logros están en la ventana de Legado», con el dibujo entero y sin textos cortados. Se cierra con Escape y con la X.
+- [ ] «Ver mis logros» abre los logros y «Entrar en el ranking» abre la página para compartir.
+- [ ] No vuelve a salir con `/reload` ni con otro personaje.
+
 ## 0.8.0
 
 Con archivos nuevos: hay que cerrar y volver a abrir el juego.

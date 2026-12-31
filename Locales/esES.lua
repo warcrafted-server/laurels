@@ -84,5 +84,12 @@ NS.L._esES = {
     TIP_MUG = "Llena la jarra en el barril y bébetela: aún no la has probado.",
     TIP_CATCH = "Te falta pescarlo.",
     ALERT_TITLE = "Logro conseguido",
+    WELCOME_TITLE = "Tus logros están en la ventana de Legado",
+    WELCOME_LEGACY = "Legado",
+    WELCOME_WHERE = "Ábrela desde la barra del juego: son las dos últimas pestañas de la derecha. También tienes el botón de Laurels en el minimapa.",
+    WELCOME_RANK = "Clasificación de logros",
+    WELCOME_HOW = "Puedes salir en la clasificación de la web si quieres: copias un enlace, lo pegas en ella y decides si se ve tu nombre.",
+    WELCOME_SEE = "Ver mis logros",
+    WELCOME_JOIN = "Entrar en el ranking",
     ALERT_CLICK = "Clic izquierdo: abrirlo. Clic derecho: cerrar el aviso.",
 }

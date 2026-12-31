@@ -4,6 +4,20 @@ Notas de cada versión en español e inglés. Formato [Keep a Changelog](https:/
 
 ## [Sin publicar]
 
+## [0.9.0] - 2026-12-31
+
+### English
+
+#### Added
+- The first time you log in, a small window shows where your achievements are. It appears once per account and never in combat.
+- Achievement ranking: if you want, your achievements travel in the Explorer's Diary link and you appear in the website's ranking. Nothing is sent on its own, and your name is only shown if you choose to.
+
+### Español
+
+#### Añadido
+- La primera vez que entras, una ventana pequeña te enseña dónde están tus logros. Sale una sola vez por cuenta y nunca en combate.
+- Clasificación de logros: si quieres, tus logros van en el enlace del diario del explorador y sales en la clasificación de la web. Nada se envía solo y tu nombre solo se ve si tú lo eliges.
+
 ## [0.8.0] - 2026-12-31
 
 ### English

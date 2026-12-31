@@ -8,7 +8,7 @@ local ADDON, NS = ...
 -- Cada personaje tiene lo suyo, y un solo enlace lleva lo de todos. El GUID solo los distingue en este ordenador: no se envía.
 -- El mismo archivo vale para todos los addons. Si hay varios, solo trabaja la copia más nueva y guarda lo mismo en todos
 -- (<Addon>DB.campfire): apagar o quitar uno no pierde nada. La ventana está en CampfireDiary.lua.
-local Campfire = { VERSION = 4, addon = ADDON, name = (ADDON:gsub("Dev$", "")), ns = NS }
+local Campfire = { VERSION = 5, addon = ADDON, name = (ADDON:gsub("Dev$", "")), ns = NS }
 NS.Campfire = Campfire
 
 _G.CampfireData = _G.CampfireData or { copies = {} }
@@ -214,6 +214,9 @@ local function parse(line)
     elseif kind == "s" then
         local id, map, total = rest:match("^(%d+)%.(%d+)%.(%d+)$")
         return kind, id and ("s." .. id .. "." .. map), tonumber(map), nil, tonumber(total)
+    elseif kind == "a" then
+        local id, day = rest:match("^(%d+)%.(%d+)$")
+        return kind, id and "a." .. id, tonumber(day)
     end
     -- Lo que vende o enseña alguien: vale mientras no cambie el precio.
     local key, price = line:match("^(%a%.%d+%.%d+%.%d+)%.(%d+)")
@@ -259,7 +262,7 @@ end
 
 local function remember(line)
     local kind, key, a, x, y, class = parse(line)
-    if not key then return end
+    if not key or kind == "a" then return end
     if kind == "v" or kind == "t" then near[key] = a return end
     near[key] = near[key] or {}
     -- Las criaturas raras se comparten, pero no dan medallas: la web tampoco las puntúa.
@@ -476,6 +479,14 @@ local function add(line)
     if me.found[line] or me.sent[line] then return end
     local kind, key, a, x, y = parse(line)
     if not key then return end
+    -- Un logro es del personaje: ni sitio ni medallas. Los puntos los pone la web.
+    if kind == "a" then
+        if waiting >= MAX then return end
+        me.found[line] = true
+        waiting = waiting + 1
+        fire("CHANGED")
+        return true
+    end
     if kind == "e" then
         if waiting >= MAX then return end
         me.found[line] = true
@@ -555,6 +566,10 @@ local function add(line)
     return true
 end
 Campfire.Add = function(line) return state and not state.off and add(line) end
+-- Un logro ganado por este personaje, con su fecha si se sabe.
+function Campfire.Achieved(id, when)
+    return Campfire.Add(string.format("a.%d.%s", id, when and when > 0 and date("%y%m%d", when) or "0"))
+end
 
 -- Clase e identificador de un PNJ («n») o de un objeto («o»). De un jugador, nada.
 local function source(guid)
