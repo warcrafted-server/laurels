@@ -196,7 +196,10 @@ local function killed(guid)
     if dead[guid] and now - dead[guid] < 60 then return end
     for other, when in pairs(dead) do if now - when >= 60 then dead[other] = nil end end
     dead[guid] = now
-    if key then Count.Add("kill:" .. key) end
+    if key then
+        Count.Add("kill:" .. key)
+        if (NS.Data.rare or {})[key] then Count.Distinct("rares", key) end
+    end
     if npc == WHELP then
         whelps[#whelps + 1] = now
         while whelps[1] and now - whelps[1] > 15 do table.remove(whelps, 1) end

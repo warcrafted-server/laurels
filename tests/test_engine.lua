@@ -37,7 +37,7 @@ for _, entry in ipairs(NS.Data.achievements) do
     end
     assert(not entry[6] or A.byId[entry[6]], id)
 end
-assert(#NS.Data.achievements == 324)
+assert(#NS.Data.achievements == 369)
 
 -- La primera vez: lo ya cumplido se reconoce callado, sin fecha y con un solo mensaje.
 mock.event("ADDON_LOADED", "Laurels")
@@ -128,6 +128,21 @@ assert(#S.Search("ingerida") == 1 and #S.Search("ingerida")[1].rows == 1)
 assert(#S.Search("no existe") == 0)
 
 assert(NS.Data.hiddenStatistics[753], "la media diaria llega como total")
+
+-- Criaturas raras: cada una suma siempre a lo suyo y una sola vez a la serie.
+local function rare(npc, n) mock.event("PARTY_KILL", "Player-1-00AB", ("Creature-0-1-2-3-%d-%04d"):format(npc, n)) end
+rare(5865, 1)
+rare(5865, 2)
+assert(Count.Get("kill:5865") == 2 and Count.Get("distinct:rares") == 1)
+rare(3398, 3)
+rare(1412, 4)
+assert(Count.Get("distinct:rares") == 2 and Count.Get("kill:1412") == 1)
+for key in pairs(NS.Data.rare) do rare(key, 5) end
+mock.pass(3)
+assert(A.EarnedAt(900001) and A.EarnedAt(900005) and A.EarnedAt(910017))
+
+-- Las alimañas que faltaban en la lista oficial.
+assert(NS.Data.love[2914] == 2914 and NS.Data.love[1412] == 1412)
 
 -- Varita de Halloween: se reconoce por el disfraz que deja, una sola vez.
 mock.client({ C_UnitAuras = { GetPlayerAuraBySpellID = function(id) return id == 24709 and {} or nil end } })

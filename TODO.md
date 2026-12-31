@@ -6,9 +6,9 @@
 
 ## Para siguientes versiones
 
-- [ ] Contar en las notas de la 0.2.0: la última línea de un logro abierto ya no roza el borde (arreglado, sin publicar).
 - [ ] Resto de idiomas del juego.
 - [ ] Mazmorras propias de WoW Forever e islas de la Lanza Negra.
+- [ ] Rarezas de Clarofluvial y Monte Hyjal: faltan las posiciones de casi todas; de momento solo suman a la serie.
 - [ ] Vista de todos los personajes de la cuenta.
 - [ ] Media de oro ganado al día: el cliente da el total en lugar de la media. Está oculta hasta poder calcularla.
 - [ ] «Casi conseguidos» en el resumen, contador de resultados al buscar y mayús + clic para enlazar un logro en el chat.

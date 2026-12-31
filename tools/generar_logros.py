@@ -26,6 +26,7 @@ CATEGORIAS = [
     ("exploration", None, "Exploración", "Exploration"),
     ("kingdoms", "exploration", "Reinos del Este", "Eastern Kingdoms"),
     ("kalimdor", "exploration", "Kalimdor", "Kalimdor"),
+    ("rares", "exploration", "Criaturas raras", "Rare Creatures"),
     ("pvp", None, "Jugador contra Jugador", "Player vs. Player"),
     ("alterac", "pvp", "Valle de Alterac", "Alterac Valley"),
     ("arathi", "pvp", "Cuenca de Arathi", "Arathi Basin"),
@@ -180,7 +181,7 @@ class Generador:
         self.reglas = {int(k): v for k, v in cargar("reglas.json").items() if v["regla"] != "fuera"}
         self.iconos = {int(k): v for k, v in cargar("iconos.json").items()}
         self.db = sqlite3.connect(f"file:{(WOWDATA / 'wow.sqlite').as_posix()}?mode=ro", uri=True)
-        self.matar, self.amor = {}, {}
+        self.matar, self.amor, self.raros = {}, {}, set()
         self.tierra = {}
         for madre, cat in ((42, "kingdoms"), (43, "kalimdor")):
             self.tierra[madre] = cat
@@ -368,9 +369,72 @@ class Generador:
             pos = (orden.index(a["grupo"]), 0 if i in (42, 43) else 1, a["orden"] if not self.tierra.get(i) else 0, es[0], i)
             filas.append((pos, [i, cat, a["puntos"], fac, self.iconos[i], sig, es, en, criterios, hacen_falta]))
         filas.sort(key=lambda f: f[0])
-        return [f[1] for f in filas]
+        return [f[1] for f in filas] + self.propios()
+
+    def propios(self):
+        """Logros nuestros, que no existen en retail: sus números empiezan en 900000."""
+        plagas = []
+        oficiales = {c["texto"]["en_US"]: c["texto"]["es_ES"] for c in self.logros[2556]["criterios"]}
+        for npc in ALIMANAS:
+            ids, (es, en) = self.npc(npc)
+            self.amor.update({x: npc for x in ids})
+            plagas.append(["count", f"love:{npc}", 1, oficiales.get(en, es), en])
+        filas = [[900010, "exploration", 10, None, 132204, None,
+                  ["Alguien tenía que quererlas", "Muestra tu /amor a las alimañas que nadie mira."],
+                  ["Someone Has to Love Them", "Show some /love to the vermin nobody cares about."],
+                  sorted(plagas, key=lambda c: c[3]), None]]
+        for n, (i, cuantos, es, en) in enumerate(SERIE_RAROS):
+            sig = SERIE_RAROS[n + 1][0] if n + 1 < len(SERIE_RAROS) else None
+            filas.append([i, "rares", 10, None, 132212, sig, [es, f"Derrota a {cuantos} criaturas raras distintas."],
+                          [en, f"Defeat {cuantos} different rare creatures."],
+                          [["count", "distinct:rares", cuantos]], None])
+        return filas + self.raros_por_zona()
+
+    def raros_por_zona(self):
+        sitios, zonas, vistos = {}, {}, set()
+        for npc, zona, n in self.db.execute("select npc_id, zone_id, count(*) from ext_npc_spawns group by 1, 2"):
+            sitios.setdefault(npc, []).append((n, -zona))
+        fuera = {x[0] for x in self.db.execute("select npc_id from ext_npc_blacklist")}
+        for npc, amigo in self.db.execute("select ID, friendlyToFaction from questie_npc "
+                                          "where rank in (2, 4) and maxLevel <= 63 order by ID").fetchall():
+            es, en = self.db.execute("select nombre, nombre_en from v_npc where npc_id=?", (npc,)).fetchone()
+            if npc in fuera or en in vistos:
+                continue
+            vistos.add(en)
+            clave = self.matar.setdefault(npc, npc)
+            self.raros.add(clave)
+            # En la lista de una zona, solo los que se sabe dónde salen y puede matar cualquiera.
+            if npc in sitios and not amigo:
+                zonas.setdefault(-max(sitios[npc])[1], []).append(["count", f"kill:{clave}", 1, es, en])
+        filas = []
+        iconos = {a["nombre"]["en_US"]: self.iconos.get(i) for i, a in self.logros.items()}
+        for zona, lista in zonas.items():
+            es, en, continente = self.db.execute("select AreaName_lang_esES, AreaName_lang, ContinentID from AreaTable "
+                                                 "where ID=?", (zona,)).fetchone() or (None, None, None)
+            if continente not in (0, 1, ISLA_ZEPHRAS) or zona in MAZMORRAS_EN_CONTINENTE or len(lista) < 5:
+                continue
+            # Se perdona casi un tercio: alguno puede no salir nunca.
+            bastan = min(15, max(4, round(len(lista) * 0.7)))
+            icono = iconos.get("Explore " + OTRO_NOMBRE.get(en, en)) or 132212
+            filas.append([910000 + zona, "rares", 5, None, icono, None,
+                          [f"Rarezas: {es}", f"Derrota a {bastan} de las criaturas raras de esta zona."],
+                          [f"Rarities: {en}", f"Defeat {bastan} of this zone's rare creatures."],
+                          sorted(lista, key=lambda c: c[3]), bastan])
+        return sorted(filas, key=lambda f: f[6][0])
 
 
+# Culebras, ratas y demás bichos que no están en «A todas las ardillas que he amado» y viven al aire libre.
+ALIMANAS = [2914, 3300, 4953, 4075, 2110, 6271, 4076, 9699, 16030, 12298]
+SERIE_RAROS = [
+    (900001, 10, "Rara avis", "Rare Bird"),
+    (900002, 25, "Buscador de rarezas", "Oddity Seeker"),
+    (900003, 50, "Tras la pista", "On the Trail"),
+    (900004, 100, "Coleccionista de rarezas", "Connoisseur of the Rare"),
+    (900005, 200, "Ni un rincón sin mirar", "No Stone Unturned"),
+]
+ISLA_ZEPHRAS = 2991
+MAZMORRAS_EN_CONTINENTE = {1583}
+OTRO_NOMBRE = {"The Barrens": "Northern Barrens", "Stranglethorn Vale": "Northern Stranglethorn"}
 CONTAR = {
     "tirada_codicia_100": "roll:greed", "tirada_necesidad_100": "roll:need", "mision_mazmorra": "dungeonquest",
     "caida": "fall", "comida_distinta": "distinct:food", "bebida_distinta": "distinct:drink",
@@ -408,6 +472,8 @@ def main():
     salida += ["}", "", "-- PNJ → clave con la que se cuenta (un mismo animal tiene varios números)"]
     for nombre, tabla in (("kill", g.matar), ("love", g.amor)):
         salida.append(f"NS.Data.{nombre} = {{ " + ", ".join(f"[{k}]={v}" for k, v in sorted(tabla.items())) + " }")
+    salida += ["-- Claves de NS.Data.kill que son criaturas raras",
+               "NS.Data.rare = { " + ", ".join(f"[{k}]=true" for k in sorted(g.raros)) + " }"]
     (RAIZ / "Data" / "Achievements.lua").write_text("\n".join(salida) + "\n", encoding="utf-8", newline="\n")
     print(len(filas), "logros;", sum(f[2] for f in filas), "puntos")
     if g.sin_nombre:

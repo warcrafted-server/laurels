@@ -22,7 +22,7 @@ Todo lo que hay que rellenar en CurseForge, listo para copiar.
 ## 2. Resumen (Summary)
 
 ```
-Achievements and Statistics are back: 324 achievements across both factions and your character's full record, in two new tabs that look and feel like the game's own.
+Achievements and Statistics are back: 369 achievements across both factions and your character's full record, in two new tabs that look and feel like the game's own.
 ```
 
 ## 3. Descripción
