@@ -1,6 +1,6 @@
 local _, NS = ...
 -- Contadores propios: lo que el juego no guarda en ningún sitio, desde que se instala el addon.
-NS.Count = { listeners = {} }
+NS.Count = { listeners = {}, lastDistinct = {} }
 local Count = NS.Count
 
 local function store()
@@ -31,5 +31,6 @@ function Count.Distinct(group, id)
     LaurelsCharDB.distinct[group] = seen
     if seen[id] then return end
     seen[id] = true
+    Count.lastDistinct[group] = id
     Count.Add("distinct:" .. group)
 end

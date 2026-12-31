@@ -9,6 +9,7 @@ local queue = {}
 local showing
 
 NS.Settings:Define({ key = "alerts.show", type = "toggle", default = true, section = "general", label = "ALERTS", order = 3 })
+NS.Settings:Define({ key = "alerts.steps", type = "toggle", default = true, section = "general", label = "STEPS_ALERT", order = 5 })
 
 local function build()
     frame = CreateFrame("Button", nil, UIParent)
@@ -86,4 +87,52 @@ Achievements.OnEarned(function(entry)
     if not NS.Settings:Get("alerts.show") then return end
     queue[#queue + 1] = entry
     if not showing then Alert.Next() end
+end)
+
+---------------------------------------------------------------- pasos
+-- Más pequeño y sin sonido, encima del otro; no se queda los clics.
+local STEP_SECONDS = 4
+local small
+local stepTurn = 0
+local function buildSmall()
+    small = CreateFrame("Frame", nil, UIParent)
+    small:Hide()
+    small:SetSize(270, 44)
+    small:SetPoint("BOTTOM", 0, 280)
+    small:SetFrameStrata("DIALOG")
+    small:EnableMouse(true)
+    small:SetMouseClickEnabled(false)
+    local back = small:CreateTexture(nil, "BACKGROUND")
+    back:SetAllPoints()
+    Parts.Atlas(back, "Legacy-Challenge-Cards-Bar")
+    small.Icon = small:CreateTexture(nil, "ARTWORK")
+    small.Icon:SetSize(30, 30)
+    small.Icon:SetPoint("LEFT", 10, 0)
+    small.Amount = small:CreateFontString(nil, "OVERLAY", "GameFontNormal")
+    small.Amount:SetPoint("RIGHT", -14, 0)
+    small.Name = small:CreateFontString(nil, "OVERLAY", "GameFontNormal")
+    small.Name:SetPoint("TOPLEFT", 50, -8)
+    small.Text = small:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
+    small.Text:SetPoint("TOPLEFT", 50, -25)
+    for _, text in ipairs({ small.Name, small.Text }) do
+        text:SetPoint("RIGHT", small.Amount, "LEFT", -8, 0)
+        text:SetJustifyH("LEFT")
+        text:SetWordWrap(false)
+    end
+    small:SetScript("OnEnter", function(self) Parts.Tooltip(self, self.step, { self.name, self.text }) end)
+    small:SetScript("OnLeave", Parts.HideTooltip)
+end
+Achievements.OnStep(function(entry, line, label)
+    if not NS.Settings:Get("alerts.steps") then return end
+    if not small then buildSmall() end
+    small.step = label
+    small.name, small.text = Achievements.Text(entry)
+    small.Icon:SetTexture(entry[5] or 134400)
+    small.Name:SetText(label)
+    small.Text:SetText(small.name)
+    small.Amount:SetText(("%s/%s"):format(line.have, line.need))
+    small:Show()
+    stepTurn = stepTurn + 1
+    local mine = stepTurn
+    C_Timer.After(STEP_SECONDS, function() if mine == stepTurn then small:Hide() end end)
 end)

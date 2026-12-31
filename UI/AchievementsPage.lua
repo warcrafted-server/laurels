@@ -3,9 +3,9 @@ NS.AchievementsPage = {}
 local Page = NS.AchievementsPage
 local Parts, Achievements = NS.Parts, NS.Achievements
 
-local CARD, LINE, HEADER = 92, 18, 30
+local CARD, LINE, HEADER, SHORT = 92, 18, 30, 50
 local COLUMN = 262
-local SUMMARY = "summary"
+local SUMMARY, STEPS = "summary", "steps"
 local page, list, summary
 local selected, words, filter, expanded = SUMMARY, "", "all", nil
 
@@ -187,8 +187,52 @@ local function buildLine(card, index)
     return line
 end
 
+-- Fila corta: un logro reciente o un paso dado.
+local function buildShort(parent)
+    local row = CreateFrame("Button", nil, parent)
+    local back = row:CreateTexture(nil, "BACKGROUND")
+    back:SetAllPoints()
+    Parts.Atlas(back, "Legacy-Challenge-Cards-Bar")
+    row.Icon = row:CreateTexture(nil, "ARTWORK")
+    row.Icon:SetSize(34, 34)
+    row.Icon:SetPoint("LEFT", 10, 0)
+    row.Amount = row:CreateFontString(nil, "ARTWORK", "GameFontNormalLarge")
+    row.Amount:SetPoint("RIGHT", -14, 0)
+    row.Name = row:CreateFontString(nil, "ARTWORK", "GameFontNormal")
+    row.Name:SetPoint("TOPLEFT", 54, -8)
+    row.Text = row:CreateFontString(nil, "ARTWORK", "GameFontHighlightSmall")
+    row.Text:SetPoint("TOPLEFT", 54, -25)
+    for _, text in ipairs({ row.Name, row.Text }) do
+        text:SetPoint("RIGHT", row.Amount, "LEFT", -8, 0)
+        text:SetJustifyH("LEFT")
+        text:SetWordWrap(false)
+    end
+    row:SetHighlightTexture("Interface\\QuestFrame\\UI-QuestTitleHighlight", "ADD")
+    row:SetScript("OnClick", function(self) Page.Open(self.id) end)
+    row:SetScript("OnEnter", function(self) Parts.Tooltip(self, self.title, self.lines) end)
+    row:SetScript("OnLeave", Parts.HideTooltip)
+    function row:Fill(entry, title, text, amount, lines)
+        self.id, self.title, self.lines = entry[1], title, lines
+        self.Icon:SetTexture(entry[5] or 134400)
+        self.Name:SetText(title)
+        self.Text:SetText(text)
+        self.Amount:SetText(amount)
+    end
+    return row
+end
+local function paintStep(row, line, dated)
+    local entry = Achievements.byId[line.id]
+    local name, text = Achievements.Text(entry)
+    local label = Achievements.StepLabel(line)
+    local second = label and name or text
+    if dated then second = ("%s  |cff8c8c8c%s|r"):format(second, when(line.at)) end
+    row:Fill(entry, label or name, second, ("%s/%s"):format(Parts.Number(line.have), Parts.Number(line.need)),
+        label and { name, text, when(line.at) } or { text, when(line.at) })
+end
+
 local function rowsOf(count) return math.ceil(count / 2) end
 local function extent(item)
+    if item.line then return SHORT end
     if item.header then return HEADER end
     if expanded ~= item.entry[1] then return CARD end
     local lines = Page.Details(item.entry)
@@ -205,6 +249,13 @@ local function paint(row, item)
     row.item = item
     row.Header:SetShown(item.header ~= nil)
     row.Card:SetShown(item.entry ~= nil)
+    if item.line and not row.Step then
+        row.Step = buildShort(row)
+        row.Step:SetPoint("TOPLEFT", 7, -2)
+        row.Step:SetPoint("BOTTOMRIGHT", -2, 2)
+    end
+    if row.Step then row.Step:SetShown(item.line ~= nil) end
+    if item.line then paintStep(row.Step, item.line, true) return end
     if item.header then row.Header:SetText(item.header) return end
 
     local card, entry = row.Card, item.entry
@@ -247,43 +298,32 @@ local function paint(row, item)
     end
 end
 
----------------------------------------------------------------- resumen
+---------------------------------------------------------------- resumen y progresos
 local function buildSummary()
     summary = CreateFrame("Frame", nil, page.Right)
     summary:SetAllPoints()
-    local title = summary:CreateFontString(nil, "ARTWORK", "GameFontNormalLarge")
-    title:SetPoint("TOPLEFT", 16, -14)
-    title:SetText(NS.L.RECENT)
-    summary.None = summary:CreateFontString(nil, "ARTWORK", "GameFontDisable")
-    summary.None:SetPoint("TOPLEFT", 16, -44)
-    summary.None:SetText(NS.L.RECENT_NONE)
-    summary.Recent = {}
-    for index = 1, 4 do
-        local row = CreateFrame("Button", nil, summary)
-        row:SetHeight(46)
-        row:SetPoint("TOPLEFT", 12, -36 - (index - 1) * 49)
-        row:SetPoint("RIGHT", -12, 0)
-        local back = row:CreateTexture(nil, "BACKGROUND")
-        back:SetAllPoints()
-        Parts.Atlas(back, "Legacy-Challenge-Cards-Bar")
-        row.Icon = row:CreateTexture(nil, "ARTWORK")
-        row.Icon:SetSize(34, 34)
-        row.Icon:SetPoint("LEFT", 10, 0)
-        row.Name = row:CreateFontString(nil, "ARTWORK", "GameFontNormal")
-        row.Name:SetPoint("TOPLEFT", 54, -8)
-        row.Text = row:CreateFontString(nil, "ARTWORK", "GameFontHighlightSmall")
-        row.Text:SetPoint("TOPLEFT", 54, -25)
-        row.Text:SetPoint("RIGHT", -130, 0)
-        row.Text:SetJustifyH("LEFT")
-        row.Text:SetWordWrap(false)
-        row.Points = row:CreateFontString(nil, "ARTWORK", "GameFontNormalLarge")
-        row.Points:SetPoint("RIGHT", -16, 0)
-        row.Date = row:CreateFontString(nil, "ARTWORK", "GameFontHighlightSmall")
-        row.Date:SetPoint("RIGHT", -52, 0)
-        row:SetHighlightTexture("Interface\\QuestFrame\\UI-QuestTitleHighlight", "ADD")
-        row:SetScript("OnClick", function(self) Page.Open(self.id) end)
-        summary.Recent[index] = row
+    -- Dos columnas: lo conseguido y lo que avanza.
+    local function shortList(right, title, none)
+        local rows = {}
+        local name = summary:CreateFontString(nil, "ARTWORK", "GameFontNormalLarge")
+        name:SetPoint("TOPLEFT", summary, right and "TOP" or "TOPLEFT", right and 10 or 16, -14)
+        name:SetText(title)
+        rows.None = summary:CreateFontString(nil, "ARTWORK", "GameFontDisable")
+        rows.None:SetPoint("TOPLEFT", summary, right and "TOP" or "TOPLEFT", right and 10 or 16, -44)
+        rows.None:SetPoint("RIGHT", summary, right and "RIGHT" or "CENTER", -16, 0)
+        rows.None:SetJustifyH("LEFT")
+        rows.None:SetText(none)
+        for index = 1, 4 do
+            local row = buildShort(summary)
+            row:SetHeight(46)
+            row:SetPoint("TOPLEFT", summary, right and "TOP" or "TOPLEFT", right and 6 or 12, -36 - (index - 1) * 49)
+            row:SetPoint("RIGHT", summary, right and "RIGHT" or "CENTER", right and -12 or -6, 0)
+            rows[index] = row
+        end
+        return rows
     end
+    summary.Recent = shortList(false, NS.L.RECENT, NS.L.RECENT_NONE)
+    summary.Steps = shortList(true, NS.L.STEPS, NS.L.STEPS_NONE)
     local progress = summary:CreateFontString(nil, "ARTWORK", "GameFontNormalLarge")
     progress:SetPoint("TOPLEFT", 16, -244)
     progress:SetText(NS.L.PROGRESS)
@@ -306,20 +346,18 @@ local function buildSummary()
     end
 end
 local function paintSummary()
-    local recent = Achievements.Recent(4)
-    summary.None:SetShown(#recent == 0)
-    for index, row in ipairs(summary.Recent) do
-        local data = recent[index]
+    local recent, steps = Achievements.Recent(4), Achievements.Steps(4)
+    summary.Recent.None:SetShown(#recent == 0)
+    summary.Steps.None:SetShown(#steps == 0)
+    for index = 1, 4 do
+        local data, row = recent[index], summary.Recent[index]
         row:SetShown(data ~= nil)
         if data then
             local name, text = Achievements.Text(data.entry)
-            row.id = data.entry[1]
-            row.Icon:SetTexture(data.entry[5] or 134400)
-            row.Name:SetText(name)
-            row.Text:SetText(text)
-            row.Points:SetText(data.entry[3] > 0 and data.entry[3] or "")
-            row.Date:SetText(when(data.when))
+            row:Fill(data.entry, name, when(data.when), data.entry[3] > 0 and data.entry[3] or "", { text })
         end
+        summary.Steps[index]:SetShown(steps[index] ~= nil)
+        if steps[index] then paintStep(summary.Steps[index], steps[index]) end
     end
     local earned, total = Achievements.Totals()
     summary.Total:Fill(earned, total, NS.L.TOTAL)
@@ -331,7 +369,7 @@ end
 
 ---------------------------------------------------------------- página
 local function tree()
-    local items = { { key = SUMMARY, name = NS.L.SUMMARY } }
+    local items = { { key = SUMMARY, name = NS.L.SUMMARY }, { key = STEPS, name = NS.L.STEPS } }
     for _, category in ipairs(NS.Data.categories) do
         local earned, total = Achievements.Totals(category[1])
         local feats = category[1] == "feats"
@@ -355,17 +393,23 @@ function Page.Refresh(keep)
     local home = words == "" and selected == SUMMARY
     summary:SetShown(home)
     list.box:SetShown(not home)
-    page.Filter:SetShown(not home)
+    local steps = words == "" and selected == STEPS
+    page.Filter:SetShown(not home and not steps)
     page.Empty:Hide()
     if home then
         list.bar:Hide()
         paintSummary()
         return
     end
-    current = Page.Entries()
+    if steps then
+        current = {}
+        for index, line in ipairs(Achievements.Steps(30)) do current[index] = { line = line } end
+    else
+        current = Page.Entries()
+    end
     list:Set(current, keep)
     page.Empty:SetShown(#current == 0)
-    page.Empty:SetText(words ~= "" and NS.L.SEARCH_NONE or NS.L.LIST_NONE)
+    page.Empty:SetText(steps and NS.L.STEPS_NONE or words ~= "" and NS.L.SEARCH_NONE or NS.L.LIST_NONE)
 end
 function Page.Select(key)
     selected, expanded = key, nil

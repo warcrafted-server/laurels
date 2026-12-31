@@ -13,6 +13,10 @@ Con el archivo nuevo hay que cerrar y volver a abrir el juego.
 - [ ] Jefe de mazmorra pendiente; dentro, en combate, sin errores.
 - [ ] Con AllRounder u otros addons que escriben en el recuadro: salen los dos, sin líneas repetidas.
 - [ ] La casilla de las opciones lo quita y lo pone.
+- [ ] Portada: dos columnas sin textos apretados; al beber algo nuevo sale arriba en «Últimos progresos» y como aviso pequeño.
+- [ ] «Últimos progresos», debajo de Resumen: la lista entera; un clic abre el logro.
+- [ ] El aviso pequeño no tapa nada ni se queda los clics; su casilla lo quita.
+- [ ] Los apartados de la izquierda se cierran con otro clic y con su signo.
 
 ## 0.2.0
 

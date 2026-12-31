@@ -85,6 +85,44 @@ assert(Count.Get("prueba:mejor") == 7)
 Count.Distinct("food", 1) Count.Distinct("food", 1) Count.Distinct("food", 2)
 assert(Count.Get("distinct:food") == 2)
 
+-- Últimos progresos: lo que ya se llevaba no sale; cada paso nuevo, una vez, arriba y con su nombre.
+local steps = {}
+A.OnStep(function(entry, line, label) steps[#steps + 1] = { entry[1], label, line.have } end)
+assert(LaurelsCharDB.stepsReady)
+mock.client({ C_Item = { GetItemNameByID = function(id) return ({ [77] = "Jarra festiva" })[id] end } })
+Count.Distinct("drink", 77)
+mock.pass(3)
+local top = A.Steps(5)[1]
+assert(top.id == 1833 and top.have == 1 and top.need == 25 and top.at == 1000)
+assert(A.StepLabel(top) == "Jarra festiva" and #steps >= 1 and steps[#steps][2] == "Jarra festiva")
+local before = #A.Steps(30)
+local told = #steps
+Count.Distinct("drink", 77)
+A.Mark("count")
+mock.pass(3)
+assert(#A.Steps(30) == before and #steps == told)
+-- Un nombre que el cliente aún no tiene no rompe nada: sale el logro solo.
+Count.Distinct("drink", 78)
+mock.pass(3)
+assert(A.Steps(1)[1].have == 2 and A.StepLabel(A.Steps(1)[1]) == nil and #A.Steps(30) == before and #steps == told)
+-- Una lista de requisitos: el paso es el requisito; de lo guardado no se baja.
+local many
+for _, entry in ipairs(NS.Data.achievements) do
+    if #entry[9] > 2 and entry[9][1][1] == "count" and entry[9][1][3] == 1 and not A.Previous(entry) and A.Mine(entry) and not A.EarnedAt(entry[1]) and A.Label(entry[9][1]) ~= "" then many = entry break end
+end
+Count.Add(many[9][1][2])
+mock.pass(3)
+local found
+for _, line in ipairs(A.Steps(30)) do if line.id == many[1] then found = line end end
+assert(found and found.have == 1 and A.StepLabel(found) == A.Label(many[9][1]))
+LaurelsCharDB.counters[many[9][1][2]] = nil
+A.Mark("count")
+mock.pass(3)
+Count.Add(many[9][1][2])
+mock.pass(3)
+assert(A.Steps(1)[1] == found or A.Steps(1)[1].id ~= many[1], "no se repite")
+told = #steps
+
 -- Un contador que llega a su meta da el logro.
 for _ = 1, 5 do Count.Add("dungeonquest") end
 mock.pass(3)
@@ -140,6 +178,9 @@ assert(Count.Get("distinct:rares") == 2 and Count.Get("kill:1412") == 1)
 for key in pairs(NS.Data.rare) do rare(key, 5) end
 mock.pass(3)
 assert(A.EarnedAt(900001) and A.EarnedAt(900005) and A.EarnedAt(910017))
+-- Al conseguirlo deja de ser un progreso.
+assert(LaurelsCharDB.steps[900001] == nil)
+for _, line in ipairs(LaurelsCharDB.log) do assert(not A.EarnedAt(line.id)) end
 
 -- Las alimañas que faltaban en la lista oficial.
 assert(NS.Data.love[2914] == 2914 and NS.Data.love[1412] == 1412)

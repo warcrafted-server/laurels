@@ -103,8 +103,32 @@ mock.event("PLAYER_LEVEL_UP", 40)
 mock.pass(2)
 assert(A.EarnedAt(9) and not alert.shown)
 
+-- Un paso: aviso pequeño que se va solo, portada y lista entera; desde ahí se abre el logro.
+mock.client({ C_Item = { GetItemNameByID = function() return "Jarra festiva" end } })
+NS.Count.Distinct("drink", 77)
+mock.pass(2)
+local small
+for _, frame in ipairs(mock.frames) do if frame.step == "Jarra festiva" then small = frame end end
+assert(small and small.shown and small.mouseClicks == false and small.Amount.text == "1/25")
+mock.pass(10)
+assert(not small.shown)
+Host.Open("achievements")
+Page.Select("summary")
+local short
+for _, frame in ipairs(mock.frames) do if frame.Fill and frame.id == 1833 and frame.shown then short = frame end end
+assert(short and short.Name.text == "Jarra festiva" and short.Amount.text == "1/25")
+Page.Select("steps")
+assert(not Page.Get().Filter:IsShown() and not Page.Get().Empty:IsShown())
+short:RunScript("OnClick")
+assert(has(Page.Entries(), 1833) and Page.Get().Filter:IsShown())
+Host.Close()
+NS.Settings:Set("alerts.steps", false)
+NS.Count.Distinct("drink", 78)
+mock.pass(2)
+assert(not small.shown and A.Steps(1)[1].have == 2)
+
 -- Opciones del juego.
-assert(mock.options.boxes.Laurels_alerts and mock.options.boxes.Laurels_minimap and mock.options.boxes.Laurels_updates)
+assert(mock.options.boxes.Laurels_alerts and mock.options.boxes.Laurels_steps and mock.options.boxes.Laurels_minimap and mock.options.boxes.Laurels_updates)
 
 -- Dentro de la ventana de Legado: se quita su página y se le devuelve al volver.
 local legacy = CreateFrame("Frame", nil, UIParent)

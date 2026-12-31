@@ -37,6 +37,7 @@ function CreateFrame(frameType, name, parent, template)
     function frame:SetResizable(value) self.resizable = value end
     function frame:SetClampedToScreen(value) self.clamped = value end
     function frame:SetMovable(value) self.movable = value end
+    function frame:SetMouseClickEnabled(value) self.mouseClicks = value end
     function frame:EnableMouse(value) self.mouseEnabled = value end
     function frame:StartMoving() self.moving = true end
     function frame:StopMovingOrSizing() self.moving = false end
