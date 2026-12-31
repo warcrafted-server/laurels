@@ -43,3 +43,4 @@ UI/Alert.lua
 UI/Options.lua
 UI/Menu.lua
 UI/MinimapButton.lua
+tools/Demo.lua

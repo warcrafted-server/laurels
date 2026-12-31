@@ -24,6 +24,8 @@ def generar():
         elif linea.startswith("## IconTexture:"):
             linea = linea.replace(f"AddOns/{NOMBRE}/", f"AddOns/{NOMBRE}Dev/")
         salida.append(linea)
+    # Las capturas no se publican.
+    salida.append("tools/Demo.lua")
     return "\n".join(salida) + "\n"
 
 
