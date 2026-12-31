@@ -20,6 +20,7 @@ Para trabajar con el código, mira [docs/DESARROLLO.md](docs/DESARROLLO.md).
 - **Sin legado todavía:** un clic en el botón del minimapa abre las mismas páginas en su propia ventana.
 - Elige una categoría a la izquierda, busca por nombre o enseña solo los conseguidos o los incompletos. Al pulsar un logro se ve qué te falta.
 - Cuando consigues uno sale un aviso; si lo pulsas, se abre ese logro.
+- **Ruta de exploración (opcional):** si tienes [Trailwise](https://campfire.techmarc.es/trailwise), los logros de exploración pendientes llevan el botón **Ruta**, que te guía por las zonas que te faltan. Sin él, todo lo demás funciona igual.
 
 ## Qué cuenta y desde cuándo
 

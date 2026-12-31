@@ -18,7 +18,7 @@ read_globals = {
     "C_ChatInfo", "C_MapExplorationInfo", "Enum", "GetNumGroupMembers", "IsInGroup", "IsInGuild", "IsInInstance", "IsInRaid", -- Updates.lua
     "CreateFrame", "UIParent", "GameTooltip", "Minimap", "UISpecialFrames", "DEFAULT_CHAT_FRAME",
     "C_Timer", "C_AddOns", "GetAddOnMetadata", "IsAddOnLoaded", "InCombatLockdown", "GetCursorPosition",
-    "GetLocale", "GetBuildInfo", "GetTime", "time", "debugstack", "issecretvalue",
+    "Trailwise", "GetLocale", "GetBuildInfo", "GetTime", "time", "debugstack", "issecretvalue",
     "UnitName", "UnitLevel", "UnitClass", "LOCALIZED_CLASS_NAMES_MALE",
     "PanelTemplates_SetTab", "PanelTemplates_SetNumTabs", "PanelTemplates_TabResize",
     "ButtonFrameTemplate_HideButtonBar", "ScrollUtil",

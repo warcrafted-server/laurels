@@ -83,6 +83,7 @@ function CreateFrame(frameType, name, parent, template)
     function frame:SetTexCoord(...) self.texCoord = { ... } end
     function frame:SetDrawLayer(value) self.drawLayer = value end
     function frame:SetEnabled(value) self.enabled = value end
+    function frame:SetMotionScriptsWhileDisabled() end
     function frame:SetFrameStrata(value) self.strata = value end
     function frame:SetFrameLevel(value) self.level = value end
     function frame:GetFrameLevel() return self.level or 1 end
@@ -264,7 +265,7 @@ SlashCmdList = {}
 function time() return mock.clock or 123 end
 function GetLocale() return "enUS" end
 function GetBuildInfo() return "1.0", "build-1", "today", 16001 end
-function GetAddOnMetadata(_, key) if key == "Version" then return "0.5.0" elseif key == "Author" then return "WarCrafted" end end
+function GetAddOnMetadata(_, key) if key == "Version" then return "0.6.0" elseif key == "Author" then return "WarCrafted" end end
 function IsAddOnLoaded() return false end
 C_AddOns = { IsAddOnLoaded = function() return false end }
 C_QuestLog = {}

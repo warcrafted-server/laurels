@@ -148,6 +148,16 @@ local function buildCard(row)
     card.Date = card:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
     card.Date:SetPoint("TOP", card.Shield, "BOTTOM", 0, -3)
     card.Date:SetTextColor(0.55, 0.9, 0.45)
+    -- Comparte sitio con la fecha: solo sale en los logros de exploración pendientes.
+    card.Route = CreateFrame("Button", nil, card, "UIPanelButtonTemplate")
+    card.Route:SetSize(82, 20)
+    card.Route:SetPoint("TOP", card.Shield, "BOTTOM", 0, -2)
+    card.Route:SetMotionScriptsWhileDisabled(true)
+    card.Route:SetScript("OnClick", function() NS.Route.Toggle(row.item.entry) end)
+    card.Route:SetScript("OnEnter", function(self)
+        Parts.Tooltip(self, self:GetText(), { NS.L["ROUTE_TIP_" .. self.state] })
+    end)
+    card.Route:SetScript("OnLeave", Parts.HideTooltip)
     card.More = card:CreateTexture(nil, "OVERLAY")
     card.More:SetSize(14, 14)
     card.More:SetPoint("TOPLEFT", 6, -72)
@@ -270,6 +280,13 @@ local function paint(row, item)
     card.Points:SetText(entry[3] > 0 and entry[3] or "")
     card.Shield:SetShown(entry[3] > 0)
     card.Date:SetText(when(earned))
+    local route = not earned and NS.Route.State(entry) or nil
+    card.Route.state = route
+    card.Route:SetShown(route ~= nil)
+    if route then
+        card.Route:SetText(route == "stop" and NS.L.ROUTE_STOP or NS.L.ROUTE)
+        card.Route:SetEnabled(route ~= "far")
+    end
     for _, texture in ipairs({ card.Back, card.Ribbon, card.Icon, card.IconFrame, card.Shield }) do texture:SetDesaturated(not earned) end
     local tone = earned and 1 or 0.75
     card.Back:SetVertexColor(tone, tone, tone)
@@ -470,3 +487,4 @@ function Page.Get()
     return page
 end
 Achievements.OnChange(function() Page.Refresh(true) end)
+NS.Route.OnChange(function() Page.Refresh(true) end)

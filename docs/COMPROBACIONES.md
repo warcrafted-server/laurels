@@ -2,6 +2,17 @@
 
 Una sección por versión. Márcala cuando se haya probado en el juego y anota el resultado en la columna «Probada» de `docs/PUBLICACIONES.md`.
 
+## 0.6.0
+
+Con los archivos nuevos hay que cerrar y volver a abrir el juego. Con Trailwise activo.
+
+- [ ] Un logro de exploración pendiente del continente en el que estás lleva el botón «Ruta» bajo el escudo; en otro continente sale apagado y el recuadro dice por qué.
+- [ ] Al pulsarlo, la flecha y el camino van a la zona más cercana que falta; al descubrirla, pasa sola a la siguiente.
+- [ ] Con la ruta de misiones encendida no se pisan: al pulsar «Parar ruta» vuelve la de misiones.
+- [ ] «Parar ruta» también está en el menú del botón del minimapa.
+- [ ] Al salir y volver a entrar, la ruta sigue.
+- [ ] Sin Trailwise no hay botón ni errores.
+
 ## 0.5.0
 
 Con los archivos nuevos hay que cerrar y volver a abrir el juego.

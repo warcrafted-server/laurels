@@ -87,7 +87,8 @@ end
 local function nearZone(world, north, west)
     local close = {}
     for _, one in ipairs(zones[world] or {}) do
-        if toEdge(one.place, north, west) <= EDGE and pending(one.entry) and not told("zone:" .. one.place[2]) then
+        if toEdge(one.place, north, west) <= EDGE and pending(one.entry) and not told("zone:" .. one.place[2])
+            and not (NS.Route and NS.Route.Active(one.entry)) then
             close[#close + 1] = { one = one, yards = Places.Between(north, west, one.place[4], one.place[5]) }
         end
     end
