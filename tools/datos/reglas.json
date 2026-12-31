@@ -1,0 +1,2222 @@
+{
+"6": {
+"probar": false,
+"regla": "nivel",
+"valor": "10",
+"nota": ""
+},
+"7": {
+"probar": false,
+"regla": "nivel",
+"valor": "20",
+"nota": ""
+},
+"8": {
+"probar": false,
+"regla": "nivel",
+"valor": "30",
+"nota": ""
+},
+"9": {
+"probar": false,
+"regla": "nivel",
+"valor": "40",
+"nota": ""
+},
+"14782": {
+"probar": false,
+"regla": "nivel",
+"valor": "50",
+"nota": ""
+},
+"14783": {
+"probar": false,
+"regla": "nivel",
+"valor": "60",
+"nota": ""
+},
+"7382": {
+"probar": false,
+"regla": "clases_max",
+"valor": "2",
+"nota": ""
+},
+"7383": {
+"probar": false,
+"regla": "clases_max",
+"valor": "3",
+"nota": ""
+},
+"7384": {
+"probar": false,
+"regla": "clases_max",
+"valor": "5",
+"nota": ""
+},
+"7380": {
+"probar": false,
+"regla": "bandos_max",
+"valor": "",
+"nota": ""
+},
+"1176": {
+"probar": false,
+"regla": "oro",
+"valor": "333 100",
+"nota": ""
+},
+"1177": {
+"probar": false,
+"regla": "oro",
+"valor": "333 1000",
+"nota": ""
+},
+"1178": {
+"probar": false,
+"regla": "oro",
+"valor": "333 5000",
+"nota": ""
+},
+"1180": {
+"probar": false,
+"regla": "oro",
+"valor": "333 10000",
+"nota": ""
+},
+"1181": {
+"probar": false,
+"regla": "oro",
+"valor": "333 25000",
+"nota": ""
+},
+"889": {
+"probar": false,
+"regla": "hechizo",
+"valor": "33391,33392",
+"nota": ""
+},
+"890": {
+"probar": false,
+"regla": "fuera",
+"valor": "montura voladora",
+"nota": ""
+},
+"892": {
+"probar": false,
+"regla": "fuera",
+"valor": "montura voladora",
+"nota": ""
+},
+"546": {
+"probar": false,
+"regla": "fuera",
+"valor": "en Forever el banco se amplía por pestañas (42191)",
+"nota": ""
+},
+"42191": {
+"probar": false,
+"regla": "pestanas_banco",
+"valor": "6",
+"nota": "ver cuántas se pueden comprar"
+},
+"545": {
+"probar": true,
+"regla": "estadistica",
+"valor": "1147 1",
+"nota": ""
+},
+"557": {
+"probar": false,
+"regla": "equipo_completo",
+"valor": "3",
+"nota": "texto: sin nivel mínimo de objeto"
+},
+"556": {
+"probar": false,
+"regla": "equipo_completo",
+"valor": "4",
+"nota": "texto: sin nivel mínimo de objeto"
+},
+"705": {
+"probar": false,
+"regla": "armas",
+"valor": "4 300",
+"nota": "texto: 300 en vez de 400"
+},
+"16": {
+"probar": false,
+"regla": "habilidad",
+"valor": "162 300",
+"nota": "texto: 300 en vez de 400"
+},
+"558": {
+"probar": false,
+"regla": "contar",
+"valor": "tirada_codicia_100 1",
+"nota": "texto: sin nivel mínimo de objeto"
+},
+"559": {
+"probar": false,
+"regla": "contar",
+"valor": "tirada_necesidad_100 1",
+"nota": "texto: sin nivel mínimo de objeto"
+},
+"503": {
+"probar": false,
+"regla": "estadistica",
+"valor": "98 50",
+"nota": ""
+},
+"504": {
+"probar": false,
+"regla": "estadistica",
+"valor": "98 100",
+"nota": ""
+},
+"505": {
+"probar": false,
+"regla": "estadistica",
+"valor": "98 250",
+"nota": ""
+},
+"506": {
+"probar": false,
+"regla": "estadistica",
+"valor": "98 500",
+"nota": ""
+},
+"507": {
+"probar": false,
+"regla": "estadistica",
+"valor": "98 1000",
+"nota": ""
+},
+"508": {
+"probar": false,
+"regla": "estadistica",
+"valor": "98 1500",
+"nota": ""
+},
+"32": {
+"probar": false,
+"regla": "estadistica",
+"valor": "98 2000",
+"nota": ""
+},
+"978": {
+"probar": false,
+"regla": "estadistica",
+"valor": "98 3000",
+"nota": ""
+},
+"4956": {
+"probar": false,
+"regla": "contar",
+"valor": "mision_mazmorra 5",
+"nota": ""
+},
+"4957": {
+"probar": false,
+"regla": "contar",
+"valor": "mision_mazmorra 20",
+"nota": ""
+},
+"1182": {
+"probar": false,
+"regla": "oro",
+"valor": "326 10000",
+"nota": ""
+},
+"940": {
+"probar": false,
+"regla": "mision",
+"valor": "208",
+"nota": ""
+},
+"7520": {
+"probar": false,
+"regla": "fuera",
+"valor": "sus doce logros son de expansiones",
+"nota": ""
+},
+"42": {
+"probar": false,
+"regla": "zonas",
+"valor": "776,761,765,766,775,627,778,772,779,780,768,774,769,781,782,773,802,841,777,770,771",
+"nota": ""
+},
+"43": {
+"probar": false,
+"regla": "zonas",
+"valor": "728,736,842,750,857,844,845,846,847,848,850,849,851,852,853,854,855,856",
+"nota": ""
+},
+"776": {
+"regla": "zona",
+"valor": "776",
+"nota": "",
+"probar": true
+},
+"627": {
+"regla": "zona",
+"valor": "627",
+"nota": "",
+"probar": true
+},
+"768": {
+"regla": "zona",
+"valor": "768",
+"nota": "",
+"probar": true
+},
+"779": {
+"regla": "zona",
+"valor": "779",
+"nota": "",
+"probar": true
+},
+"802": {
+"regla": "zona",
+"valor": "802",
+"nota": "",
+"probar": true
+},
+"841": {
+"regla": "zona",
+"valor": "841",
+"nota": "",
+"probar": true
+},
+"769": {
+"regla": "zona",
+"valor": "769",
+"nota": "",
+"probar": true
+},
+"780": {
+"regla": "zona",
+"valor": "780",
+"nota": "",
+"probar": true
+},
+"778": {
+"regla": "zona",
+"valor": "778",
+"nota": "",
+"probar": true
+},
+"772": {
+"regla": "zona",
+"valor": "772",
+"nota": "",
+"probar": true
+},
+"782": {
+"regla": "zona",
+"valor": "782",
+"nota": "",
+"probar": true
+},
+"765": {
+"regla": "zona",
+"valor": "765",
+"nota": "",
+"probar": true
+},
+"781": {
+"regla": "zona",
+"valor": "781",
+"nota": "",
+"probar": true
+},
+"4995": {
+"probar": false,
+"regla": "fuera",
+"valor": "zona que no está separada en Forever",
+"nota": ""
+},
+"761": {
+"regla": "zona",
+"valor": "761",
+"nota": "",
+"probar": true
+},
+"773": {
+"regla": "zona",
+"valor": "773",
+"nota": "",
+"probar": true
+},
+"774": {
+"regla": "zona",
+"valor": "774",
+"nota": "",
+"probar": true
+},
+"766": {
+"regla": "zona",
+"valor": "766",
+"nota": "",
+"probar": true
+},
+"775": {
+"regla": "zona",
+"valor": "775",
+"nota": "",
+"probar": true
+},
+"777": {
+"regla": "zona",
+"valor": "777",
+"nota": "",
+"probar": true
+},
+"770": {
+"regla": "zona",
+"valor": "770",
+"nota": "",
+"probar": true
+},
+"771": {
+"regla": "zona",
+"valor": "771",
+"nota": "",
+"probar": true
+},
+"728": {
+"regla": "zona",
+"valor": "728",
+"nota": "",
+"probar": true
+},
+"736": {
+"regla": "zona",
+"valor": "736",
+"nota": "",
+"probar": true
+},
+"842": {
+"regla": "zona",
+"valor": "842",
+"nota": "",
+"probar": true
+},
+"750": {
+"regla": "zona",
+"valor": "750",
+"nota": "",
+"probar": true
+},
+"4996": {
+"probar": false,
+"regla": "fuera",
+"valor": "zona que no está separada en Forever",
+"nota": ""
+},
+"844": {
+"regla": "zona",
+"valor": "844",
+"nota": "",
+"probar": true
+},
+"845": {
+"regla": "zona",
+"valor": "845",
+"nota": "",
+"probar": true
+},
+"846": {
+"regla": "zona",
+"valor": "846",
+"nota": "",
+"probar": true
+},
+"847": {
+"regla": "zona",
+"valor": "847",
+"nota": "",
+"probar": true
+},
+"848": {
+"regla": "zona",
+"valor": "848",
+"nota": "",
+"probar": true
+},
+"850": {
+"regla": "zona",
+"valor": "850",
+"nota": "",
+"probar": true
+},
+"849": {
+"regla": "zona",
+"valor": "849",
+"nota": "",
+"probar": true
+},
+"851": {
+"regla": "zona",
+"valor": "851",
+"nota": "",
+"probar": true
+},
+"852": {
+"regla": "zona",
+"valor": "852",
+"nota": "",
+"probar": true
+},
+"853": {
+"regla": "zona",
+"valor": "853",
+"nota": "",
+"probar": true
+},
+"854": {
+"regla": "zona",
+"valor": "854",
+"nota": "",
+"probar": true
+},
+"855": {
+"regla": "zona",
+"valor": "855",
+"nota": "",
+"probar": true
+},
+"856": {
+"regla": "zona",
+"valor": "856",
+"nota": "",
+"probar": true
+},
+"857": {
+"regla": "zona",
+"valor": "857",
+"nota": "",
+"probar": true
+},
+"964": {
+"probar": true,
+"regla": "contar",
+"valor": "caida 1",
+"nota": ""
+},
+"1244": {
+"probar": true,
+"regla": "lista",
+"valor": "libro",
+"nota": "por el título al abrirlo; en los datos solo hay 6 de los 42, los demás se ven en el juego"
+},
+"1832": {
+"probar": false,
+"regla": "contar",
+"valor": "comida_distinta 50",
+"nota": ""
+},
+"1833": {
+"probar": false,
+"regla": "contar",
+"valor": "bebida_distinta 25",
+"nota": ""
+},
+"2556": {
+"probar": true,
+"regla": "lista",
+"valor": "matar 16068,14881,1412,6271,4076,2914,3300,16030,15476,4075,9699",
+"nota": ""
+},
+"1206": {
+"probar": false,
+"regla": "lista",
+"valor": "amor 6368,620,2442,883,890,4166,5951,9600,721,2098,1933,249476,1412,10685,1420,2620",
+"nota": "por nombre: hay varios ID por animal"
+},
+"238": {
+"probar": false,
+"regla": "estadistica",
+"valor": "588 1",
+"nota": ""
+},
+"513": {
+"probar": false,
+"regla": "estadistica",
+"valor": "588 100",
+"nota": ""
+},
+"515": {
+"probar": false,
+"regla": "estadistica",
+"valor": "588 500",
+"nota": ""
+},
+"516": {
+"probar": false,
+"regla": "estadistica",
+"valor": "588 1000",
+"nota": ""
+},
+"512": {
+"probar": false,
+"regla": "estadistica",
+"valor": "588 5000",
+"nota": ""
+},
+"509": {
+"probar": false,
+"regla": "estadistica",
+"valor": "588 10000",
+"nota": ""
+},
+"239": {
+"probar": false,
+"regla": "estadistica",
+"valor": "588 25000",
+"nota": ""
+},
+"869": {
+"probar": false,
+"regla": "estadistica",
+"valor": "588 50000",
+"nota": ""
+},
+"870": {
+"probar": false,
+"regla": "estadistica",
+"valor": "588 100000",
+"nota": ""
+},
+"1157": {
+"probar": false,
+"regla": "estadistica",
+"valor": "319 1",
+"nota": ""
+},
+"245": {
+"probar": true,
+"regla": "lista",
+"valor": "golpe_clase 1,2,3,4,5,7,8,9,11",
+"nota": ""
+},
+"246": {
+"probar": true,
+"regla": "lista",
+"valor": "golpe_raza 2,5,6,8,96",
+"nota": ""
+},
+"1005": {
+"probar": true,
+"regla": "lista",
+"valor": "golpe_raza 1,3,4,7,95",
+"nota": ""
+},
+"247": {
+"probar": false,
+"regla": "contar",
+"valor": "abrazo_enemigo_muerto 1",
+"nota": ""
+},
+"389": {
+"probar": false,
+"regla": "objeto",
+"valor": "18706",
+"nota": ""
+},
+"396": {
+"probar": false,
+"regla": "objeto",
+"valor": "19024",
+"nota": "la misión no está en los datos del cliente; el abalorio sí"
+},
+"388": {
+"probar": true,
+"regla": "contar",
+"valor": "muerte_capital_propia 50",
+"nota": ""
+},
+"1006": {
+"probar": true,
+"regla": "contar",
+"valor": "muerte_capital_propia 50",
+"nota": ""
+},
+"603": {
+"probar": true,
+"regla": "lista",
+"valor": "muerte_capital 5 ventormenta,forjaz,darnassus",
+"nota": ""
+},
+"604": {
+"probar": true,
+"regla": "lista",
+"valor": "muerte_capital 5 orgrimmar,trueno,entranas",
+"nota": ""
+},
+"614": {
+"probar": true,
+"regla": "lista",
+"valor": "matar 4949,3057,10181",
+"nota": "texto: tres jefes"
+},
+"619": {
+"probar": true,
+"regla": "lista",
+"valor": "matar 1748,2784,7999",
+"nota": "texto: tres jefes"
+},
+"727": {
+"probar": false,
+"regla": "montura",
+"valor": "22717,22718,22719,22720,22721,22722,22723,22724",
+"nota": ""
+},
+"229": {
+"probar": false,
+"regla": "batalla",
+"valor": "muertes_honor 30",
+"nota": ""
+},
+"714": {
+"probar": false,
+"regla": "facciones",
+"valor": "510,729,889",
+"nota": ""
+},
+"907": {
+"probar": false,
+"regla": "facciones",
+"valor": "509,730,890",
+"nota": ""
+},
+"908": {
+"probar": false,
+"regla": "contar",
+"valor": "batalla_nivel_maximo 100",
+"nota": ""
+},
+"909": {
+"probar": false,
+"regla": "contar",
+"valor": "batalla_nivel_maximo 100",
+"nota": ""
+},
+"227": {
+"probar": false,
+"regla": "batalla",
+"valor": "dano_o_cura 300000",
+"nota": "valorar bajarlo: es una cifra de nivel 80"
+},
+"231": {
+"probar": false,
+"regla": "batalla",
+"valor": "golpes_gracia_sin_morir 20",
+"nota": ""
+},
+"230": {
+"probar": false,
+"regla": "meta",
+"valor": "1167,1169,1172",
+"nota": ""
+},
+"1175": {
+"probar": false,
+"regla": "meta",
+"valor": "1167,1169,1172",
+"nota": ""
+},
+"218": {
+"probar": false,
+"regla": "estadistica",
+"valor": "49 1",
+"nota": ""
+},
+"219": {
+"probar": false,
+"regla": "estadistica",
+"valor": "49 100",
+"nota": ""
+},
+"221": {
+"probar": false,
+"regla": "columna",
+"valor": "av_cementerio_asaltado 50",
+"nota": ""
+},
+"222": {
+"probar": false,
+"regla": "columna",
+"valor": "av_torre_defendida 50",
+"nota": ""
+},
+"224": {
+"probar": true,
+"regla": "contar",
+"valor": "muerte_sala_general 50",
+"nota": ""
+},
+"1151": {
+"probar": true,
+"regla": "contar",
+"valor": "muerte_sala_general 50",
+"nota": ""
+},
+"225": {
+"probar": true,
+"regla": "batalla_ganada",
+"valor": "av_dos_minas",
+"nota": ""
+},
+"1164": {
+"probar": true,
+"regla": "batalla_ganada",
+"valor": "av_dos_minas",
+"nota": ""
+},
+"226": {
+"probar": false,
+"regla": "batalla_ganada",
+"valor": "av_minutos 6",
+"nota": ""
+},
+"223": {
+"probar": false,
+"regla": "fuera",
+"valor": "no se puede saber si la víctima iba montada",
+"nota": ""
+},
+"220": {
+"probar": true,
+"regla": "batalla_ganada",
+"valor": "av_perfecta",
+"nota": ""
+},
+"873": {
+"probar": true,
+"regla": "batalla_ganada",
+"valor": "av_perfecta",
+"nota": ""
+},
+"582": {
+"probar": true,
+"regla": "batalla",
+"valor": "av_estrella",
+"nota": ""
+},
+"706": {
+"probar": false,
+"regla": "montura",
+"valor": "23509",
+"nota": ""
+},
+"707": {
+"probar": false,
+"regla": "montura",
+"valor": "23510",
+"nota": ""
+},
+"708": {
+"probar": false,
+"regla": "faccion",
+"valor": "729",
+"nota": ""
+},
+"709": {
+"probar": false,
+"regla": "faccion",
+"valor": "730",
+"nota": ""
+},
+"1166": {
+"probar": false,
+"regla": "fuera",
+"valor": "el objeto no existe en Forever",
+"nota": ""
+},
+"1167": {
+"probar": false,
+"regla": "meta",
+"valor": "219,221,222,1151,224,225,1164,220,873,582,707,706",
+"nota": ""
+},
+"154": {
+"probar": false,
+"regla": "estadistica",
+"valor": "51 1",
+"nota": ""
+},
+"155": {
+"probar": false,
+"regla": "estadistica",
+"valor": "51 100",
+"nota": ""
+},
+"165": {
+"probar": false,
+"regla": "batalla_ganada",
+"valor": "ab_rival_a_cero",
+"nota": ""
+},
+"158": {
+"probar": false,
+"regla": "estadistica",
+"valor": "64348 50",
+"nota": ""
+},
+"73": {
+"probar": false,
+"regla": "batalla",
+"valor": "ab_asaltos 3",
+"nota": ""
+},
+"1153": {
+"probar": false,
+"regla": "batalla",
+"valor": "ab_defensas 3",
+"nota": ""
+},
+"157": {
+"probar": false,
+"regla": "estadistica",
+"valor": "64349 50",
+"nota": ""
+},
+"161": {
+"probar": false,
+"regla": "batalla_ganada",
+"valor": "ab_remontada 500",
+"nota": ""
+},
+"156": {
+"probar": false,
+"regla": "contar",
+"valor": "ab_cinco_bases 10",
+"nota": ""
+},
+"159": {
+"probar": false,
+"regla": "batalla_ganada",
+"valor": "ab_minutos 6",
+"nota": ""
+},
+"162": {
+"probar": false,
+"regla": "batalla_ganada",
+"valor": "ab_diferencia 50",
+"nota": ""
+},
+"710": {
+"probar": false,
+"regla": "faccion",
+"valor": "510",
+"nota": ""
+},
+"711": {
+"probar": false,
+"regla": "faccion",
+"valor": "509",
+"nota": ""
+},
+"583": {
+"probar": false,
+"regla": "batalla",
+"valor": "ab_asaltos_y_defensas 2",
+"nota": ""
+},
+"584": {
+"probar": true,
+"regla": "batalla",
+"valor": "ab_muertes_por_base 5",
+"nota": ""
+},
+"1169": {
+"probar": false,
+"regla": "meta",
+"valor": "155,165,158,73,1153,157,161,156,159,162,583,584",
+"nota": ""
+},
+"166": {
+"probar": false,
+"regla": "estadistica",
+"valor": "105 1",
+"nota": ""
+},
+"167": {
+"probar": false,
+"regla": "estadistica",
+"valor": "105 100",
+"nota": ""
+},
+"199": {
+"probar": false,
+"regla": "estadistica",
+"valor": "395 1",
+"nota": ""
+},
+"200": {
+"probar": false,
+"regla": "estadistica",
+"valor": "586 50",
+"nota": ""
+},
+"872": {
+"probar": false,
+"regla": "batalla",
+"valor": "ws_devueltas 5",
+"nota": ""
+},
+"206": {
+"probar": true,
+"regla": "contar",
+"valor": "portador_muerto 100",
+"nota": ""
+},
+"1252": {
+"probar": true,
+"regla": "contar",
+"valor": "portador_muerto 100",
+"nota": ""
+},
+"168": {
+"probar": false,
+"regla": "batalla_ganada",
+"valor": "ws_tres_a_cero",
+"nota": ""
+},
+"201": {
+"probar": false,
+"regla": "batalla_ganada",
+"valor": "ws_minutos 7",
+"nota": ""
+},
+"204": {
+"probar": false,
+"regla": "batalla",
+"valor": "ws_capturas_sin_morir 3",
+"nota": ""
+},
+"712": {
+"probar": false,
+"regla": "faccion",
+"valor": "889",
+"nota": ""
+},
+"713": {
+"probar": false,
+"regla": "faccion",
+"valor": "890",
+"nota": ""
+},
+"1259": {
+"probar": false,
+"regla": "fuera",
+"valor": "no se puede leer la mejora de velocidad del enemigo",
+"nota": ""
+},
+"203": {
+"probar": true,
+"regla": "batalla",
+"valor": "ws_portador_en_sala 2",
+"nota": ""
+},
+"1251": {
+"probar": true,
+"regla": "batalla",
+"valor": "ws_portador_en_sala 2",
+"nota": ""
+},
+"202": {
+"probar": false,
+"regla": "contar",
+"valor": "ws_captura_75s 1",
+"nota": ""
+},
+"1502": {
+"probar": false,
+"regla": "contar",
+"valor": "ws_captura_75s 1",
+"nota": ""
+},
+"207": {
+"probar": false,
+"regla": "fuera",
+"valor": "no se puede comprobar quién lleva la otra bandera",
+"nota": ""
+},
+"1172": {
+"probar": false,
+"regla": "meta",
+"valor": "167,199,200,872,168,201,204,203,1251,202,1502,206,1252",
+"nota": ""
+},
+"629": {
+"probar": false,
+"regla": "jefe",
+"valor": "estadistica 15027",
+"nota": "texto: Bazzalan"
+},
+"628": {
+"probar": false,
+"regla": "jefe",
+"valor": "estadistica 63570",
+"nota": "texto: Edwin VanCleef"
+},
+"630": {
+"probar": false,
+"regla": "jefe",
+"valor": "estadistica 15028",
+"nota": ""
+},
+"631": {
+"probar": false,
+"regla": "jefe",
+"valor": "estadistica 1092",
+"nota": "texto: Archimago Arugal"
+},
+"632": {
+"probar": false,
+"regla": "jefe",
+"valor": "estadistica 6137",
+"nota": ""
+},
+"633": {
+"probar": false,
+"regla": "jefe",
+"valor": "estadistica 15029",
+"nota": "texto: Bazil Thredd"
+},
+"635": {
+"probar": false,
+"regla": "jefe",
+"valor": "estadistica 6139",
+"nota": ""
+},
+"634": {
+"probar": false,
+"regla": "jefe",
+"valor": "estadistica 6140",
+"nota": ""
+},
+"636": {
+"probar": false,
+"regla": "jefe",
+"valor": "estadistica 6141",
+"nota": ""
+},
+"637": {
+"probar": false,
+"regla": "jefe",
+"valor": "estadistica 6786",
+"nota": ""
+},
+"638": {
+"probar": false,
+"regla": "jefe",
+"valor": "estadistica 6142",
+"nota": ""
+},
+"639": {
+"probar": false,
+"regla": "jefe",
+"valor": "estadistica 1094",
+"nota": ""
+},
+"640": {
+"probar": false,
+"regla": "jefe",
+"valor": "estadistica 6143",
+"nota": ""
+},
+"641": {
+"probar": false,
+"regla": "jefe",
+"valor": "estadistica 6144",
+"nota": ""
+},
+"642": {
+"probar": false,
+"regla": "jefe",
+"valor": "estadistica 1095",
+"nota": ""
+},
+"643": {
+"probar": false,
+"regla": "jefe",
+"valor": "estadistica 6145",
+"nota": ""
+},
+"1307": {
+"probar": false,
+"regla": "jefe",
+"valor": "estadistica 1096",
+"nota": ""
+},
+"644": {
+"probar": false,
+"regla": "jefes",
+"valor": "encuentro 346,349,368 estadistica 368=6146",
+"nota": ""
+},
+"645": {
+"probar": false,
+"regla": "jefe",
+"valor": "estadistica 15030",
+"nota": ""
+},
+"646": {
+"probar": false,
+"regla": "jefes",
+"valor": "encuentro 478,484 estadistica 484=15031",
+"nota": ""
+},
+"2188": {
+"probar": true,
+"regla": "contar",
+"valor": "crias_15s 50",
+"nota": ""
+},
+"1283": {
+"probar": false,
+"regla": "meta",
+"valor": "628,629,630,631,632,633,634,635,636,637,638,639,640,641,642,643,644,645,646",
+"nota": ""
+},
+"689": {
+"probar": false,
+"regla": "jefe",
+"valor": "encuentro 723",
+"nota": ""
+},
+"686": {
+"probar": false,
+"regla": "jefe",
+"valor": "encuentro 672",
+"nota": ""
+},
+"685": {
+"probar": false,
+"regla": "jefe",
+"valor": "encuentro 617",
+"nota": ""
+},
+"687": {
+"probar": false,
+"regla": "jefe",
+"valor": "encuentro 717",
+"nota": ""
+},
+"684": {
+"probar": false,
+"regla": "jefe",
+"valor": "estadistica 1098",
+"nota": ""
+},
+"688": {
+"probar": false,
+"regla": "jefe",
+"valor": "encuentro 793",
+"nota": ""
+},
+"560": {
+"probar": false,
+"regla": "jefe",
+"valor": "encuentro 790",
+"nota": ""
+},
+"1285": {
+"probar": false,
+"regla": "meta",
+"valor": "685,686,687,689",
+"nota": ""
+},
+"116": {
+"probar": false,
+"regla": "profesion_primaria",
+"valor": "150",
+"nota": ""
+},
+"731": {
+"probar": false,
+"regla": "profesion_primaria",
+"valor": "225",
+"nota": ""
+},
+"732": {
+"probar": false,
+"regla": "profesion_primaria",
+"valor": "300",
+"nota": ""
+},
+"730": {
+"probar": false,
+"regla": "habilidades",
+"valor": "356,129,185 300",
+"nota": "texto: 300 en vez de 450"
+},
+"121": {
+"probar": false,
+"regla": "habilidad",
+"valor": "185 150",
+"nota": ""
+},
+"122": {
+"probar": false,
+"regla": "habilidad",
+"valor": "185 225",
+"nota": ""
+},
+"123": {
+"probar": false,
+"regla": "habilidad",
+"valor": "185 300",
+"nota": ""
+},
+"1795": {
+"probar": false,
+"regla": "estadistica",
+"valor": "1745 25",
+"nota": ""
+},
+"1796": {
+"probar": false,
+"regla": "estadistica",
+"valor": "1745 50",
+"nota": ""
+},
+"1797": {
+"probar": false,
+"regla": "estadistica",
+"valor": "1745 75",
+"nota": ""
+},
+"1798": {
+"probar": false,
+"regla": "estadistica",
+"valor": "1745 100",
+"nota": ""
+},
+"1799": {
+"probar": false,
+"regla": "fuera",
+"valor": "no hay 160 recetas en Forever",
+"nota": ""
+},
+"877": {
+"probar": false,
+"regla": "fuera",
+"valor": "la receta no existe en Forever",
+"nota": ""
+},
+"1563": {
+"probar": false,
+"regla": "fuera",
+"valor": "solo sobrevive un logro de la lista",
+"nota": ""
+},
+"126": {
+"probar": false,
+"regla": "habilidad",
+"valor": "356 150",
+"nota": ""
+},
+"127": {
+"probar": false,
+"regla": "habilidad",
+"valor": "356 225",
+"nota": ""
+},
+"128": {
+"probar": false,
+"regla": "habilidad",
+"valor": "356 300",
+"nota": ""
+},
+"153": {
+"probar": false,
+"regla": "contar",
+"valor": "pesca_banco 1",
+"nota": ""
+},
+"1257": {
+"probar": true,
+"regla": "lista",
+"valor": "pesca_restos",
+"nota": "en los datos solo consta Restos flotantes"
+},
+"150": {
+"probar": false,
+"regla": "lista",
+"valor": "pesca_ciudad orgrimmar,ventormenta",
+"nota": ""
+},
+"878": {
+"probar": false,
+"regla": "pescado",
+"valor": "6360,13917,13913,6295,13887,13905,6364",
+"nota": ""
+},
+"1243": {
+"probar": false,
+"regla": "hechizo",
+"valor": "43308",
+"nota": ""
+},
+"1556": {
+"probar": false,
+"regla": "estadistica",
+"valor": "1518 25",
+"nota": ""
+},
+"1557": {
+"probar": false,
+"regla": "estadistica",
+"valor": "1518 50",
+"nota": ""
+},
+"1558": {
+"probar": false,
+"regla": "estadistica",
+"valor": "1518 100",
+"nota": ""
+},
+"1559": {
+"probar": false,
+"regla": "estadistica",
+"valor": "1518 250",
+"nota": ""
+},
+"1560": {
+"probar": false,
+"regla": "estadistica",
+"valor": "1518 500",
+"nota": ""
+},
+"1561": {
+"probar": false,
+"regla": "estadistica",
+"valor": "1518 1000",
+"nota": ""
+},
+"1516": {
+"probar": false,
+"regla": "meta",
+"valor": "153,1257,150,878,1243,1561",
+"nota": ""
+},
+"131": {
+"probar": false,
+"regla": "habilidad",
+"valor": "129 150",
+"nota": ""
+},
+"132": {
+"probar": false,
+"regla": "habilidad",
+"valor": "129 225",
+"nota": ""
+},
+"133": {
+"probar": false,
+"regla": "habilidad",
+"valor": "129 300",
+"nota": ""
+},
+"522": {
+"probar": false,
+"regla": "exaltadas",
+"valor": "1",
+"nota": ""
+},
+"523": {
+"probar": false,
+"regla": "exaltadas",
+"valor": "5",
+"nota": ""
+},
+"524": {
+"probar": false,
+"regla": "exaltadas",
+"valor": "10",
+"nota": ""
+},
+"521": {
+"probar": false,
+"regla": "exaltadas",
+"valor": "15",
+"nota": ""
+},
+"520": {
+"probar": false,
+"regla": "exaltadas",
+"valor": "20",
+"nota": ""
+},
+"519": {
+"probar": false,
+"regla": "exaltadas",
+"valor": "25",
+"nota": ""
+},
+"762": {
+"probar": false,
+"regla": "facciones",
+"valor": "76,530,81,68",
+"nota": "texto: 4 facciones"
+},
+"948": {
+"probar": false,
+"regla": "facciones",
+"valor": "47,54,69,72",
+"nota": "texto: 4 facciones"
+},
+"942": {
+"probar": false,
+"regla": "fuera",
+"valor": "repite 944",
+"nota": ""
+},
+"943": {
+"probar": false,
+"regla": "fuera",
+"valor": "repite 944",
+"nota": ""
+},
+"945": {
+"probar": false,
+"regla": "fuera",
+"valor": "repite 946",
+"nota": ""
+},
+"953": {
+"probar": false,
+"regla": "faccion",
+"valor": "609",
+"nota": "texto: solo el Círculo Cenarion"
+},
+"946": {
+"probar": false,
+"regla": "faccion",
+"valor": "529",
+"nota": ""
+},
+"944": {
+"probar": false,
+"regla": "faccion",
+"valor": "576",
+"nota": ""
+},
+"955": {
+"probar": false,
+"regla": "faccion",
+"valor": "749",
+"nota": ""
+},
+"956": {
+"probar": false,
+"regla": "faccion",
+"valor": "910",
+"nota": ""
+},
+"605": {
+"probar": false,
+"regla": "misiones_n",
+"valor": "1 8653,8647,8649,8722,8716,8674,8642,8675,8636,8683,8643,8651,8652,8645,8688,8650,8714,8670,8720,8717,8686,8680,8715,8721,8673,8725,8679,8685,8723,8682,8724,8671,8684,8681,8726,8672,8654,8719,8676,8713,8635,8644,8619,8727,8718,8866,8646,8677,8678,8648",
+"nota": ""
+},
+"606": {
+"probar": false,
+"regla": "misiones_n",
+"valor": "5 8653,8647,8649,8722,8716,8674,8642,8675,8636,8683,8643,8651,8652,8645,8688,8650,8714,8670,8720,8717,8686,8680,8715,8721,8673,8725,8679,8685,8723,8682,8724,8671,8684,8681,8726,8672,8654,8719,8676,8713,8635,8644,8619,8727,8718,8866,8646,8677,8678,8648",
+"nota": ""
+},
+"607": {
+"probar": false,
+"regla": "misiones_n",
+"valor": "10 8653,8647,8649,8722,8716,8674,8642,8675,8636,8683,8643,8651,8652,8645,8688,8650,8714,8670,8720,8717,8686,8680,8715,8721,8673,8725,8679,8685,8723,8682,8724,8671,8684,8681,8726,8672,8654,8719,8676,8713,8635,8644,8619,8727,8718,8866,8646,8677,8678,8648",
+"nota": ""
+},
+"608": {
+"probar": false,
+"regla": "misiones_n",
+"valor": "25 8653,8647,8649,8722,8716,8674,8642,8675,8636,8683,8643,8651,8652,8645,8688,8650,8714,8670,8720,8717,8686,8680,8715,8721,8673,8725,8679,8685,8723,8682,8724,8671,8684,8681,8726,8672,8654,8719,8676,8713,8635,8644,8619,8727,8718,8866,8646,8677,8678,8648",
+"nota": ""
+},
+"609": {
+"probar": false,
+"regla": "misiones_n",
+"valor": "50 8653,8647,8649,8722,8716,8674,8642,8675,8636,8683,8643,8651,8652,8645,8688,8650,8714,8670,8720,8717,8686,8680,8715,8721,8673,8725,8679,8685,8723,8682,8724,8671,8684,8681,8726,8672,8654,8719,8676,8713,8635,8644,8619,8727,8718,8866,8646,8677,8678,8648",
+"nota": ""
+},
+"626": {
+"probar": false,
+"regla": "objeto",
+"valor": "21154,21542",
+"nota": ""
+},
+"1281": {
+"probar": false,
+"regla": "usar",
+"valor": "21576 10 25s",
+"nota": ""
+},
+"1552": {
+"probar": false,
+"regla": "usar",
+"valor": "21747 10 30s",
+"nota": ""
+},
+"937": {
+"probar": false,
+"regla": "mision",
+"valor": "8868",
+"nota": ""
+},
+"912": {
+"probar": false,
+"regla": "misiones",
+"valor": "8653,8647,8649,8722,8716,8674,8642,8675,8636,8683,8643,8651,8652,8645,8688,8650,8714",
+"nota": ""
+},
+"911": {
+"probar": false,
+"regla": "misiones",
+"valor": "8670,8720,8717,8686,8680,8715,8721,8673,8725,8679,8685,8723,8682,8724,8671,8684,8681,8726,8672,8654,8719",
+"nota": ""
+},
+"910": {
+"probar": false,
+"regla": "misiones",
+"valor": "8676,8713,8635,8644,8619,8727",
+"nota": ""
+},
+"915": {
+"probar": false,
+"regla": "misiones",
+"valor": "8718,8866,8646",
+"nota": ""
+},
+"914": {
+"probar": false,
+"regla": "misiones",
+"valor": "8677,8678,8648",
+"nota": ""
+},
+"913": {
+"probar": false,
+"regla": "meta",
+"valor": "912,911,910,914,915,609,626,1281,1552,937",
+"nota": ""
+},
+"1701": {
+"probar": false,
+"regla": "lista",
+"valor": "usar 21816,21817,21818,21819,21820,21821,21822,21823",
+"nota": ""
+},
+"1699": {
+"probar": false,
+"regla": "lista",
+"valor": "petalos",
+"nota": "texto: las siete combinaciones que existen"
+},
+"1704": {
+"probar": false,
+"regla": "lista",
+"valor": "loco_de_amor",
+"nota": "texto: los lugares que existen"
+},
+"1694": {
+"probar": false,
+"regla": "objeto",
+"valor": "22279",
+"nota": "texto: sin la caja, que no existe"
+},
+"1703": {
+"probar": false,
+"regla": "objeto",
+"valor": "22206",
+"nota": "texto: solo rosas rojas"
+},
+"1700": {
+"probar": false,
+"regla": "objeto",
+"valor": "22235",
+"nota": ""
+},
+"1696": {
+"probar": false,
+"regla": "fuera",
+"valor": "el objeto no existe en Forever",
+"nota": ""
+},
+"1188": {
+"probar": true,
+"regla": "usar",
+"valor": "22200 10",
+"nota": ""
+},
+"1702": {
+"probar": false,
+"regla": "lista",
+"valor": "usar 22236,22237,22238,22239",
+"nota": ""
+},
+"1693": {
+"probar": false,
+"regla": "meta",
+"valor": "1188,1699,1702,1701,1703,1704",
+"nota": ""
+},
+"2676": {
+"probar": false,
+"regla": "fuera",
+"valor": "los huevos no se pueden distinguir",
+"nota": ""
+},
+"2417": {
+"probar": false,
+"regla": "fuera",
+"valor": "el chocolate no existe en Forever",
+"nota": ""
+},
+"2418": {
+"probar": false,
+"regla": "fuera",
+"valor": "el chocolate no existe en Forever",
+"nota": ""
+},
+"248": {
+"probar": false,
+"regla": "objetos",
+"valor": "6833,6835",
+"nota": ""
+},
+"249": {
+"probar": false,
+"regla": "objeto",
+"valor": "7809",
+"nota": ""
+},
+"1791": {
+"probar": true,
+"regla": "contar",
+"valor": "hogar_con_huerfano 1",
+"nota": ""
+},
+"1788": {
+"probar": false,
+"regla": "fuera",
+"valor": "casi ninguna de esas comidas existe en Forever",
+"nota": ""
+},
+"1789": {
+"probar": false,
+"regla": "fuera",
+"valor": "no hay misiones diarias",
+"nota": ""
+},
+"1792": {
+"probar": false,
+"regla": "mision",
+"valor": "171,5502",
+"nota": ""
+},
+"275": {
+"probar": false,
+"regla": "lista",
+"valor": "mascota 23007,23015,23002",
+"nota": "texto: las tres mascotas de Forever"
+},
+"1793": {
+"probar": false,
+"regla": "meta",
+"valor": "1791,1792",
+"nota": ""
+},
+"271": {
+"probar": false,
+"regla": "fuera",
+"valor": "el conjunto no existe en Forever",
+"nota": ""
+},
+"1145": {
+"probar": false,
+"regla": "mision",
+"valor": "9339,9365",
+"nota": ""
+},
+"1022": {
+"probar": false,
+"regla": "fuera",
+"valor": "las hogueras no se pueden honrar una a una",
+"nota": ""
+},
+"1023": {
+"probar": false,
+"regla": "fuera",
+"valor": "las hogueras no se pueden honrar una a una",
+"nota": ""
+},
+"1028": {
+"probar": false,
+"regla": "fuera",
+"valor": "las hogueras no se pueden profanar una a una",
+"nota": ""
+},
+"1029": {
+"probar": false,
+"regla": "fuera",
+"valor": "las hogueras no se pueden profanar una a una",
+"nota": ""
+},
+"1025": {
+"probar": false,
+"regla": "fuera",
+"valor": "las hogueras no se pueden honrar una a una",
+"nota": ""
+},
+"1026": {
+"probar": false,
+"regla": "fuera",
+"valor": "las hogueras no se pueden honrar una a una",
+"nota": ""
+},
+"1031": {
+"probar": false,
+"regla": "fuera",
+"valor": "las hogueras no se pueden profanar una a una",
+"nota": ""
+},
+"1032": {
+"probar": false,
+"regla": "fuera",
+"valor": "las hogueras no se pueden profanar una a una",
+"nota": ""
+},
+"1035": {
+"probar": false,
+"regla": "fuera",
+"valor": "depende de las hogueras",
+"nota": ""
+},
+"1037": {
+"probar": false,
+"regla": "fuera",
+"valor": "depende de las hogueras",
+"nota": ""
+},
+"1038": {
+"probar": false,
+"regla": "fuera",
+"valor": "solo sobrevive un logro de la lista",
+"nota": ""
+},
+"1039": {
+"probar": false,
+"regla": "fuera",
+"valor": "solo sobrevive un logro de la lista",
+"nota": ""
+},
+"972": {
+"probar": false,
+"regla": "objeto",
+"valor": "20393",
+"nota": "texto: bolsa de golosinas, sin cubos"
+},
+"288": {
+"probar": false,
+"regla": "fuera",
+"valor": "no existe el efecto en Forever",
+"nota": ""
+},
+"289": {
+"probar": false,
+"regla": "fuera",
+"valor": "el Jinete decapitado no existe en Forever",
+"nota": ""
+},
+"979": {
+"probar": false,
+"regla": "objeto",
+"valor": "20391,20392,20561,20562,20563,20564,20565,20566,20567,20568,20569,20570,20571,20572,20573,20574",
+"nota": ""
+},
+"284": {
+"probar": false,
+"regla": "lista",
+"valor": "objeto 20391,20392,20561,20562,20563,20564,20565,20566,20567,20568,20569,20570,20571,20572,20573,20574",
+"nota": "texto: 16 máscaras"
+},
+"981": {
+"probar": false,
+"regla": "fuera",
+"valor": "el objeto no existe en Forever",
+"nota": ""
+},
+"1040": {
+"probar": false,
+"regla": "misiones",
+"valor": "1658,8373",
+"nota": "texto: las dos misiones que existen"
+},
+"1041": {
+"probar": false,
+"regla": "misiones",
+"valor": "1657,8322,8409",
+"nota": "texto: las tres misiones que existen"
+},
+"283": {
+"probar": true,
+"regla": "lista",
+"valor": "varita 20397,20398,20399,20409,20410,20411,20414",
+"nota": ""
+},
+"292": {
+"probar": false,
+"regla": "fuera",
+"valor": "la mascota y el yelmo los soltaba el Jinete decapitado",
+"nota": ""
+},
+"963": {
+"probar": false,
+"regla": "fuera",
+"valor": "no hay cubos de caramelos",
+"nota": ""
+},
+"966": {
+"probar": false,
+"regla": "fuera",
+"valor": "no hay cubos de caramelos",
+"nota": ""
+},
+"965": {
+"probar": false,
+"regla": "fuera",
+"valor": "no hay cubos de caramelos",
+"nota": ""
+},
+"967": {
+"probar": false,
+"regla": "fuera",
+"valor": "no hay cubos de caramelos",
+"nota": ""
+},
+"1656": {
+"probar": false,
+"regla": "meta",
+"valor": "972,1040,1041,283",
+"nota": ""
+},
+"273": {
+"probar": false,
+"regla": "mision",
+"valor": "8746,8762",
+"nota": ""
+},
+"252": {
+"probar": false,
+"regla": "fuera",
+"valor": "el objeto no existe en Forever",
+"nota": ""
+},
+"259": {
+"probar": true,
+"regla": "usar_en",
+"valor": "17202 3057",
+"nota": "texto: Cairne Pezuña de Sangre"
+},
+"1255": {
+"probar": true,
+"regla": "usar_en",
+"valor": "17202 2784",
+"nota": "texto: rey Magni Barbabronce"
+},
+"277": {
+"probar": false,
+"regla": "contar",
+"valor": "pastel_abrigado 1",
+"nota": "texto: con un gorro de invierno puesto"
+},
+"279": {
+"probar": false,
+"regla": "mision",
+"valor": "6984,7045",
+"nota": ""
+},
+"1687": {
+"probar": false,
+"regla": "fuera",
+"valor": "el objeto no existe en Forever",
+"nota": ""
+},
+"1685": {
+"probar": true,
+"regla": "usar_en",
+"valor": "21519 5661",
+"nota": "texto: solo el hermano Malach"
+},
+"1686": {
+"probar": true,
+"regla": "lista",
+"valor": "usar_en 21519 739,927,8140,1444,5489,12336,1351,5484",
+"nota": ""
+},
+"1688": {
+"probar": false,
+"regla": "lista",
+"valor": "fabricar 17197,17198",
+"nota": "texto: galleta y ponche"
+},
+"1689": {
+"probar": false,
+"regla": "mision",
+"valor": "8744,8767,8768,8769,8788,8803",
+"nota": ""
+},
+"1690": {
+"probar": false,
+"regla": "fuera",
+"valor": "el disfraz no existe en Forever",
+"nota": ""
+},
+"1691": {
+"probar": false,
+"regla": "meta",
+"valor": "273,259,1255,277,279,1685,1686,1688,1689",
+"nota": ""
+},
+"2144": {
+"probar": false,
+"regla": "meta",
+"valor": "913,1693,1793,1656,1691",
+"nota": ""
+},
+"621": {
+"probar": false,
+"regla": "tabardos",
+"valor": "1",
+"nota": ""
+},
+"1020": {
+"probar": false,
+"regla": "tabardos",
+"valor": "10",
+"nota": ""
+},
+"1021": {
+"probar": false,
+"regla": "tabardos",
+"valor": "25",
+"nota": ""
+},
+"2141": {
+"probar": false,
+"regla": "monturas",
+"valor": "10",
+"nota": ""
+},
+"2142": {
+"probar": false,
+"regla": "monturas",
+"valor": "25",
+"nota": ""
+},
+"2143": {
+"probar": false,
+"regla": "monturas",
+"valor": "50",
+"nota": ""
+},
+"429": {
+"probar": false,
+"regla": "objeto_puesto",
+"valor": "17182,289295",
+"nota": ""
+},
+"428": {
+"probar": false,
+"regla": "objeto_puesto",
+"valor": "19019,289294",
+"nota": ""
+},
+"425": {
+"probar": false,
+"regla": "objeto_puesto",
+"valor": "22589,22630,22631,22632",
+"nota": ""
+},
+"5533": {
+"probar": false,
+"regla": "mision",
+"valor": "8745",
+"nota": ""
+},
+"454": {
+"probar": false,
+"regla": "titulo",
+"valor": "1271",
+"nota": ""
+},
+"468": {
+"probar": false,
+"regla": "titulo",
+"valor": "1272",
+"nota": ""
+},
+"453": {
+"probar": false,
+"regla": "titulo",
+"valor": "1273",
+"nota": ""
+},
+"450": {
+"probar": false,
+"regla": "titulo",
+"valor": "1274",
+"nota": ""
+},
+"452": {
+"probar": false,
+"regla": "titulo",
+"valor": "1275",
+"nota": ""
+},
+"451": {
+"probar": false,
+"regla": "titulo",
+"valor": "1276",
+"nota": ""
+},
+"449": {
+"probar": false,
+"regla": "titulo",
+"valor": "1277",
+"nota": ""
+},
+"469": {
+"probar": false,
+"regla": "titulo",
+"valor": "1278",
+"nota": ""
+},
+"448": {
+"probar": false,
+"regla": "titulo",
+"valor": "1279",
+"nota": ""
+},
+"447": {
+"probar": false,
+"regla": "titulo",
+"valor": "1280",
+"nota": ""
+},
+"444": {
+"probar": false,
+"regla": "titulo",
+"valor": "1281",
+"nota": ""
+},
+"446": {
+"probar": false,
+"regla": "titulo",
+"valor": "1282",
+"nota": ""
+},
+"445": {
+"probar": false,
+"regla": "titulo",
+"valor": "1283",
+"nota": ""
+},
+"443": {
+"probar": false,
+"regla": "titulo",
+"valor": "1284",
+"nota": ""
+},
+"442": {
+"probar": false,
+"regla": "titulo",
+"valor": "1258",
+"nota": ""
+},
+"470": {
+"probar": false,
+"regla": "titulo",
+"valor": "1259",
+"nota": ""
+},
+"471": {
+"probar": false,
+"regla": "titulo",
+"valor": "1260",
+"nota": ""
+},
+"441": {
+"probar": false,
+"regla": "titulo",
+"valor": "1261",
+"nota": ""
+},
+"440": {
+"probar": false,
+"regla": "titulo",
+"valor": "1262",
+"nota": ""
+},
+"439": {
+"probar": false,
+"regla": "titulo",
+"valor": "1263",
+"nota": ""
+},
+"472": {
+"probar": false,
+"regla": "titulo",
+"valor": "1264",
+"nota": ""
+},
+"438": {
+"probar": false,
+"regla": "titulo",
+"valor": "1309",
+"nota": ""
+},
+"437": {
+"probar": false,
+"regla": "titulo",
+"valor": "1265",
+"nota": ""
+},
+"436": {
+"probar": false,
+"regla": "titulo",
+"valor": "1266",
+"nota": ""
+},
+"435": {
+"probar": false,
+"regla": "titulo",
+"valor": "1267",
+"nota": ""
+},
+"473": {
+"probar": false,
+"regla": "titulo",
+"valor": "1268",
+"nota": ""
+},
+"434": {
+"probar": false,
+"regla": "titulo",
+"valor": "1269",
+"nota": ""
+},
+"433": {
+"probar": false,
+"regla": "titulo",
+"valor": "1270",
+"nota": ""
+}
+}

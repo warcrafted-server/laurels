@@ -1,0 +1,76 @@
+# Ficha de CurseForge: Laurels
+
+Todo lo que hay que rellenar en CurseForge, listo para copiar.
+
+## 1. Datos del proyecto
+
+| Campo | Valor |
+|---|---|
+| Nombre | `Laurels – Achievements & Statistics` |
+| Juego / tipo | World of Warcraft → Addons |
+| Categorías | Achievements (principal), Quests & Leveling, PvP |
+| Versión de juego | WoW Forever (Interface 16001) |
+| Logo | `docs/img/logo.png` (400×400) |
+| Licencia | «Other» → WNCL-1.0 (`https://github.com/warcrafted-server/laurels/blob/master/LICENSE`) |
+| Wiki | `https://campfire.techmarc.es/laurels` (cuando la página esté en la web) |
+| Source | `https://github.com/warcrafted-server/laurels` |
+| Issues | las del propio CurseForge |
+| Website (Social links) | `https://campfire.techmarc.es` |
+| Donaciones | `https://buymeacoffee.com/campfireaddons` |
+| Project ID | pendiente |
+
+## 2. Resumen (Summary)
+
+```
+Achievements and Statistics are back: 324 achievements to earn and your character's full record, in two new tabs that look and feel like the game's own.
+```
+
+## 3. Descripción
+
+En [CURSEFORGE_DESCRIPCION.md](CURSEFORGE_DESCRIPCION.md): se copia y se pega entera.
+
+## 4. Imágenes
+
+Capturas que tiene que hacer el usuario en el juego:
+
+| Archivo | Qué se ve |
+|---|---|
+| `docs/img/laurels-0.1.0-logros.png` | El resumen de logros con las barras por categoría (principal) |
+| `docs/img/laurels-0.1.0-categoria.png` | Una categoría con un logro abierto y sus requisitos |
+| `docs/img/laurels-0.1.0-estadisticas.png` | Las estadísticas de un personaje con datos |
+| `docs/img/laurels-0.1.0-aviso.png` | El aviso al conseguir un logro |
+
+Con ellas se hacen las láminas de 1280×720 (`herramientas/laminas.py` de `addons-web`).
+
+Galería, en este orden, desde `addons-web/curseforge/laurels/`:
+
+| Archivo | Título |
+|---|---|
+| `laurels-1.jpg` | `324 achievements, sorted by category` |
+| `laurels-2.jpg` | `See exactly what is left for each one` |
+| `laurels-3.jpg` | `Your character's full statistics` |
+| `laurels-4.jpg` | `A proper toast when you earn one` |
+
+## 5. Primera subida paso a paso (solo una vez)
+
+1. **Crear el proyecto** en el Author Portal de CurseForge: World of Warcraft → Addons, con los datos de arriba.
+2. **Project ID**: aparece en la ficha del proyecto; va en `## X-Curse-Project-ID` del `.toc`.
+3. **Clave (`CF_API_KEY`)**: se crea en <https://www.curseforge.com/account/api-tokens> y se guarda en GitHub, en Settings → Secrets and variables → Actions → New repository secret. Nunca va en el repositorio, en un archivo ni en el chat.
+4. **Subir a GitHub**, con la aprobación del usuario, y comprobar que las pruebas quedan en verde.
+5. **Primera versión**: tag `vX.Y.Z`, cuando se pida; `release.yml` empaqueta y sube a CurseForge y GitHub.
+6. **Comprobar** en CurseForge el archivo, la versión de juego y el registro de cambios en los dos idiomas.
+
+## 6. Cada publicación
+
+- El registro de cambios sale de `docs/RELEASE_NOTES.md` (generado desde `docs/notas/`).
+- Si la versión cambia algo de lo que cuentan la descripción, el resumen o las capturas, se actualiza este documento en el mismo commit y se pega el texto nuevo en CurseForge.
+- Tras publicar, se anota la fecha en `docs/PUBLICACIONES.md`.
+
+## 7. Estado de la ficha
+
+| Elemento | Estado |
+|---|---|
+| Nombre, resumen, descripción, categorías, licencia, enlaces | redactados |
+| Logo | pendiente del arte |
+| Capturas y láminas | pendientes |
+| Project ID y `CF_API_KEY` | pendientes del usuario |

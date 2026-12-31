@@ -1,0 +1,118 @@
+local mock = dofile("tests/wowmock.lua")
+LaurelsDB, LaurelsCharDB = nil, nil
+mock.clock = 1000
+local level = 25
+mock.client({
+    UnitLevel = function() return level end,
+    GetStatistic = function(id, index) if index then return nil, nil, ({ 98, 60 })[index] end return id == 98 and "60" or "--" end,
+    GetStatisticsCategoryList = function() return { 21 } end,
+    GetCategoryInfo = function() return "Misiones", -1 end,
+    GetCategoryNumAchievements = function() return 2 end,
+    GetAchievementInfo = function(id) return id, id == 98 and "Misiones completadas" or "Muertes totales" end,
+    GetAchievementNumCriteria = function() return 0 end,
+    GetAchievementCriteriaInfo = function() return nil, nil, nil, 0 end,
+})
+local NS = mock.loadAddon("Laurels")
+local A, Page, Stats, Host = NS.Achievements, NS.AchievementsPage, NS.StatisticsPage, NS.Host
+mock.event("ADDON_LOADED", "Laurels")
+mock.event("PLAYER_LOGIN")
+mock.event("PLAYER_ENTERING_WORLD")
+mock.pass(40)
+
+local function has(items, id)
+    for _, item in ipairs(items) do if item.entry and item.entry[1] == id then return item end end
+end
+
+-- Ventana propia con las dos pestañas.
+Host.Open("achievements")
+assert(Host.IsShown() and LaurelsFrame.titleValue == NS.L.ACHIEVEMENTS)
+assert(#LaurelsFrame.tabs == 2)
+LaurelsFrame.tabs[2].mouseUp(LaurelsFrame.tabs[2], "LeftButton", true)
+assert(LaurelsFrame.titleValue == NS.L.STATISTICS)
+LaurelsFrame.tabs[1].mouseUp(LaurelsFrame.tabs[1], "LeftButton", true)
+assert(LaurelsFrame.titleValue == NS.L.ACHIEVEMENTS)
+
+-- Serie de niveles: solo el último conseguido y el siguiente.
+Page.Select("character")
+local items = Page.Entries()
+assert(has(items, 7) and has(items, 8) and not has(items, 6) and not has(items, 9))
+Page.SetFilter("earned")
+items = Page.Entries()
+assert(has(items, 7) and not has(items, 8))
+Page.SetFilter("missing")
+items = Page.Entries()
+assert(not has(items, 7) and has(items, 8))
+Page.SetFilter("all")
+
+-- Buscar: en todas las categorías, sin tildes ni mayúsculas, y la serie entera.
+Page.Search("LEVEL 10")
+assert(has(Page.Entries(), 6))
+Page.Search("zzzz")
+assert(#Page.Entries() == 0)
+Page.Search("")
+assert(NS.Parts.Fold("Áéñ") == NS.Parts.Fold("áén"))
+
+-- Todas las categorías se pintan y todos los logros tienen detalle legible.
+for _, category in ipairs(NS.Data.categories) do Page.Select(category[1]) end
+for _, entry in ipairs(NS.Data.achievements) do
+    for _, line in ipairs((Page.Details(entry))) do assert(type(line.label) == "string", entry[1]) end
+end
+Page.Open(6)
+assert(has(Page.Entries(), 7))
+
+-- Estadísticas.
+Host.Open("statistics")
+Stats.Select(21)
+assert(#Stats.Entries() == 2)
+Stats.Search("muertes")
+assert(#Stats.Entries() == 2 and Stats.Entries()[1].header)
+Stats.Search("")
+Host.Close()
+assert(not Host.IsShown())
+
+-- Aviso al conseguir un logro: se enseña, abre el logro y se va solo.
+local alert
+level = 30
+mock.event("PLAYER_LEVEL_UP", 30)
+mock.pass(2)
+for _, frame in ipairs(mock.frames) do if frame.id == 8 and frame.Points then alert = frame end end
+assert(alert and alert.shown)
+alert:RunScript("OnClick", "LeftButton")
+assert(Host.IsShown() and has(Page.Entries(), 8))
+mock.pass(10)
+assert(not alert.shown)
+Host.Close()
+NS.Settings:Set("alerts.show", false)
+level = 40
+mock.event("PLAYER_LEVEL_UP", 40)
+mock.pass(2)
+assert(A.EarnedAt(9) and not alert.shown)
+
+-- Opciones del juego.
+assert(mock.options.boxes.Laurels_alerts and mock.options.boxes.Laurels_minimap and mock.options.boxes.Laurels_updates)
+
+-- Dentro de la ventana de Legado: se quita su página y se le devuelve al volver.
+local legacy = CreateFrame("Frame", nil, UIParent)
+legacy.SetTitle = function(self, text) self.titleValue = text end
+legacy.Pages, legacy.Tabs, legacy.currentPage = {}, {}, 1
+for index = 1, 2 do
+    legacy.Pages[index] = CreateFrame("Frame", nil, legacy)
+    legacy.Tabs[index] = CreateFrame("Frame", nil, legacy, "LargeSideTabButtonTemplate")
+end
+legacy.SelectPage = function(self, page)
+    self.currentPage = page
+    for index, frame in ipairs(self.Pages) do frame:SetShown(index == page) end
+end
+mock.client({ LegacySystemFrame = legacy })
+local before = #mock.frames
+mock.event("ADDON_LOADED", "Blizzard_LegacySystem")
+local tabs = {}
+for index = before + 1, #mock.frames do if mock.frames[index].key then tabs[#tabs + 1] = mock.frames[index] end end
+assert(#tabs == 2, #tabs)
+tabs[1].mouseUp(tabs[1], "LeftButton", true)
+assert(legacy.titleValue == NS.L.ACHIEVEMENTS and not legacy.Pages[1]:IsShown())
+assert(Page.Get():GetParent() == legacy and Page.Get():IsShown())
+legacy:SelectPage(2)
+assert(legacy.Pages[2]:IsShown() and not Page.Get():IsShown())
+mock.event("ADDON_LOADED", "Blizzard_LegacySystem")
+mock.clean()

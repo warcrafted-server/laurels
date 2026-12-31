@@ -1,0 +1,45 @@
+## Interface: 16001
+## Title: Laurels (dev)
+## Notes: Laurels: achievements and statistics for WoW Forever, like in retail. Hundreds of achievements and all your character's numbers, with the game's own look.|n|n|cffffd100Visit our website:|r campfire.techmarc.es
+## Notes-enGB: Laurels: achievements and statistics for WoW Forever, like in retail. Hundreds of achievements and all your character's numbers, with the game's own look.|n|n|cffffd100Visit our website:|r campfire.techmarc.es
+## Notes-esES: Laurels: logros y estadísticas para WoW Forever, como en retail: cientos de logros y todos los números de tu personaje, con el aspecto del juego.|n|n|cffffd100Visita nuestra web:|r campfire.techmarc.es
+## Notes-esMX: Laurels: logros y estadísticas para WoW Forever, como en retail: cientos de logros y todos los números de tu personaje, con el aspecto del juego.|n|n|cffffd100Visita nuestra web:|r campfire.techmarc.es
+## Author: WarCrafted
+## Category: Campfire Addons
+## Version: 0.1.0-dev
+## X-Website: https://github.com/warcrafted-server/laurels
+## SavedVariables: LaurelsDB
+## SavedVariablesPerCharacter: LaurelsCharDB
+## AddonCompartmentFunc: Laurels_OnCompartmentClick
+## IconTexture: Interface/AddOns/LaurelsDev/Media/Icon
+Locales/Locale.lua
+Locales/enUS.lua
+Locales/esES.lua
+Core/Compat.lua
+Core/Log.lua
+Core/Events.lua
+Core/Settings.lua
+Core/Modules.lua
+Core/State.lua
+Core/Diag.lua
+Core/Updates.lua
+Core/Init.lua
+Data/Achievements.lua
+Data/Consumables.lua
+Data/Statistics.lua
+Engine/Reader.lua
+Engine/Counters.lua
+Engine/World.lua
+Engine/Battlegrounds.lua
+Engine/Rules.lua
+Engine/Achievements.lua
+Engine/Statistics.lua
+UI/Web.lua
+UI/Parts.lua
+UI/AchievementsPage.lua
+UI/StatisticsPage.lua
+UI/Host.lua
+UI/Alert.lua
+UI/Options.lua
+UI/Menu.lua
+UI/MinimapButton.lua

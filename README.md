@@ -1,0 +1,46 @@
+# Laurels
+
+Logros y estadísticas para **WoW Forever**, donde los buscarías: 324 logros por categorías y todos los números de tu personaje, con el aspecto del juego.
+
+Autor: WarCrafted. [English version](README.en.md) · [Guía con imágenes](https://campfire.techmarc.es/laurels)
+
+## Requisitos
+
+WoW Forever 1.60.1. No necesita ningún otro addon.
+
+## Instalación
+
+Descárgalo desde CurseForge, o copia la carpeta `Laurels` de la última versión de [Releases](https://github.com/warcrafted-server/laurels/releases) en `World of Warcraft/_forever_/Interface/AddOns/` y reinicia el juego.
+
+Para trabajar con el código, mira [docs/DESARROLLO.md](docs/DESARROLLO.md).
+
+## Uso
+
+- **Con legado:** abre la ventana de Legado del juego. A la derecha hay dos pestañas nuevas, **Logros** y **Estadísticas**.
+- **Sin legado todavía:** un clic en el botón del minimapa abre las mismas páginas en su propia ventana.
+- Elige una categoría a la izquierda, busca por nombre o enseña solo los conseguidos o los incompletos. Al pulsar un logro se ve qué te falta.
+- Cuando consigues uno sale un aviso; si lo pulsas, se abre ese logro.
+
+## Qué cuenta y desde cuándo
+
+- Lo que el juego recuerda (nivel, misiones, reputación, profesiones, exploración y buena parte de las estadísticas) aparece desde el primer día. Los logros que ya tenías salen conseguidos y sin fecha.
+- Lo que el juego no guarda (jefes, pesca, campos de batalla, tiradas…) cuenta desde que instalas Laurels.
+- Cada personaje lleva los suyos. No dan recompensas ni los ven otros jugadores.
+
+## Opciones
+
+Esc → Opciones → AddOns → Laurels: botón del minimapa, avisos de logros, idioma y «Lo que viene».
+
+## Idiomas
+
+Español e inglés. En los demás idiomas del juego sale en inglés.
+
+## Cambios
+
+Consulta el [CHANGELOG](CHANGELOG.md).
+
+## Licencia
+
+[WNCL-1.0](LICENSE) (WarCrafted Non-Commercial License). Copyright (C) 2026 WarCrafted. Puedes usarlo, estudiarlo, modificarlo y compartirlo gratis con fines no comerciales; venderlo o cualquier uso comercial requiere permiso por escrito. Las copias y los forks deben conservar esta atribución y enlazar a https://github.com/warcrafted-server/laurels.
+
+Los nombres y textos de los logros y de las estadísticas son de Blizzard Entertainment y quedan fuera de esta licencia. Este proyecto no tiene relación con Blizzard Entertainment.

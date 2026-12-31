@@ -1,0 +1,34 @@
+local _, NS = ...
+NS.Options = {}
+local Options = NS.Options
+NS.UI = NS.UI or {}
+-- Lo próximo, sin fechas; la misma lista va en la ficha de la web.
+NS.Coming = {
+    es = { "Mazmorras de Forever", "Más idiomas" },
+    en = { "Forever dungeons", "More languages" },
+}
+local category
+
+function Options:About() NS.OpenWeb("Laurels", "laurels") end
+function Options:Open()
+    if NS.InCombat() then NS.Say(NS.L.OPTIONS_COMBAT) return end
+    if category then Settings.OpenToCategory(category:GetID()) end
+end
+NS.UI.OpenSettings = function() Options:Open() end
+
+local function checkbox(key, label, tip, get, set)
+    local setting = Settings.RegisterProxySetting(category, "Laurels_" .. key, "boolean", label, true, get, set)
+    Settings.CreateCheckbox(category, setting, tip)
+end
+local function build()
+    if category or not (Settings and Settings.RegisterVerticalLayoutCategory) then return end
+    local L, layout = NS.L
+    category, layout = Settings.RegisterVerticalLayoutCategory("Laurels")
+    layout:AddInitializer(CreateSettingsButtonInitializer(L.ABOUT, L.ABOUT_BUTTON, function() Options:About() end, L.ABOUT_TIP, true))
+    checkbox("alerts", L.ALERTS, L.ALERTS_TIP, function() return NS.Settings:Get("alerts.show") end, function(value) NS.Settings:Set("alerts.show", value) end)
+    checkbox("minimap", L.MINIMAP, L.MINIMAP_TIP, NS.MinimapShown, NS.SetMinimapShown)
+    local label, tip = NS.Updates.Option()
+    checkbox("updates", label, tip, NS.Updates.IsEnabled, NS.Updates.SetEnabled)
+    Settings.RegisterAddOnCategory(category)
+end
+NS.Events:On("PLAYER_LOGIN", build)
