@@ -16,6 +16,25 @@ local EARNED = {
 }
 local HAVE = { level = 44, gold = 742 }
 local ZONES = { [772] = 7, [761] = 4, [782] = 3, [777] = 2, [846] = 5, [848] = 1 }
+-- Bichos ya derrotados o saludados; los demás faltan.
+local DONE = { ["distinct:rares"] = 7 }
+for _, what in ipairs({ "kill:276180", "kill:100", "kill:99", "love:2098", "love:890", "love:883", "love:721", "love:4166",
+    "love:6368", "love:1933", "love:620", "love:1420" }) do DONE[what] = 1 end
+-- Laderas de Trabalomas, en el orden del cliente: { criterio, descubierta, español, inglés }.
+local HILLS = {
+    { 401, true, "Colinas de Darrow", "Darrow Hill" }, { 402, true, "Molino Tarren", "Tarren Mill" },
+    { 403, true, "Castillo de Durnholde", "Durnholde Keep" }, { 404, false, "Dun Garok", "Dun Garok" },
+    { 405, true, "Granja Nethander", "Nethander Stead" }, { 406, true, "Playa del Este", "Eastern Strand" },
+    { 407, true, "Costasur", "Southshore" }, { 408, true, "Campos de Trabalomas", "Hillsbrad Fields" },
+    { 409, false, "Playa del Oeste", "Western Strand" }, { 410, false, "Mina Azur", "Azurelode Mine" },
+    { 411, false, "Torre Austral", "Southpoint Tower" }, { 456, false, "Isla del Purgatorio", "Purgation Isle" },
+}
+local STEPS = {
+    { id = 910012, have = 3, need = 5, step = "count:kill:100" },
+    { id = 772, have = 7, need = 12, step = 8 },
+    { id = 1206, have = 9, need = 16, step = "count:love:721" },
+    { id = 900001, have = 7, need = 10, step = 276180 },
+}
 
 local MONEY = {
     [328] = 9184632, [333] = 3127845, [326] = 2846310, [919] = 2415900, [331] = 185000, [332] = 420000, [921] = 794577,
@@ -65,7 +84,8 @@ local function swap(owner, key, value)
 end
 
 -- Textos que las páginas ponen una sola vez, al construirse.
-local FIXED = { "ACHIEVEMENTS", "STATISTICS", "SEARCH", "RECENT", "RECENT_NONE", "PROGRESS" }
+local FIXED = { "ACHIEVEMENTS", "STATISTICS", "SEARCH", "RECENT", "RECENT_NONE", "PROGRESS", "STEPS", "STEPS_NONE",
+    "WELCOME_TITLE", "WELCOME_LEGACY", "WELCOME_WHERE", "WELCOME_RANK", "WELCOME_HOW", "WELCOME_SEE", "WELCOME_JOIN" }
 local function translate(frame, words)
     for _, region in ipairs({ frame:GetRegions() }) do
         local text = region.GetText and region:GetText()
@@ -83,6 +103,7 @@ local function speak(from, to)
         translate(page, words)
         if page.Filter then page.Filter:GenerateMenu() end
     end
+    translate(NS.Welcome.Frame(), words)
 end
 
 local function sample(english)
@@ -91,7 +112,14 @@ local function sample(english)
     local function earnedAt(id) return EARNED[id] and now - EARNED[id] * DAY - 3600 or nil end
     swap(NS.Read, "ready", false)
     swap(NS.Read, "Faction", function() return "Alliance" end)
-    swap(NS.Read, "Zone", function(id) return { done = EARNED[id] ~= nil, rows = {} } end)
+    swap(NS.Read, "Zone", function(id)
+        local zone = { done = EARNED[id] ~= nil, rows = {}, have = 0, need = 0, known = true }
+        for index, area in ipairs(id == 772 and HILLS or {}) do
+            zone.rows[index] = { asset = area[1], done = area[2], label = area[english and 4 or 3] }
+            zone.have, zone.need = zone.have + (area[2] and 1 or 0), index
+        end
+        return zone
+    end)
     swap(Achievements, "EarnedAt", earnedAt)
     swap(Achievements, "Recent", function(limit)
         local found = {}
@@ -103,11 +131,29 @@ local function sample(english)
         for index = #found, limit + 1, -1 do found[index] = nil end
         return found
     end)
+    swap(Achievements, "Steps", function(limit)
+        local found = {}
+        for index = 1, math.min(limit, #STEPS) do
+            local step = STEPS[index]
+            found[index] = { id = step.id, have = step.have, need = step.need, step = step.step, at = now - index * 5400 }
+        end
+        return found
+    end)
+    -- Los botones de marcar salen aunque no haya con qué guiar, y sin contar con la ruta que lleve el jugador.
+    swap(NS.Rares, "Stop", function(entry, rule)
+        if entry[1] == 910012 and type(rule) == "table" and not DONE[rule[2]] then
+            return { place = { 0, "rare:" .. rule[2], 0, 0, 0, 0, 0 }, rare = true, name = Achievements.Label(rule) }
+        end
+    end)
+    swap(NS.Route, "State", function(entry) return NS.Places.Door(entry) and "door" or nil end)
+    swap(NS.Route, "CanPoint", function() return true end)
+    swap(NS.Route, "Points", function() return false end)
     swap(NS.Rules, "Check", function(kind, arg, need)
         local have = HAVE[kind]
         if kind == "ach" then have = EARNED[arg] and need or 0
         elseif kind == "zone" then have = EARNED[arg] and need or math.min(ZONES[arg] or 0, need - 1)
         elseif kind == "stat" and type(arg) == "number" and VALUES[arg] then have = VALUES[arg]
+        elseif kind == "count" and DONE[arg] then have = DONE[arg]
         elseif not have then have = math.floor(need * 0.4) end
         return math.min(have, need), need, have >= need
     end)
@@ -188,12 +234,14 @@ local function stage()
     shield:Show()
 end
 
-local about
+local about, tip
 local function restore()
     if not kept then return end
     local before = kept
     kept = nil
     if about then about:Hide() end
+    if tip then tip:Hide() end
+    NS.Welcome.Frame():SetShown(before.welcome)
     NS.Alert.Next()
     if backdrop then backdrop:Hide() shield:Hide() end
     putBack()
@@ -214,11 +262,35 @@ local function window(key)
     NS.Host.Open(key)
     present(LaurelsFrame, 60)
 end
--- El aviso es un marco sin nombre.
-local function alertFrame()
+-- Los avisos son marcos sin nombre.
+local function alertFrame(...)
     for _, child in ipairs({ UIParent:GetChildren() }) do
-        if not child:IsForbidden() and child.Fade and child.Shield and child.Points then return child end
+        local match = not child:IsForbidden()
+        for index = 1, select("#", ...) do match = match and child[select(index, ...)] end
+        if match then return child end
     end
+    error("sin aviso")
+end
+local function nearby()
+    local entry = NS.Achievements.byId[910012]
+    for _, rule in ipairs(entry[9]) do
+        if rule[2] == "kill:472" then
+            local title = NS.L.NEARBY:format(NS.Achievements.Label(rule))
+            NS.Alert.Small(entry[5], title, NS.Achievements.Text(entry), "3/5", NS.L.TIP_KILL, 2)
+        end
+    end
+    present(alertFrame("Amount", "Text", "Name", "Icon"), 0, 3)
+end
+local function creature(english)
+    tip = tip or CreateFrame("GameTooltip", "LaurelsDemoTooltip", UIParent, "GameTooltipTemplate")
+    local entry = NS.Achievements.byId[1206]
+    tip:SetOwner(UIParent, "ANCHOR_NONE")
+    tip:ClearLines()
+    tip:AddLine(english and "Squirrel" or "Ardilla", 1, 1, 0)
+    tip:AddLine(english and "Level 1 Critter" or "Nivel 1 Alimaña", 1, 1, 1)
+    NS.Tooltip.Paint(tip, { { icon = entry[5], name = NS.Achievements.Text(entry), progress = "9/16", todo = NS.L.TIP_LOVE } })
+    tip:Show()
+    present(tip, 0, 3)
 end
 
 local function queue(english)
@@ -227,16 +299,28 @@ local function queue(english)
         function() window("achievements") Page.Select("summary") end,
         function() window("achievements") Page.Open(1283) end,
         function() window("achievements") Page.Select("kingdoms") end,
+        function() window("achievements") Page.Open(772) end,
+        function() window("achievements") Page.Open(910012) end,
         function() window("achievements") Page.Select("quests") end,
         function() window("statistics") Stats.Select(140) end,
         function() window("statistics") Stats.Select(153) end,
         function()
             NS.Host.Close()
             for _, listener in ipairs(NS.Achievements.earnedListeners) do listener(NS.Achievements.byId[630]) end
-            present(assert(alertFrame(), "sin aviso"), 0, 3)
+            present(alertFrame("Fade", "Shield", "Points"), 0, 3)
         end,
         function()
             NS.Alert.Next()
+            nearby()
+        end,
+        function() creature(english) end,
+        function()
+            tip:Hide()
+            NS.Welcome.Frame():Show()
+            present(NS.Welcome.Frame())
+        end,
+        function()
+            NS.Welcome.Frame():Hide()
             about = NS.OpenWeb("Laurels", "laurels")
             present(about)
         end,
@@ -261,7 +345,9 @@ function Demo.Shoot(english)
     if LegacySystemFrame and LegacySystemFrame:IsShown() then HideUIPanel(LegacySystemFrame) end
     NS.AchievementsPage.Get()
     NS.StatisticsPage.Get()
-    kept = { language = NS.L._active, format = C_CVar.GetCVar("screenshotFormat"), shown = NS.Host.IsShown() }
+    local welcome = NS.Welcome.Frame()
+    kept = { language = NS.L._active, format = C_CVar.GetCVar("screenshotFormat"), shown = NS.Host.IsShown(), welcome = welcome:IsShown() }
+    welcome:Hide()
     local quiet = _G.ActionStatus
     C_CVar.SetCVar("screenshotFormat", "png")
     if quiet then quiet:UnregisterEvent("SCREENSHOT_SUCCEEDED") end
@@ -296,8 +382,8 @@ end
 NS.Events:On("PLAYER_LOGOUT", restore)
 NS.Events:On("PLAYER_LOGIN", function()
     local page, layout = Settings.RegisterVerticalLayoutCategory("Laurels: capturas")
-    local tip = "Tarda medio minuto. No toques nada hasta que lo diga el chat."
-    layout:AddInitializer(CreateSettingsButtonInitializer("Capturas en español", "Hacer", function() Demo.Shoot(false) end, tip, true))
-    layout:AddInitializer(CreateSettingsButtonInitializer("Capturas en inglés", "Hacer en inglés", function() Demo.Shoot(true) end, tip, true))
+    local hint = "Tarda poco más de medio minuto. No toques nada hasta que lo diga el chat."
+    layout:AddInitializer(CreateSettingsButtonInitializer("Capturas en español", "Hacer", function() Demo.Shoot(false) end, hint, true))
+    layout:AddInitializer(CreateSettingsButtonInitializer("Capturas en inglés", "Hacer en inglés", function() Demo.Shoot(true) end, hint, true))
     Settings.RegisterAddOnCategory(page)
 end)

@@ -31,6 +31,7 @@ mock.client({
         function frame:GetChildren() return unpack(family(self)) end
         function frame:GetRegions() end
         function frame:HighlightText() end
+        for _, name in ipairs({ "SetOwner", "ClearLines", "AddLine" }) do frame[name] = frame[name] or function() end end
         return frame
     end,
 })
@@ -65,6 +66,8 @@ local function state()
         copy(LaurelsDB), copy(LaurelsCharDB), cvar, tostring(NS.L._active), tostring(NS.locale), tostring(NS.Read.ready), tostring(panel),
         tostring(NS.Read.Faction), tostring(NS.Read.Zone), tostring(NS.Achievements.EarnedAt), tostring(NS.Achievements.Recent),
         tostring(NS.Rules.Check), tostring(NS.Statistics.Value), tostring(NS.Statistics.Categories), tostring(NS.Settings.Get),
+        tostring(NS.Achievements.Steps), tostring(NS.Rares.Stop), tostring(NS.Route.State), tostring(NS.Route.CanPoint), tostring(NS.Route.Points),
+        tostring(NS.Welcome.Frame():IsShown()),
         NS.AchievementsPage.Get().title, NS.StatisticsPage.Get().title, tostring(NS.Host.IsShown()),
         LaurelsFrame and copy({ LaurelsFrame:GetPoint() }) .. LaurelsFrame.strata .. (LaurelsFrame.scale or 1) or "",
     }, "|")
@@ -75,10 +78,15 @@ NS.Host.Close()
 local function alert()
     for _, child in ipairs({ UIParent:GetChildren() }) do if child.Fade and child.Shield and child:IsShown() then return child end end
 end
+local function small()
+    for _, child in ipairs({ UIParent:GetChildren() }) do if child.step and child.Amount and child:IsShown() then return child end end
+end
 mock.client({ Screenshot = function()
     assert(cvar == "png" and NS.Read.ready == false)
     local toast = alert()
     shots[#shots + 1] = { window = LaurelsFrame:IsShown(), title = LaurelsFrame.titleValue, alert = toast and toast.name, panel = panel,
+        near = small() and small().step, welcome = NS.Welcome.Frame():IsShown(), tip = LaurelsDemoTooltip and LaurelsDemoTooltip:IsShown(),
+        label = NS.Achievements.StepLabel(NS.Achievements.Steps(4)[1]), areas = NS.Places.Missing(NS.Achievements.byId[772]),
         scale = LaurelsFrame.scale, stats = NS.StatisticsPage.Entries(), points = NS.Parts.Number(1234567), hundred = NS.Parts.Number(123), level = (NS.Achievements.EarnedAt(9)) }
 end })
 
@@ -86,25 +94,27 @@ local function check(button, count, words)
     shots = {}
     local before = state()
     buttons[button]()
-    mock.pass(60)
+    mock.pass(90)
     assert(#errors == 0, table.concat(errors, "\n"))
     assert(#shots == count, #shots)
     for index, shot in ipairs(shots) do
         assert(shot.points == words.number and shot.hundred == "123")
-        assert(shot.window == (index <= 6), index)
-        assert((shot.alert ~= nil) == (index == 7) and shot.panel == (index == 9) and shot.level, index)
-        if index <= 6 then
-            assert(shot.title == (index <= 4 and words.achievements or words.statistics), index)
+        assert(shot.window == (index <= 8), index)
+        assert((shot.alert ~= nil) == (index == 9) and shot.panel == (index == 14) and shot.level, index)
+        assert((shot.near ~= nil) == (index == 10) and (shot.tip or false) == (index == 11) and shot.welcome == (index == 12), index)
+        assert(shot.label == words.step and #shot.areas == 5 and shot.areas[5].name == words.area, index)
+        if index <= 8 then
+            assert(shot.title == (index <= 6 and words.achievements or words.statistics), index)
             assert(shot.scale > 1 and shot.scale * 575 <= 768 and shot.scale * 980 <= 1365)
         end
     end
-    assert(shots[7].alert == NS.Achievements.byId[630][words.name][1])
-    assert(shots[5].stats[1].name == words.stat, shots[5].stats[1].name)
+    assert(shots[9].alert == NS.Achievements.byId[630][words.name][1])
+    assert(shots[7].stats[1].name == words.stat, shots[7].stats[1].name)
     assert(said:find("^" .. count .. " capturas hechas%.$"), said)
     assert(state() == before, state() .. "\n" .. before)
 end
-check("Hacer", 9, { achievements = "Logros", statistics = "Estadísticas", name = 7, number = "1.234.567", stat = "Estadística 328" })
-check("Hacer en inglés", 8, { achievements = "Achievements", statistics = "Statistics", name = 8, number = "1,234,567", stat = "Total gold acquired" })
+check("Hacer", 14, { step = "Bronco Mordeveloz", area = "Isla del Purgatorio", achievements = "Logros", statistics = "Estadísticas", name = 7, number = "1.234.567", stat = "Estadística 328" })
+check("Hacer en inglés", 13, { step = "Gruff Swiftbite", area = "Purgation Isle", achievements = "Achievements", statistics = "Statistics", name = 8, number = "1,234,567", stat = "Total gold acquired" })
 
 -- Salir del juego a medias también lo devuelve todo.
 local before = state()

@@ -96,12 +96,15 @@ local function build()
     frame.Join = button(L.WELCOME_JOIN, "BOTTOMLEFT", 6, function() NS.CampfireDo.Open(3) end)
 end
 
+function Welcome.Frame()
+    if not frame then build() end
+    return frame
+end
 -- Espera a tener hecho el primer repaso de logros y a un momento tranquilo.
 function Welcome.Try()
     if LaurelsDB.welcomed or not LaurelsCharDB.settled or NS.InCombat() or IsInInstance() then return end
     LaurelsDB.welcomed = true
-    if not frame then build() end
-    frame:Show()
+    Welcome.Frame():Show()
 end
 
 local function later() C_Timer.After(2, Welcome.Try) end

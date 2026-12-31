@@ -213,6 +213,7 @@ local function paint(tooltip, lines)
         if index == #lines then tooltip:AddLine("Addon: Laurels", 0.5, 0.5, 0.5) end
     end
 end
+Tooltip.Paint = paint
 local HANDLERS = {
     Unit = function(data)
         local id, kind = World.NpcID(data.guid)
