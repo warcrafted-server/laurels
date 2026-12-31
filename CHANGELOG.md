@@ -16,6 +16,7 @@ Notas de cada versión en español e inglés. Formato [Keep a Changelog](https:/
 #### Fixed
 - Three drinks now count towards "It's Happy Hour Somewhere", among them the Filled Festive Mug from New Year's Eve.
 - Categories in the list on the left can be closed again, with another click or with their minus sign.
+- Target markers set by macros and other addons (/tm) are no longer blocked because of this one.
 
 ### Español
 
@@ -27,6 +28,7 @@ Notas de cada versión en español e inglés. Formato [Keep a Changelog](https:/
 #### Corregido
 - Tres bebidas ya cuentan para «Es la hora feliz en algún lugar», entre ellas la jarra festiva llena de Nochevieja.
 - Los apartados de la lista de la izquierda se pueden volver a cerrar, con otro clic o con su signo menos.
+- Las marcas de objetivo de macros y de otros addons (/tm) ya no se bloquean por culpa de este.
 
 ## [0.2.0] - 2026-12-31
 

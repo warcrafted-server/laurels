@@ -48,7 +48,6 @@ local function command(input)
     else help() end
 end
 SLASH_LAURELS1, SLASH_LAURELS2 = NS.Slashes[1], NS.Slashes[2]
-SlashCmdList = SlashCmdList or {}
 SlashCmdList.LAURELS = NS.Log:Wrap("Commands", command)
 
 Laurels_OnCompartmentClick = function()
