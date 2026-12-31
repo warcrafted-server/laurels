@@ -2,7 +2,9 @@
 
 Una sección por versión. Márcala cuando se haya probado en el juego y anota el resultado en la columna «Probada» de `docs/PUBLICACIONES.md`.
 
-## 0.2.0 (pendiente)
+## 0.2.0
+
+Probada en el juego por el usuario el 31-12-2026 con la copia de desarrollo: «funciona bien». Sin desglose por puntos:
 
 - [ ] Logros → Exploración → Criaturas raras: la serie de 10 a 200 y una lista por zona, sin textos cortados.
 - [ ] Al matar un raro sube la serie y se marca en la lista de su zona; matarlo otra vez no suma en la serie.
