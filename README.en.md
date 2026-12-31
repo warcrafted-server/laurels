@@ -1,6 +1,6 @@
 # Laurels
 
-Achievements and statistics for **WoW Forever**, right where you expect them: 324 achievements sorted by category and all your character's numbers, with the game's own look.
+Achievements and statistics for **WoW Forever**, right where you expect them: 324 achievements sorted by category (across both factions) and all your character's numbers, with the game's own look.
 
 Author: WarCrafted. [Versión en español](README.md) · [Illustrated guide](https://campfire.techmarc.es/laurels)
 

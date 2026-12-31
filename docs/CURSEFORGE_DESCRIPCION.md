@@ -1,10 +1,20 @@
 # Laurels
 
+![Laurels](https://campfire.techmarc.es/curseforge/laurels-portada-en.jpg)
+
 **Achievements and Statistics, right where you expect them.**
 
-- **324 achievements** sorted by category: quests, exploration, dungeons and raids, professions, reputation, world events and player vs. player.
+- **324 achievements** across both factions, sorted by category: quests, exploration, dungeons and raids, professions, reputation, world events and player vs. player.
 - **Statistics** for your character: kills, deaths, quests, gold, travel and much more.
 - See what is left for each achievement, and get a toast when you earn one.
+
+![Achievements](https://campfire.techmarc.es/curseforge/laurels-logros-en.jpg)
+
+![What is left](https://campfire.techmarc.es/curseforge/laurels-categoria-en.jpg)
+
+![Statistics](https://campfire.techmarc.es/curseforge/laurels-estadisticas-en.jpg)
+
+![Achievement toast](https://campfire.techmarc.es/curseforge/laurels-aviso-en.jpg)
 
 ## Start in a minute
 
@@ -22,11 +32,21 @@ Exclusive to **WoW Forever**, in English and Spanish.
 
 # Laurels (español)
 
+![Laurels](https://campfire.techmarc.es/curseforge/laurels-portada-es.jpg)
+
 **Logros y estadísticas, donde los buscarías.**
 
-- **324 logros** ordenados por categorías: misiones, exploración, mazmorras y bandas, profesiones, reputación, eventos del mundo y jugador contra jugador.
+- **324 logros** entre las dos facciones, ordenados por categorías: misiones, exploración, mazmorras y bandas, profesiones, reputación, eventos del mundo y jugador contra jugador.
 - **Estadísticas** de tu personaje: muertes, misiones, oro, viajes y mucho más.
 - Mira qué te falta para cada logro y recibe un aviso al conseguirlo.
+
+![Logros](https://campfire.techmarc.es/curseforge/laurels-logros-es.jpg)
+
+![Qué me falta](https://campfire.techmarc.es/curseforge/laurels-categoria-es.jpg)
+
+![Estadísticas](https://campfire.techmarc.es/curseforge/laurels-estadisticas-es.jpg)
+
+![Aviso de logro](https://campfire.techmarc.es/curseforge/laurels-aviso-es.jpg)
 
 ## Empieza en un minuto
 
@@ -38,4 +58,4 @@ Exclusivo para **WoW Forever**, en español e inglés.
 
 **Más addons de Campfire:** [Trailwise](https://campfire.techmarc.es/es/trailwise) · [FishForever](https://campfire.techmarc.es/es/fishforever) · [VeinAndBloom](https://campfire.techmarc.es/es/veinandbloom) · [ProfessionWise](https://campfire.techmarc.es/es/professionwise) · [AllRounder](https://campfire.techmarc.es/es/allrounder) · [PocketBank](https://campfire.techmarc.es/es/pocketbank) · [WeHeal](https://campfire.techmarc.es/es/weheal) · [LuaGuard](https://campfire.techmarc.es/es/luaguard) · [Best Icon](https://campfire.techmarc.es/es/besticon). ¿Echas algo en falta? [Sugiérelo](https://campfire.techmarc.es/es/ideas/laurels).
 
-**[Guía con imágenes](https://campfire.techmarc.es/laurels)** · [Avisar de un problema](https://github.com/warcrafted-server/laurels/issues) · Gratis para uso no comercial ([WNCL-1.0](https://github.com/warcrafted-server/laurels/blob/master/LICENSE)). Sin relación con Blizzard Entertainment.
+**[Guía con imágenes](https://campfire.techmarc.es/es/laurels)** · [Avisar de un problema](https://github.com/warcrafted-server/laurels/issues) · Gratis para uso no comercial ([WNCL-1.0](https://github.com/warcrafted-server/laurels/blob/master/LICENSE)). Sin relación con Blizzard Entertainment.

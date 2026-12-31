@@ -3,12 +3,13 @@
 ## Con la 0.1.0
 
 - [ ] Comprobar en el juego lo que falta de `docs/COMPROBACIONES.md`, con LuaGuard activo.
-- [ ] Capturas (`docs/img/laurels-0.1.0-{logros,categoria,estadisticas,aviso}.png`) y láminas de la galería.
+- [ ] Subir la galería a CurseForge.
 - [ ] Pegar en CurseForge el texto entero de `LICENSE` (ahora hay un enlace).
-- [ ] Página en la web de los addons.
+- [ ] Página en la web de los addons: hecha, falta desplegarla.
 
 ## Para siguientes versiones
 
+- [ ] Contar en las notas de la 0.2.0: la última línea de un logro abierto ya no roza el borde (arreglado, sin publicar).
 - [ ] Resto de idiomas del juego.
 - [ ] Mazmorras propias de WoW Forever e islas de la Lanza Negra.
 - [ ] Vista de todos los personajes de la cuenta.

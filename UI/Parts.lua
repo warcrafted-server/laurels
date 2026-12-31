@@ -148,9 +148,12 @@ function Parts.Categories(parent, select)
         for _, item in ipairs(items) do if item.parent then hasChildren[item.parent] = true end end
         self:Refresh()
     end
+    function tree:Reveal(key)
+        for _, item in ipairs(self.items) do if item.key == key and item.parent then self.open[item.parent] = true end end
+    end
     function tree:Select(key)
         self.selected = key
-        for _, item in ipairs(self.items) do if item.key == key and item.parent then self.open[item.parent] = true end end
+        self:Reveal(key)
         if key and hasChildren[key] then self.open[key] = true end
         self:Refresh()
     end

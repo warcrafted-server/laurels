@@ -22,7 +22,7 @@ Todo lo que hay que rellenar en CurseForge, listo para copiar.
 ## 2. Resumen (Summary)
 
 ```
-Achievements and Statistics are back: 324 achievements to earn and your character's full record, in two new tabs that look and feel like the game's own.
+Achievements and Statistics are back: 324 achievements across both factions and your character's full record, in two new tabs that look and feel like the game's own.
 ```
 
 ## 3. Descripción
@@ -46,7 +46,7 @@ Galería, en este orden, desde `addons-web/curseforge/laurels/`:
 
 | Archivo | Título |
 |---|---|
-| `laurels-1.jpg` | `324 achievements, sorted by category` |
+| `laurels-1.jpg` | `Achievements, sorted by category` |
 | `laurels-2.jpg` | `See exactly what is left for each one` |
 | `laurels-3.jpg` | `Your character's full statistics` |
 | `laurels-4.jpg` | `A proper toast when you earn one` |
@@ -72,6 +72,6 @@ Galería, en este orden, desde `addons-web/curseforge/laurels/`:
 |---|---|
 | Nombre, resumen, descripción, categorías, licencia, enlaces | redactados |
 | Logo | hecho |
-| Capturas y láminas | pendientes |
+| Capturas y láminas | hechas (31-12-2026); se suben con la galería |
 | Project ID y `CF_API_KEY` | hechos (31-12-2026) |
 | Texto de la licencia en CurseForge | ahora hay un enlace; se pega el texto con la 0.1.0 |

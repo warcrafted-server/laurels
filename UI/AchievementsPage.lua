@@ -192,7 +192,7 @@ local function extent(item)
     if item.header then return HEADER end
     if expanded ~= item.entry[1] then return CARD end
     local lines = Page.Details(item.entry)
-    return CARD + (#lines > 0 and rowsOf(#lines) * LINE + 10 or 0)
+    return CARD + (#lines > 0 and rowsOf(#lines) * LINE + 22 or 0)
 end
 
 local function paint(row, item)

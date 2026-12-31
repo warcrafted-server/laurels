@@ -66,6 +66,7 @@ function Page.Select(key)
         page.Search:SetText("")
     end
     page.Tree.selected = key
+    page.Tree:Reveal(key)
     Page.Refresh()
 end
 function Page.Search(text)

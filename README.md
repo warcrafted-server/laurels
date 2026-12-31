@@ -1,6 +1,6 @@
 # Laurels
 
-Logros y estadísticas para **WoW Forever**, donde los buscarías: 324 logros por categorías y todos los números de tu personaje, con el aspecto del juego.
+Logros y estadísticas para **WoW Forever**, donde los buscarías: 324 logros por categorías (entre las dos facciones) y todos los números de tu personaje, con el aspecto del juego.
 
 Autor: WarCrafted. [English version](README.en.md) · [Guía con imágenes](https://campfire.techmarc.es/laurels)
 
