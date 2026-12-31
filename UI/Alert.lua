@@ -122,17 +122,22 @@ local function buildSmall()
     small:SetScript("OnEnter", function(self) Parts.Tooltip(self, self.step, { self.name, self.text }) end)
     small:SetScript("OnLeave", Parts.HideTooltip)
 end
-Achievements.OnStep(function(entry, line, label)
-    if not NS.Settings:Get("alerts.steps") then return end
+function Alert.Busy() return small ~= nil and small:IsShown() end
+-- El último manda: si ya había uno, lo sustituye.
+function Alert.Small(icon, title, name, amount, text, seconds)
     if not small then buildSmall() end
-    small.step = label
-    small.name, small.text = Achievements.Text(entry)
-    small.Icon:SetTexture(entry[5] or 134400)
-    small.Name:SetText(label)
-    small.Text:SetText(small.name)
-    small.Amount:SetText(("%s/%s"):format(line.have, line.need))
+    small.step, small.name, small.text = title, name, text
+    small.Icon:SetTexture(icon or 134400)
+    small.Name:SetText(title)
+    small.Text:SetText(name)
+    small.Amount:SetText(amount or "")
     small:Show()
     stepTurn = stepTurn + 1
     local mine = stepTurn
-    C_Timer.After(STEP_SECONDS, function() if mine == stepTurn then small:Hide() end end)
+    C_Timer.After(seconds, function() if mine == stepTurn then small:Hide() end end)
+end
+Achievements.OnStep(function(entry, line, label)
+    if not NS.Settings:Get("alerts.steps") then return end
+    local name, text = Achievements.Text(entry)
+    Alert.Small(entry[5], label, name, ("%s/%s"):format(line.have, line.need), text, STEP_SECONDS)
 end)

@@ -17,7 +17,7 @@ assert(not NS.Settings:Set("test.amount", 6))
 
 -- Orden por sección y orden. Si añades ajustes al kit, añádelos aquí.
 local listed = NS.Settings:List()
-local expected = { "general.debug", "general.minimap", "alerts.show", "tooltip.show", "alerts.steps", "test.amount", "test.choice" }
+local expected = { "general.debug", "general.minimap", "alerts.show", "tooltip.show", "alerts.steps", "alerts.nearby", "test.amount", "test.choice" }
 assert(#listed == #expected, #listed)
 for index, key in ipairs(expected) do assert(listed[index].key == key, key) end
 

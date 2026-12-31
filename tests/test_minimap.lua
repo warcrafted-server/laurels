@@ -33,7 +33,7 @@ assert(toggled == 1 and opened == 1)
 
 button:RunScript("OnEnter")
 assert(GameTooltip.shown and GameTooltip.lines[1] == "Laurels")
-assert(#GameTooltip.lines == 4 and GameTooltip.lines[2] == "Version 0.3.0")
+assert(#GameTooltip.lines == 4 and GameTooltip.lines[2] == "Version 0.4.0")
 
 button:RunScript("OnDragStart")
 mock.cursorX, mock.cursorY = 100, 200

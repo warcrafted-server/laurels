@@ -46,6 +46,7 @@ function CreateFrame(frameType, name, parent, template)
         local group = { plays = 0 }
         function group:CreateAnimation() return { SetFromAlpha = function() end, SetToAlpha = function() end, SetDuration = function() end } end
         function group:SetToFinalAlpha() end
+        function group:SetLooping(value) self.looping = value end
         function group:Play() self.plays = self.plays + 1 end
         function group:Stop() end
         return group
@@ -263,7 +264,7 @@ SlashCmdList = {}
 function time() return mock.clock or 123 end
 function GetLocale() return "enUS" end
 function GetBuildInfo() return "1.0", "build-1", "today", 16001 end
-function GetAddOnMetadata(_, key) if key == "Version" then return "0.3.0" elseif key == "Author" then return "WarCrafted" end end
+function GetAddOnMetadata(_, key) if key == "Version" then return "0.4.0" elseif key == "Author" then return "WarCrafted" end end
 function IsAddOnLoaded() return false end
 C_AddOns = { IsAddOnLoaded = function() return false end }
 C_QuestLog = {}

@@ -2,6 +2,18 @@
 
 Una sección por versión. Márcala cuando se haya probado en el juego y anota el resultado en la columna «Probada» de `docs/PUBLICACIONES.md`.
 
+## 0.4.0
+
+Con el archivo nuevo hay que cerrar y volver a abrir el juego.
+
+- [ ] Conejo o ardilla sin hacer, con las placas de nombre puestas (tecla V) y sin pasarle el ratón ni seleccionarlo: sale «Conejo cerca» y la marca encima. Si no sale nada, las alimañas no tienen placa y solo valdrá con raros y objetos.
+- [ ] Al hacerle /amor, la marca se va y no vuelve a avisar.
+- [ ] Un raro pendiente: avisa al salir en el minimapa o con su placa.
+- [ ] Jarra festiva: al ponerse justo delante sale el aviso.
+- [ ] En combate, en vuelo y en mazmorra, nada.
+- [ ] No molesta: un minuto entre avisos y una vez por tipo y zona.
+- [ ] La marca no tapa la placa ni se queda los clics; la casilla de las opciones quita las dos cosas.
+
 ## 0.3.0
 
 Con el archivo nuevo hay que cerrar y volver a abrir el juego.

@@ -4,6 +4,18 @@ Notas de cada versión en español e inglés. Formato [Keep a Changelog](https:/
 
 ## [Sin publicar]
 
+## [0.4.0] - 2026-12-31
+
+### English
+
+#### Added
+- Something you need is nearby: when a critter, a rare or an object that counts towards one of your unfinished achievements is close, a small, silent notice tells you what it is and which achievement it is for, and a mark pulses above the creature so you can find it. Once per kind and zone, at least a minute apart, and never in combat or in dungeons. Creatures are noticed when the game shows their nameplate. It can be turned off in Options → AddOns → Laurels.
+
+### Español
+
+#### Añadido
+- Lo que te falta está cerca: cuando tienes cerca una alimaña, un raro o un objeto que cuenta para un logro a medias, un aviso pequeño y sin sonido te dice qué es y para qué logro, y una marca parpadea encima de la criatura para que la encuentres. Una vez por tipo y zona, con un minuto como mínimo entre avisos, y nunca en combate ni en mazmorras. Las criaturas se detectan cuando el juego enseña su placa de nombre. Se quita en Opciones → AddOns → Laurels.
+
 ## [0.3.0] - 2026-12-31
 
 ### English
