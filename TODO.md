@@ -3,9 +3,7 @@
 ## Con la 0.1.0
 
 - [ ] Comprobar en el juego lo que falta de `docs/COMPROBACIONES.md`, con LuaGuard activo.
-- [ ] Subir la galería a CurseForge.
 - [ ] Pegar en CurseForge el texto entero de `LICENSE` (ahora hay un enlace).
-- [ ] Página en la web de los addons: hecha, falta desplegarla.
 
 ## Para siguientes versiones
 

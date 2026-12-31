@@ -70,8 +70,8 @@ Galería, en este orden, desde `addons-web/curseforge/laurels/`:
 
 | Elemento | Estado |
 |---|---|
-| Nombre, resumen, descripción, categorías, licencia, enlaces | redactados |
+| Nombre, resumen, descripción, categorías, licencia, enlaces | pegados (31-12-2026) |
 | Logo | hecho |
-| Capturas y láminas | hechas (31-12-2026); se suben con la galería |
+| Capturas, láminas y galería | hechas y subidas (31-12-2026) |
 | Project ID y `CF_API_KEY` | hechos (31-12-2026) |
-| Texto de la licencia en CurseForge | ahora hay un enlace; se pega el texto con la 0.1.0 |
+| Texto de la licencia en CurseForge | pegado entero (31-12-2026) |
