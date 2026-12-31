@@ -27,7 +27,7 @@ Get it from CurseForge, or copy the `Laurels` folder from the latest [release](h
 
 ## Options
 
-Esc → Options → AddOns → Laurels: minimap button, notices for achievements, for each step and for what you still need nearby, tooltips and what is coming next.
+Esc → Options → AddOns → Laurels: minimap button, notices for achievements, for each step and for what you still need nearby, for places you still need, tooltips and what is coming next.
 
 ## Languages
 

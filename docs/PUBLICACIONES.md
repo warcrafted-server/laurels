@@ -8,3 +8,4 @@ Cada versión corresponde a un commit. Para publicarla, se crea el tag `vX.Y.Z` 
 | 0.2.0 | 0978f69 | Criaturas raras: serie y una lista por zona; logro de amor a las alimañas | sí (31-12) | 2026-12-31 |
 | 0.3.0 | local | El recuadro del ratón dice para qué logro cuenta cada cosa; tres bebidas más | no | no |
 | 0.4.0 | local | Aviso y marca de lo que falta para un logro y está cerca; a prueba, sale si gusta | no | no |
+| 0.5.0 | local | El aviso de lo que está cerca, también para lugares y jugadores; a prueba con la 0.4.0 | no | no |

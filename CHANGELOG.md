@@ -4,6 +4,26 @@ Notas de cada versión en español e inglés. Formato [Keep a Changelog](https:/
 
 ## [Sin publicar]
 
+## [0.5.0] - 2026-12-31
+
+### English
+
+#### Added
+- Places you still need are announced too: an undiscovered area of an exploration achievement (with its distance and direction), a dungeon whose boss you still have to defeat, and a city where something is left to do. Each place, once a day.
+- Players count as well: an enemy of a class or race you still need, and, with Handfuls of Rose Petals in your bags, the race and class still missing for Fistful of Love. Their tooltip says so too.
+
+#### Changed
+- The nearby notice has two boxes in Options → AddOns → Laurels: one for creatures, objects and players, and one for places.
+
+### Español
+
+#### Añadido
+- También avisa de los lugares que te faltan: una zona sin descubrir de un logro de exploración (con la distancia y el rumbo), una mazmorra con un jefe que aún no has derrotado y una ciudad donde te queda algo por hacer. Cada lugar, una vez al día.
+- Los jugadores también cuentan: un enemigo de una clase o raza que te falta y, si llevas puñados de pétalos de rosa en la bolsa, la raza y clase que te quedan para Puñado de amor. Su recuadro del ratón también lo dice.
+
+#### Cambiado
+- El aviso de lo que está cerca tiene dos casillas en Opciones → AddOns → Laurels: una para criaturas, objetos y jugadores, y otra para lugares.
+
 ## [0.4.0] - 2026-12-31
 
 ### English

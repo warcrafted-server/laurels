@@ -82,11 +82,11 @@ function Read.Zone(id)
         local result = { have = 0, need = 0, rows = {} }
         local total = safe(call(GetAchievementNumCriteria, id)) or 0
         for index = 1, total do
-            local label, _, done = call(GetAchievementCriteriaInfo, id, index)
+            local label, _, done, _, _, _, _, asset = call(GetAchievementCriteriaInfo, id, index)
             label, done = safe(label), safe(done) and true or false
             result.need = result.need + 1
             if done then result.have = result.have + 1 end
-            result.rows[index] = { label = label or "", done = done }
+            result.rows[index] = { label = label or "", done = done, asset = safe(asset) }
         end
         result.known = safe(name) ~= nil
         result.done = safe(completed) and true or (result.need > 0 and result.have >= result.need)

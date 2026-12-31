@@ -264,7 +264,7 @@ SlashCmdList = {}
 function time() return mock.clock or 123 end
 function GetLocale() return "enUS" end
 function GetBuildInfo() return "1.0", "build-1", "today", 16001 end
-function GetAddOnMetadata(_, key) if key == "Version" then return "0.4.0" elseif key == "Author" then return "WarCrafted" end end
+function GetAddOnMetadata(_, key) if key == "Version" then return "0.5.0" elseif key == "Author" then return "WarCrafted" end end
 function IsAddOnLoaded() return false end
 C_AddOns = { IsAddOnLoaded = function() return false end }
 C_QuestLog = {}

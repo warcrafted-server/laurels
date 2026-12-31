@@ -2,6 +2,16 @@
 
 Una sección por versión. Márcala cuando se haya probado en el juego y anota el resultado en la columna «Probada» de `docs/PUBLICACIONES.md`.
 
+## 0.5.0
+
+Con los archivos nuevos hay que cerrar y volver a abrir el juego.
+
+- [ ] Acercarse a una zona sin descubrir de un logro de exploración: sale «<zona> cerca», con las yardas y el rumbo, y el rumbo es el bueno.
+- [ ] Al descubrirla no vuelve a avisar. Con muchas seguidas no molesta (un minuto entre avisos).
+- [ ] Puerta de una mazmorra con el jefe pendiente: sale su nombre y el logro.
+- [ ] Ciudad donde falta pescar para «El diplomático pescador», si se sabe pescar.
+- [ ] La casilla de los lugares los quita sin quitar los de criaturas.
+
 ## 0.4.0
 
 Con el archivo nuevo hay que cerrar y volver a abrir el juego.

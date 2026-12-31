@@ -22,10 +22,12 @@ local BOSSES = {
 local MUG = { item = 21171, spell = 25851, objects = { 180905, 180699 }, items = { 21174 },
     names = { "Jarra festiva", "Festive Mug", "Barril festivo", "Festive Keg" } }
 local FRUITCAKE = 21215
+local PETALS = 22218
 
 ---------------------------------------------------------------- índice
--- Cada lista guarda { entry, rule, action, extra } por criatura, objeto, hechizo, objeto del mundo o nombre.
-local npcs, items, spells, objects, names, distinct
+-- Cada lista guarda { entry, rule, action, extra } por criatura, objeto, hechizo, objeto del mundo, nombre
+-- o jugador (por raza, por clase o por las dos).
+local npcs, items, spells, objects, names, players, distinct
 local function add(where, key, entry, rule, action, extra)
     where[key] = where[key] or {}
     table.insert(where[key], { entry = entry, rule = rule, action = action, extra = extra })
@@ -37,7 +39,7 @@ local function fold(name) return strtrim(name):lower() end
 local ITEM_ACTION = { item = "TIP_GET", worn = "TIP_WEAR" }
 local COUNT_ACTION = { use = "TIP_USE", useburst = "TIP_USE", craft = "TIP_CRAFT", fish = "TIP_CATCH" }
 local function build()
-    npcs, items, spells, objects, names, distinct = {}, {}, {}, {}, {}, {}
+    npcs, items, spells, objects, names, players, distinct = {}, {}, {}, {}, {}, {}, {}
     local byKey = {}
     for npc, key in pairs(NS.Data.kill or {}) do
         byKey["kill:" .. key] = byKey["kill:" .. key] or {}
@@ -64,6 +66,10 @@ local function build()
                 elseif what == "useon" then
                     local item, npc = rest:match("^(%d+):(%d+)$")
                     if item then add(npcs, tonumber(npc), entry, rule, "TIP_USEON", tonumber(item)) end
+                elseif what == "petals" then
+                    add(players, arg, entry, rule, "TIP_USEON", PETALS)
+                elseif what == "hitclass" or what == "hitrace" then
+                    add(players, arg, entry, rule, "TIP_KILL")
                 elseif what == "read" then
                     for _, title in ipairs({ rest, rule[4] or rest }) do
                         names[fold(title)] = { { entry = entry, rule = rule, action = "TIP_READ" } }
@@ -158,6 +164,26 @@ local function forObject(found, id, name)
     for _, object in ipairs(MUG.objects) do if id == object then mug(found) return end end
     for _, text in ipairs(MUG.names) do if name == fold(text) then mug(found) return end end
 end
+-- Un jugador es «raza:clase:1» si se le puede atacar y «raza:clase:0» si no.
+function Tooltip.Player(unit)
+    if not safe(Read.Call(UnitIsPlayer, unit)) then return nil end
+    local _, _, race = Read.Call(UnitRace, unit)
+    local _, _, class = Read.Call(UnitClass, unit)
+    race, class = safe(race), safe(class)
+    if race and class then
+        return ("%s:%s:%d"):format(race, class, safe(Read.Call(UnitCanAttack, "player", unit)) and 1 or 0)
+    end
+end
+local function forPlayer(found, key)
+    local race, class, enemy = key:match("^(%d+):(%d+):(%d)$")
+    if not race then return end
+    if enemy == "1" then
+        collect(found, players["hitclass:" .. class])
+        collect(found, players["hitrace:" .. race])
+    end
+    local petals = safe(Read.Call(Read.Api("C_Item", "GetItemCount"), PETALS))
+    if type(petals) == "number" and petals > 0 then collect(found, players["petals:" .. race .. ":" .. class]) end
+end
 
 -- El juego repinta el recuadro varias veces por segundo: el resultado vale un momento.
 local last = {}
@@ -169,7 +195,10 @@ function Tooltip.Lines(kind, id, name)
     if not npcs then build() end
     Read.Begin()
     local found = {}
-    if kind == "unit" then forUnit(found, id) elseif kind == "item" then forItem(found, id) else forObject(found, id, name) end
+    if kind == "unit" then forUnit(found, id)
+    elseif kind == "player" then forPlayer(found, id)
+    elseif kind == "item" then forItem(found, id)
+    else forObject(found, id, name) end
     last = { key = key, at = now, lines = found }
     return found
 end
@@ -188,6 +217,10 @@ local HANDLERS = {
     Unit = function(data)
         local id, kind = World.NpcID(data.guid)
         if id and (kind == "Creature" or kind == "Vehicle") then return Tooltip.Lines("unit", id) end
+        local guid = safe(data.guid)
+        local unit = World.IsPlayerGUID(guid) and safe(Read.Call(UnitTokenFromGUID, guid))
+        local player = unit and Tooltip.Player(unit)
+        if player then return Tooltip.Lines("player", player) end
     end,
     Item = function(data)
         local id = safe(data.id)

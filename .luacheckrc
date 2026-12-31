@@ -33,6 +33,6 @@ read_globals = {
     "IsPlayerSpell", "IsSpellKnown", "IsTitleKnown", "ItemTextGetItem", "JumpOrAscendStart", "LegacySystemFrame",
     "MenuUtil", "PlaySound", "RequestBattlefieldScoreData", "SOUNDKIT", "ScrollBoxConstants", "Settings",
     "Uniframe", "UnitAffectingCombat", "UnitExists", "UnitFactionGroup", "UnitGUID", "UnitIsDead",
-    "UnitIsDeadOrGhost", "UnitOnTaxi", "UnitPlayerControlled", "UnitIsEnemy", "UnitIsPlayer", "UnitRace", "UseAction", "date", "hooksecurefunc",
+    "UnitIsDeadOrGhost", "UnitOnTaxi", "UnitPlayerControlled", "UnitIsEnemy", "UnitIsPlayer", "UnitRace", "UnitCanAttack", "UnitPosition", "UnitTokenFromGUID", "UseAction", "date", "hooksecurefunc",
     "strsplit", "strtrim", "tinsert", "TooltipDataProcessor", "ItemRefTooltip", "geterrorhandler",
 }

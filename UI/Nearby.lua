@@ -1,13 +1,15 @@
 local _, NS = ...
 -- Cuando algo que falta para un logro está cerca, un aviso pequeño y una marca encima.
 -- El juego no da la posición de las criaturas: «cerca» es lo que él mismo enseña, sea con placa
--- de nombre, como raro en el minimapa o como objeto al alcance.
-local Read, World, Parts, Alert, Tooltip = NS.Read, NS.World, NS.Parts, NS.Alert, NS.Tooltip
+-- de nombre, como raro en el minimapa o como objeto al alcance. De los lugares fijos (subzonas,
+-- entradas de mazmorra y ciudades) sí se sabe dónde están: se mira cada poco (Engine/Places.lua).
+local Read, World, Parts, Alert, Tooltip, Places = NS.Read, NS.World, NS.Parts, NS.Alert, NS.Tooltip, NS.Places
 local safe, call, api = Read.Safe, Read.Call, Read.Api
-local GAP, SECONDS, RETRY = 60, 6, 5
+local GAP, SECONDS, RETRY, LOOK = 60, 6, 5, 2
 local SOFT = "softinteract"
 
 NS.Settings:Define({ key = "alerts.nearby", type = "toggle", default = true, section = "general", label = "NEARBY_ALERT", order = 6 })
+NS.Settings:Define({ key = "alerts.places", type = "toggle", default = true, section = "general", label = "PLACES_ALERT", order = 7 })
 
 local active = {} -- lo que hay a la vista: por unidad de la placa, "softinteract" o "vignette:<guid>"
 local told = {}   -- lo ya avisado en esta sesión, por zona y tipo
@@ -105,6 +107,16 @@ function consider()
         end
     end
 end
+local function lookAround()
+    if not NS.Settings:Get("alerts.places") or quiet() then return end
+    if lastAt and GetTime() < lastAt + GAP or Alert.Busy() then return end
+    local near = Places.Near()
+    if not near then return end
+    Places.Tell(near.key)
+    lastAt = GetTime()
+    local line = near.line
+    Alert.Small(line.icon, near.here and near.name or NS.L.NEARBY:format(near.name), line.name, line.progress, line.todo, SECONDS)
+end
 local function refresh()
     local on = NS.Settings:Get("alerts.nearby") and World.Instance() == "none"
     for key, thing in pairs(active) do
@@ -135,6 +147,12 @@ local function thingFor(guid, name)
 end
 local function look(unit)
     forget(unit)
+    local player = Tooltip.Player(unit)
+    if player then
+        local name = safe((call(UnitName, unit)))
+        active[unit] = { kind = "player", id = player, name = type(name) == "string" and name or nil }
+        return refreshSoon()
+    end
     if safe(call(UnitPlayerControlled, unit)) then return end
     active[unit] = thingFor(call(UnitGUID, unit), (call(UnitName, unit)))
     if active[unit] then refreshSoon() end
@@ -161,6 +179,7 @@ NS.Events:On("PLAYER_ENTERING_WORLD", function()
     refreshSoon()
 end)
 NS.Events:On("PLAYER_REGEN_ENABLED", refreshSoon)
+NS.Events:On("PLAYER_LOGIN", function() C_Timer.NewTicker(LOOK, NS.Log:Wrap("Nearby:places", lookAround)) end)
 NS.Count.OnChange(refreshSoon)
 NS.Achievements.OnChange(refreshSoon)
 NS.Settings:OnChange(function(key) if key == "alerts.nearby" then refreshSoon() end end)
