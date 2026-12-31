@@ -12,7 +12,7 @@ Todo lo que hay que rellenar en CurseForge, listo para copiar.
 | Versión de juego | WoW Forever (Interface 16001) |
 | Logo | `docs/img/logo.png` (400×400) |
 | Licencia | «Custom License» → WNCL-1.0, con el texto entero de `LICENSE` pegado, nunca un enlace |
-| Wiki | `https://campfire.techmarc.es/laurels` (cuando la página esté en la web) |
+| Wiki | `https://campfire.techmarc.es/laurels`  |
 | Source | `https://github.com/warcrafted-server/laurels` |
 | Issues | las del propio CurseForge |
 | Website (Social links) | `https://campfire.techmarc.es` |
@@ -22,7 +22,7 @@ Todo lo que hay que rellenar en CurseForge, listo para copiar.
 ## 2. Resumen (Summary)
 
 ```
-Achievements and Statistics are back: 369 achievements across both factions and your character's full record, in two new tabs that look and feel like the game's own.
+Achievements and Statistics are back: 369 achievements and your character's full record, in two tabs that look like the game's own. Hover to see what counts, get a notice when something you need is near and mark it on your map.
 ```
 
 ## 3. Descripción
@@ -35,10 +35,16 @@ Capturas que tiene que hacer el usuario en el juego:
 
 | Archivo | Qué se ve |
 |---|---|
-| `docs/img/laurels-0.1.0-logros.png` | El resumen de logros con las barras por categoría (principal) |
-| `docs/img/laurels-0.1.0-categoria.png` | Una categoría con un logro abierto y sus requisitos |
-| `docs/img/laurels-0.1.0-estadisticas.png` | Las estadísticas de un personaje con datos |
-| `docs/img/laurels-0.1.0-aviso.png` | El aviso al conseguir un logro |
+| `docs/img/laurels-0.10.0-logros.png` | El resumen de logros con los últimos progresos (principal) |
+| `docs/img/laurels-0.10.0-categoria.png` | Una categoría con un logro abierto y sus requisitos |
+| `docs/img/laurels-0.10.0-ir.png` | Un logro de exploración con las zonas que se pueden marcar |
+| `docs/img/laurels-0.10.0-recuadro.png` | El recuadro del ratón de una criatura que cuenta para un logro |
+| `docs/img/laurels-0.10.0-cerca.png` | El aviso de algo que falta y está cerca |
+| `docs/img/laurels-0.10.0-raros.png` | Las criaturas raras de una zona |
+| `docs/img/laurels-0.10.0-estadisticas.png` | Las estadísticas de un personaje con datos |
+| `docs/img/laurels-0.10.0-aviso.png` | El aviso al conseguir un logro |
+
+Cada una tiene su versión en inglés, con `-en` al final.
 
 Con ellas se hacen las láminas de 1280×720 (`herramientas/laminas.py` de `addons-web`).
 
@@ -48,8 +54,12 @@ Galería, en este orden, desde `addons-web/curseforge/laurels/`:
 |---|---|
 | `laurels-1.jpg` | `Achievements, sorted by category` |
 | `laurels-2.jpg` | `See exactly what is left for each one` |
-| `laurels-3.jpg` | `Your character's full statistics` |
-| `laurels-4.jpg` | `A proper toast when you earn one` |
+| `laurels-3.jpg` | `Hover to see which achievement it counts for` |
+| `laurels-4.jpg` | `A notice when something you need is near` |
+| `laurels-5.jpg` | `Click a missing zone to mark it on your map` |
+| `laurels-6.jpg` | `Rare creatures, zone by zone` |
+| `laurels-7.jpg` | `Your character's full statistics` |
+| `laurels-8.jpg` | `A proper toast when you earn one` |
 
 ## 5. Primera subida paso a paso (solo una vez)
 
@@ -70,8 +80,9 @@ Galería, en este orden, desde `addons-web/curseforge/laurels/`:
 
 | Elemento | Estado |
 |---|---|
-| Nombre, resumen, descripción, categorías, licencia, enlaces | pegados (31-12-2026) |
+| Nombre, categorías, licencia, enlaces | pegados (31-12-2026) |
+| Resumen y descripción de la 0.10.0 | pendientes de pegar |
 | Logo | hecho |
-| Capturas, láminas y galería | hechas y subidas (31-12-2026) |
+| Capturas, láminas y galería de la 0.10.0 | pendientes de subir |
 | Project ID y `CF_API_KEY` | hechos (31-12-2026) |
 | Texto de la licencia en CurseForge | pegado entero (31-12-2026) |

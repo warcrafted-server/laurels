@@ -57,7 +57,7 @@ Notas de cada versión en español e inglés. Formato [Keep a Changelog](https:/
 ### English
 
 #### Changed
-- With Trailwise, every area you mark is one more stop of its route, with the icon of the achievement. You can mark several, and your quest route goes on.
+- With Trailwise 0.5.6 or later, every area you mark is one more stop of its route, with the icon of the achievement. You can mark several, and your quest route goes on.
 - They are kept when you log out, and removed as soon as you discover them.
 
 #### Fixed
@@ -66,7 +66,7 @@ Notas de cada versión en español e inglés. Formato [Keep a Changelog](https:/
 ### Español
 
 #### Cambiado
-- Con Trailwise, cada zona que marcas es una parada más de su ruta, con el icono del logro. Puedes marcar varias, y la ruta de misiones sigue.
+- Con Trailwise 0.5.6 o posterior, cada zona que marcas es una parada más de su ruta, con el icono del logro. Puedes marcar varias, y la ruta de misiones sigue.
 - Se conservan al salir del juego y se quitan en cuanto las descubres.
 
 #### Corregido

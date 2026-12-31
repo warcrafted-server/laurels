@@ -28,7 +28,7 @@ Get it from CurseForge, or copy the `Laurels` folder from the latest [release](h
 
 - What the game remembers (level, quests, reputation, professions, exploration and many statistics) shows from day one. Achievements you had already met appear as earned, without a date.
 - What the game does not store (bosses, fishing, battlegrounds, rolls…) counts from the day you install Laurels.
-- Each character has its own. They give no rewards and other players do not see them.
+- Each character has its own. They give no rewards, and they only leave the game if you share them.
 
 ## Options
 

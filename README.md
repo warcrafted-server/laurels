@@ -30,7 +30,7 @@ Para trabajar con el código, mira [docs/DESARROLLO.md](docs/DESARROLLO.md).
 
 - Lo que el juego recuerda (nivel, misiones, reputación, profesiones, exploración y buena parte de las estadísticas) aparece desde el primer día. Los logros que ya tenías salen conseguidos y sin fecha.
 - Lo que el juego no guarda (jefes, pesca, campos de batalla, tiradas…) cuenta desde que instalas Laurels.
-- Cada personaje lleva los suyos. No dan recompensas ni los ven otros jugadores.
+- Cada personaje lleva los suyos. No dan recompensas, y solo salen del juego si tú los compartes.
 
 ## Opciones
 
