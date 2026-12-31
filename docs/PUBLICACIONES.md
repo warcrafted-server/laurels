@@ -14,3 +14,4 @@ Cada versión corresponde a un commit. Para publicarla, se crea el tag `vX.Y.Z` 
 | 0.7.1 | local | Cada zona marcada es una parada de la ruta de Trailwise y se ve en el mapa; se pueden marcar varias | no | no |
 | 0.8.0 | local | Guía hasta los raros que faltan, los apunta al verlos y comparte datos con el diario del explorador. Antes de publicar: web 0.52.0 y `python tools/diario.py Laurels` desde Uniframe | no | no |
 | 0.9.0 | local | Ventana de la primera vez y logros en el enlace del diario para la clasificación de la web. Antes de publicar: web 0.56.0 | no | no |
+| 0.10.0 | local | Botón «Compartir logros» en la página de logros y opciones con nombres cortos. Antes de publicar: web 0.56.1 | no | no |

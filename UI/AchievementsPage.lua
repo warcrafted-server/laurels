@@ -492,9 +492,16 @@ function Page.Get()
     if page then return page end
     page = Parts.Page(Page.Select, Page.Search)
     page.title = NS.L.ACHIEVEMENTS
+    page.Share = CreateFrame("Button", nil, page, "UIPanelButtonTemplate")
+    page.Share:SetSize(150, 22)
+    page.Share:SetPoint("RIGHT", page.Search, "LEFT", -14, 0)
+    page.Share:SetText(NS.L.SHARE)
+    page.Share:SetScript("OnClick", function() NS.CampfireDo.Open(3) end)
+    page.Share:SetScript("OnEnter", function(self) Parts.Tooltip(self, NS.L.SHARE, { NS.L.SHARE_TIP }) end)
+    page.Share:SetScript("OnLeave", Parts.HideTooltip)
     page.Filter = CreateFrame("DropdownButton", nil, page, "WowStyle1DropdownTemplate")
     page.Filter:SetWidth(150)
-    page.Filter:SetPoint("RIGHT", page.Search, "LEFT", -14, 0)
+    page.Filter:SetPoint("RIGHT", page.Share, "LEFT", -14, 0)
     page.Filter:SetupMenu(function(_, root)
         for _, option in ipairs({ { "all", NS.L.FILTER_ALL }, { "earned", NS.L.FILTER_EARNED }, { "missing", NS.L.FILTER_MISSING } }) do
             root:CreateRadio(option[2], function(value) return filter == value end, Page.SetFilter, option[1])

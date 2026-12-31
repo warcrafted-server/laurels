@@ -101,7 +101,7 @@ local function speak(from, to)
     for _, page in ipairs({ NS.AchievementsPage.Get(), NS.StatisticsPage.Get() }) do
         page.title = words[page.title] or page.title
         translate(page, words)
-        if page.Filter then page.Filter:GenerateMenu() end
+        if page.Filter then page.Filter:GenerateMenu() page.Share:SetText(to.SHARE) end
     end
     translate(NS.Welcome.Frame(), words)
 end
@@ -112,12 +112,16 @@ local function sample(english)
     local function earnedAt(id) return EARNED[id] and now - EARNED[id] * DAY - 3600 or nil end
     swap(NS.Read, "ready", false)
     swap(NS.Read, "Faction", function() return "Alliance" end)
+    -- Como el lector, siempre las mismas filas: los puntos por marcar se casan con ellas.
+    local zones = {}
     swap(NS.Read, "Zone", function(id)
+        if zones[id] then return zones[id] end
         local zone = { done = EARNED[id] ~= nil, rows = {}, have = 0, need = 0, known = true }
         for index, area in ipairs(id == 772 and HILLS or {}) do
             zone.rows[index] = { asset = area[1], done = area[2], label = area[english and 4 or 3] }
             zone.have, zone.need = zone.have + (area[2] and 1 or 0), index
         end
+        zones[id] = zone
         return zone
     end)
     swap(Achievements, "EarnedAt", earnedAt)

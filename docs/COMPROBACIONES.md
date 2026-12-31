@@ -2,6 +2,14 @@
 
 Una sección por versión. Márcala cuando se haya probado en el juego y anota el resultado en la columna «Probada» de `docs/PUBLICACIONES.md`.
 
+## 0.10.0
+
+Sin archivos nuevos: basta con `/reload`.
+
+- [ ] «Compartir logros» se ve junto al buscador en el resumen y en cualquier categoría, sin tapar los puntos ni el filtro.
+- [ ] Al pulsarlo se abre la página para compartir, por delante de los logros.
+- [ ] En las opciones ningún nombre sale cortado.
+
 ## 0.9.0
 
 Con archivos nuevos: hay que cerrar y volver a abrir el juego.

@@ -121,6 +121,16 @@ Page.Select("steps")
 assert(not Page.Get().Filter:IsShown() and not Page.Get().Empty:IsShown())
 short:RunScript("OnClick")
 assert(has(Page.Entries(), 1833) and Page.Get().Filter:IsShown())
+
+-- Compartir está siempre a la vista, también en el resumen.
+local Share, diary, page = Page.Get().Share, NS.CampfireDo, nil
+NS.CampfireDo = { Open = function(number) page = number end, Achieved = function() end }
+assert(Share:IsShown() and Share.text == NS.L.SHARE)
+Page.Select("summary")
+assert(Share:IsShown())
+Share:Click()
+assert(page == 3)
+NS.CampfireDo = diary
 Host.Close()
 NS.Settings:Set("alerts.steps", false)
 NS.Count.Distinct("drink", 78)

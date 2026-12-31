@@ -4,6 +4,24 @@ Notas de cada versión en español e inglés. Formato [Keep a Changelog](https:/
 
 ## [Sin publicar]
 
+## [0.10.0] - 2026-12-31
+
+### English
+
+#### Added
+- "Share achievements" button in the achievements page, next to the search box: it gives you the link to appear in the website's ranking.
+
+#### Changed
+- Shorter names in the options, so none is cut off.
+
+### Español
+
+#### Añadido
+- Botón «Compartir logros» en la página de logros, junto al buscador: te da el enlace para salir en la clasificación de la web.
+
+#### Cambiado
+- Nombres más cortos en las opciones, para que ninguno salga cortado.
+
 ## [0.9.0] - 2026-12-31
 
 ### English
