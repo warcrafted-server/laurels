@@ -4,7 +4,7 @@
 
 - [ ] Comprobarla en el juego (`docs/COMPROBACIONES.md`), con LuaGuard activo y sin errores.
 - [ ] Capturas (`docs/img/laurels-0.1.0-{logros,categoria,estadisticas,aviso}.png`) y láminas de la galería.
-- [ ] Project ID en `Laurels.toc` y en `docs/CURSEFORGE.md`; clave `CF_API_KEY` en los secretos de GitHub.
+- [ ] Pegar en CurseForge el texto entero de `LICENSE` (ahora hay un enlace).
 - [ ] Página en la web de los addons.
 
 ## Para siguientes versiones

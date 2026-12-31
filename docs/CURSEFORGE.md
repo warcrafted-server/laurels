@@ -11,13 +11,13 @@ Todo lo que hay que rellenar en CurseForge, listo para copiar.
 | Categorías | Achievements (principal), Quests & Leveling, PvP |
 | Versión de juego | WoW Forever (Interface 16001) |
 | Logo | `docs/img/logo.png` (400×400) |
-| Licencia | «Other» → WNCL-1.0 (`https://github.com/warcrafted-server/laurels/blob/master/LICENSE`) |
+| Licencia | «Custom License» → WNCL-1.0, con el texto entero de `LICENSE` pegado, nunca un enlace |
 | Wiki | `https://campfire.techmarc.es/laurels` (cuando la página esté en la web) |
 | Source | `https://github.com/warcrafted-server/laurels` |
 | Issues | las del propio CurseForge |
 | Website (Social links) | `https://campfire.techmarc.es` |
 | Donaciones | `https://buymeacoffee.com/campfireaddons` |
-| Project ID | pendiente |
+| Project ID | 1922361 |
 
 ## 2. Resumen (Summary)
 
@@ -71,6 +71,7 @@ Galería, en este orden, desde `addons-web/curseforge/laurels/`:
 | Elemento | Estado |
 |---|---|
 | Nombre, resumen, descripción, categorías, licencia, enlaces | redactados |
-| Logo | pendiente del arte |
+| Logo | hecho |
 | Capturas y láminas | pendientes |
-| Project ID y `CF_API_KEY` | pendientes del usuario |
+| Project ID y `CF_API_KEY` | hechos (31-12-2026) |
+| Texto de la licencia en CurseForge | ahora hay un enlace; se pega el texto con la 0.1.0 |
