@@ -4,6 +4,24 @@ Notas de cada versión en español e inglés. Formato [Keep a Changelog](https:/
 
 ## [Sin publicar]
 
+## [0.3.0] - 2026-12-31
+
+### English
+
+#### Added
+- Tooltips tell you what counts: hover a creature, an item or something in the world and, if you still need it, you see which achievement it is for, how far along you are and what to do. It covers critters, rares, dungeon and raid bosses, food and drink you haven't tried, mounts, books and holiday items. It can be turned off in Options → AddOns → Laurels.
+
+#### Fixed
+- Three drinks now count towards "It's Happy Hour Somewhere", among them the Filled Festive Mug from New Year's Eve.
+
+### Español
+
+#### Añadido
+- El recuadro del ratón dice lo que cuenta: al pasar por una criatura, un objeto o algo del mundo que aún te falta, ves para qué logro es, cuánto llevas y qué hay que hacer. Sirve con alimañas, raros, jefes de mazmorra y banda, comida y bebida que no has probado, monturas, libros y objetos de los festivales. Se quita en Opciones → AddOns → Laurels.
+
+#### Corregido
+- Tres bebidas ya cuentan para «Es la hora feliz en algún lugar», entre ellas la jarra festiva llena de Nochevieja.
+
 ## [0.2.0] - 2026-12-31
 
 ### English

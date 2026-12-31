@@ -2,6 +2,18 @@
 
 Una sección por versión. Márcala cuando se haya probado en el juego y anota el resultado en la columna «Probada» de `docs/PUBLICACIONES.md`.
 
+## 0.3.0
+
+Con el archivo nuevo hay que cerrar y volver a abrir el juego.
+
+- [ ] Alimaña sin hacer: el recuadro dice el logro y el gesto; después de hacerlo ya no sale.
+- [ ] Criatura rara: sale el logro de su zona y el escalón de la serie.
+- [ ] Jarra festiva en la mesa y barril (Ventormenta, Nochevieja): sale «Es la hora feliz en algún lugar». Al beber la llena sube el contador y deja de salir. Es la prueba de que los objetos del mundo se reconocen.
+- [ ] Comida y bebida de la bolsa sin probar.
+- [ ] Jefe de mazmorra pendiente; dentro, en combate, sin errores.
+- [ ] Con AllRounder u otros addons que escriben en el recuadro: salen los dos, sin líneas repetidas.
+- [ ] La casilla de las opciones lo quita y lo pone.
+
 ## 0.2.0
 
 Probada en el juego por el usuario el 31-12-2026 con la copia de desarrollo: «funciona bien». Sin desglose por puntos:

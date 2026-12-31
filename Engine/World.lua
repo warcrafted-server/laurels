@@ -272,6 +272,7 @@ end
 
 ---------------------------------------------------------------- pesca, libros, misiones y tiradas
 local WRECKS = { [180655] = true, [180662] = true, [180685] = true, [180751] = true, [180901] = true, [186283] = true }
+World.WRECKS = WRECKS
 local function looted()
     if not safe(call(IsFishingLoot)) then return end
     local city = World.City()

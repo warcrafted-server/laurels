@@ -12,6 +12,7 @@ from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parent.parent
 WOWDATA = Path(sys.argv[1]) if len(sys.argv) > 1 else RAIZ.parents[1] / "wowdata" / "datos"
+SETA = 210499  # emborracha, pero se come
 CURA, ENERGIA, AURA, LANZA, EMBRIAGA = 10, 30, 6, 64, 100
 REGENERA_VIDA, REGENERA_PODER = {20, 84, 88}, {21, 85, 110}
 
@@ -62,6 +63,12 @@ def main():
                     grupos["drink"].add(hechizo)
             elif sub == 7:
                 grupos["bandage"].add(hechizo)
+    # Las jarras de los festivales no están archivadas como bebida: se reconocen porque emborrachan.
+    todos = {o["ID"] for o in tabla("Item") if o["ID"] != SETA}
+    for x in tabla("itemxitemeffect"):
+        hechizo = efecto.get(x["ItemEffectID"], {}).get("SpellID")
+        if x["ItemID"] in todos and any(e["Effect"] == EMBRIAGA for e in efectos_de.get(hechizo, ())):
+            grupos["drink"].add(hechizo)
     lineas = ["local ADDON, NS = ...", "-- Generado por tools/generar_consumibles.py: no se edita a mano.", "NS.Data = NS.Data or {}",
               "NS.Data.consumables = {"]
     for clave in sorted(grupos):

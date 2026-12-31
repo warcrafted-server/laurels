@@ -34,6 +34,9 @@ NS.Compat = { capabilities = {
     "C_Container.UseContainerItem",
     "C_Texture.GetAtlasInfo",
     "CreateScrollBoxListLinearView",
+    "TooltipDataProcessor.AddTooltipPostCall",
+    "C_Item.GetItemSpell",
+    "C_Item.GetItemNameByID",
 } }
 function NS.Compat:has(path)
     local value = _G

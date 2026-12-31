@@ -34,5 +34,5 @@ read_globals = {
     "MenuUtil", "PlaySound", "RequestBattlefieldScoreData", "SOUNDKIT", "ScrollBoxConstants", "Settings",
     "Uniframe", "UnitAffectingCombat", "UnitExists", "UnitFactionGroup", "UnitGUID", "UnitIsDead",
     "UnitIsDeadOrGhost", "UnitIsEnemy", "UnitIsPlayer", "UnitRace", "UseAction", "date", "hooksecurefunc",
-    "strsplit", "strtrim", "tinsert",
+    "strsplit", "strtrim", "tinsert", "TooltipDataProcessor", "ItemRefTooltip", "geterrorhandler",
 }
