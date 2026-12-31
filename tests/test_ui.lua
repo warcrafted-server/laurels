@@ -60,6 +60,21 @@ end
 Page.Open(6)
 assert(has(Page.Entries(), 7))
 
+-- Un apartado con otros dentro se abre al elegirlo y se cierra con otro clic o con su signo.
+local Tree = Page.Get().Tree
+local exploration
+for _, item in ipairs(Tree.items) do if item.key == "exploration" then exploration = item end end
+Page.Select("summary")
+Tree.open = {}
+Tree:Click(exploration)
+assert(Tree.open.exploration and Tree.selected == "exploration")
+Tree:Click(exploration)
+assert(not Tree.open.exploration and Tree.selected == "exploration")
+Page.Refresh()
+assert(not Tree.open.exploration)
+Tree:Toggle(exploration)
+assert(Tree.open.exploration)
+
 -- Estadísticas.
 Host.Open("statistics")
 Stats.Select(21)

@@ -124,10 +124,17 @@ function Parts.Categories(parent, select)
             row.Glow:SetBlendMode("ADD")
             row:SetHighlightTexture("Interface\\QuestFrame\\UI-QuestTitleHighlight", "ADD")
             row:SetScript("OnClick", function(self) tree:Click(self.item) end)
+            row.Sign = CreateFrame("Button", nil, row)
+            row.Sign:SetSize(16, 16)
+            row.Sign:SetPoint("LEFT", 7, 0)
+            row.Sign:SetScript("OnClick", function(self) tree:Toggle(self:GetParent().item) end)
         end
         row.item = item
         local child = item.parent ~= nil
-        row.Name:SetPoint("LEFT", child and 26 or 12, 0)
+        local indent = next(hasChildren) and 26 or 12
+        row.Name:SetPoint("LEFT", child and indent + 12 or indent, 0)
+        row.Sign:SetShown(hasChildren[item.key] == true)
+        row.Sign:SetNormalTexture(tree.open[item.key] and "Interface\\Buttons\\UI-MinusButton-Up" or "Interface\\Buttons\\UI-PlusButton-Up")
         row.Name:SetFontObject(child and "GameFontHighlight" or "GameFontNormal")
         row.Name:SetText(item.name)
         row.Note:SetText(item.note or "")
@@ -157,14 +164,19 @@ function Parts.Categories(parent, select)
         if key and hasChildren[key] then self.open[key] = true end
         self:Refresh()
     end
-    function tree:Click(item)
+    local function click()
         if PlaySound and SOUNDKIT then PlaySound(SOUNDKIT.IG_MAINMENU_OPTION_CHECKBOX_ON) end
-        if self.selected == item.key and hasChildren[item.key] then
-            self.open[item.key] = not self.open[item.key]
-            self:Refresh()
-        else
-            self:Select(item.key)
-        end
+    end
+    function tree:Toggle(item)
+        click()
+        self.open[item.key] = not self.open[item.key]
+        self:Refresh()
+    end
+    function tree:Click(item)
+        -- Lo elegido ya está a la vista: volver a elegirlo desplegaría lo que se acaba de cerrar.
+        if self.selected == item.key and hasChildren[item.key] then self:Toggle(item) return end
+        click()
+        self:Select(item.key)
         select(item.key)
     end
     return tree
