@@ -11,3 +11,4 @@ Cada versión corresponde a un commit. Para publicarla, se crea el tag `vX.Y.Z` 
 | 0.5.0 | local | El aviso de lo que está cerca, también para lugares y jugadores; a prueba con la 0.4.0 | no | no |
 | 0.6.0 | local | Ruta por las zonas que faltan de un logro de exploración, con Trailwise si está instalado | no | no |
 | 0.7.0 | local | Un clic en la zona que falta, o en «Ir» en una mazmorra, marca el punto y lleva hasta él | no | no |
+| 0.7.1 | local | Cada zona marcada es una parada de la ruta de Trailwise y se ve en el mapa; se pueden marcar varias | no | no |

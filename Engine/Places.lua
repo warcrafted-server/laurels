@@ -53,14 +53,14 @@ function Places.Missing(entry)
     return list
 end
 
--- Entrada de la mazmorra de un logro pendiente: la más cercana si tiene varias.
-function Places.Door(entry)
+-- Entrada de la mazmorra de un logro pendiente: la más cercana si tiene varias, o la que se pide.
+function Places.Door(entry, key)
     if not pending(entry) then return end
     local world, north, west = Places.Here()
     local best, least
     for _, door in ipairs(NS.Data.entrances) do
         for _, id in ipairs(door[6]) do
-            if id == entry[1] then
+            if id == entry[1] and (key == nil or key == "door:" .. door[5]) then
                 local yards = door[1] == world and Places.Between(north, west, door[2], door[3]) or math.huge
                 if not best or yards < least then best, least = door, yards end
             end

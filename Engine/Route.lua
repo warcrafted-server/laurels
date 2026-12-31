@@ -1,6 +1,8 @@
 local _, NS = ...
 -- Guía hasta lo que falta de un logro: todas las subzonas seguidas, o un solo punto (una subzona o la entrada de una
 -- mazmorra). El camino lo pone Trailwise si está instalado; sin él, un solo punto se marca en el mapa del juego.
+-- Los puntos sueltos son paradas de Trailwise (`marks`): puede haber varios y conviven con su ruta de misiones. La ruta
+-- entera de un logro, y los puntos con un Trailwise que no admite paradas, van de invitados (`active`), de uno en uno.
 NS.Route = {}
 local Route = NS.Route
 local Read, Places, Achievements = NS.Read, NS.Places, NS.Achievements
@@ -10,6 +12,7 @@ local CLOSE, PATIENCE = 25, 16 -- a estas yardas y tras estos segundos sin descu
 -- { entry, list = paradas en orden, tried = { [zona] = true }, since, one = zona o entrada si es un solo punto,
 --   mark = { mapa, x, y } si va con la marca del juego }
 local active
+local marks = {} -- ["logro|zona"] = { entry, stop, uid, since }; en LaurelsCharDB.marks quedan las claves
 local ticker
 local listeners = {}
 
@@ -22,9 +25,20 @@ local function navigator()
 end
 local function changed() for _, fn in ipairs(listeners) do fn() end end
 function Route.OnChange(fn) listeners[#listeners + 1] = fn end
-function Route.Active(entry) return active ~= nil and (entry == nil or active.entry == entry) end
-function Route.Covers(entry, key) return Route.Active(entry) and (active.one == nil or active.one == key) end
-function Route.Points(entry, stop) return Route.Active(entry) and active.one == stop.place[2] end
+local function guiding(entry) return active ~= nil and (entry == nil or active.entry == entry) end
+local function keyOf(entry, area) return entry[1] .. "|" .. area end
+local function markOf(entry, doors)
+    for _, mark in pairs(marks) do
+        if (entry == nil or mark.entry == entry) and (not doors or mark.stop.door) then return mark end
+    end
+end
+function Route.Active(entry) return guiding(entry) or markOf(entry) ~= nil end
+function Route.Covers(entry, area)
+    return marks[keyOf(entry, area)] ~= nil or guiding(entry) and (active.one == nil or active.one == area)
+end
+function Route.Points(entry, stop)
+    return marks[keyOf(entry, stop.place[2])] ~= nil or guiding(entry) and active.one == stop.place[2]
+end
 
 ---------------------------------------------------------------- un solo punto
 local function reachable(world)
@@ -48,7 +62,7 @@ function Route.CanPoint(stop) return (reachable(stop.place[3]) or onMap(stop.pla
 
 -- nil: no se ofrece; "go", "stop", "far" (en otro continente, o aquí no hay posición) o "door" (entrada de mazmorra).
 function Route.State(entry)
-    if Route.Active(entry) then return "stop" end
+    if guiding(entry) or markOf(entry, true) then return "stop" end
     local door = Places.Door(entry)
     if door then return Route.CanPoint(door) and "door" or nil end
     local nav = navigator()
@@ -91,18 +105,50 @@ function Route.Order(list, north, west)
 end
 
 ---------------------------------------------------------------- guía
+local function rest()
+    if active or LaurelsCharDB.route or next(LaurelsCharDB.marks or {}) or not ticker then return end
+    ticker:Cancel()
+    ticker = nil
+end
 local function finish(nav)
     local mark = active and active.mark
     active, LaurelsCharDB.route, LaurelsCharDB.routeStop = nil, nil, nil
     if mark and ours(mark) then C_Map.ClearUserWaypoint() end
-    if ticker then ticker:Cancel() ticker = nil end
+    rest()
     if nav and not mark then
         if nav.owner == OWNER then nav:SetTail() end
         nav:Stop(OWNER)
     end
     changed()
 end
-function Route.Stop() if active then finish(navigator() or Trailwise) end end
+local function halt() if active then finish(navigator() or Trailwise) end end
+local function stops()
+    local nav = navigator()
+    return nav and nav.AddStop and nav.HasStop and nav.RemoveStop and nav or nil
+end
+local function unmark(nav, key, reached)
+    local mark = marks[key]
+    marks[key], LaurelsCharDB.marks[key] = nil, nil
+    if mark and nav then nav:RemoveStop(mark.uid, reached) end
+end
+local function clear(entry)
+    local nav, any = stops(), false
+    for key, mark in pairs(marks) do
+        if entry == nil or mark.entry == entry then any = true unmark(nav, key) end
+    end
+    if any then rest() changed() end
+end
+function Route.Stop() halt() clear() end
+local function addMark(nav, entry, stop)
+    local place = stop.place
+    local uid = nav:AddStop(place[3], place[4], place[5],
+        { from = "Laurels", title = stop.name, detail = (Achievements.Text(entry)), icon = entry[5] or 134400 })
+    if not uid then return false end
+    local key = keyOf(entry, place[2])
+    LaurelsCharDB.marks = LaurelsCharDB.marks or {}
+    marks[key], LaurelsCharDB.marks[key] = { entry = entry, stop = stop, uid = uid }, true
+    return true
+end
 
 local function guide(nav)
     local stop, tail = active.list[1], {}
@@ -114,7 +160,7 @@ local function guide(nav)
     for index = 2, math.min(#active.list, 8) do
         local after = active.list[index].place
         if after[3] ~= place[3] then break end
-        tail[#tail + 1] = { after[4], after[5] }
+        tail[#tail + 1] = { after[4], after[5], title = active.list[index].name }
     end
     nav:SetTail(tail)
 end
@@ -130,42 +176,75 @@ local function remaining()
     return list
 end
 
-local function stuck(nav, world, north, west)
-    local place = active.list[1].place
-    if world ~= place[3] then active.since = nil return false end
+-- `one` guarda desde cuándo se está allí; sin `nav`, no se va hacia ese sitio y el final del camino no cuenta.
+local function stuck(one, place, nav, world, north, west)
+    if world ~= place[3] then one.since = nil return false end
     local close = Places.Between(north, west, place[4], place[5]) <= CLOSE
     -- El centro puede no ser accesible: entonces vale el final del camino.
-    if not close and nav.Remaining and Places.Between(north, west, place[4], place[5]) <= math.max(place[6], place[7], CLOSE) then
+    if not close and nav and nav.Remaining and Places.Between(north, west, place[4], place[5]) <= math.max(place[6], place[7], CLOSE) then
         local yards = nav:Remaining()
         close = type(yards) == "number" and yards <= CLOSE / 2
     end
-    if not close then active.since = nil return false end
-    active.since = active.since or GetTime()
-    return GetTime() - active.since >= PATIENCE
+    if not close then one.since = nil return false end
+    one.since = one.since or GetTime()
+    return GetTime() - one.since >= PATIENCE
+end
+
+---------------------------------------------------------------- puntos sueltos
+local function find(entry, area)
+    if type(area) == "string" then return Places.Door(entry, area) end
+    for _, stop in ipairs(Places.Missing(entry)) do if stop.place[2] == area then return stop end end
+end
+local function tend(world, north, west)
+    local nav, any = stops(), false
+    if not nav then return end
+    for key in pairs(LaurelsCharDB.marks) do
+        local id, area = key:match("^(%d+)|(.+)$")
+        local entry, one = Achievements.byId[tonumber(id)], marks[key]
+        local stop = entry and find(entry, tonumber(area) or area)
+        if not one then
+            -- Al volver a entrar se ponen otra vez las que había.
+            if not stop then unmark(nav, key) elseif addMark(nav, entry, stop) then any = true end
+        else
+            local there, guided = nav:HasStop(one.uid)
+            local place = one.stop.place
+            if not there then
+                unmark(nil, key)
+                any = true
+            elseif not stop or one.stop.door and world == place[3] and Places.Between(north, west, place[4], place[5]) <= CLOSE
+                or not one.stop.door and stuck(one, place, guided and nav or nil, world, north, west) then
+                unmark(nav, key, true)
+                any = true
+            end
+        end
+    end
+    if any then rest() changed() end
 end
 
 local function tick()
     if not Read.ready then return end
-    if not active then
+    local world, north, west = Places.Here()
+    if world then Read.Begin() end
+    if not active and LaurelsCharDB.route then
         -- Al volver a entrar sigue la que había; en una mazmorra se espera a salir.
-        local entry = Achievements.byId[LaurelsCharDB.route]
-        if not Places.Here() then return end
-        Read.Begin()
-        if not entry or not Route.Resume(entry, LaurelsCharDB.routeStop) then finish() end
-        return
+        if not world then return end
+        local entry, area = Achievements.byId[LaurelsCharDB.route], LaurelsCharDB.routeStop
+        LaurelsCharDB.route, LaurelsCharDB.routeStop = nil, nil
+        if entry then Route.Resume(entry, area) end
+        return rest()
     end
+    if world and next(LaurelsCharDB.marks or {}) then tend(world, north, west) end
+    if not active then return end
     local nav = not active.mark and navigator() or nil
     if active.mark then
         if not ours(active.mark) then return finish() end
     elseif not nav then return finish()
     elseif nav.owner ~= OWNER and nav.owner ~= "corpse" then return finish(nav) end
-    local world, north, west = Places.Here()
     if not world then return end
-    Read.Begin()
     local first = active.list[1]
     if first.door then
         active.reached = world == first.place[3] and Places.Between(north, west, first.place[4], first.place[5]) <= CLOSE
-    elseif not active.mark and stuck(nav, world, north, west) then active.tried[first.place[2]] = true end
+    elseif not active.mark and stuck(active, first.place, nav, world, north, west) then active.tried[first.place[2]] = true end
     local list = remaining()
     if not list[1] then return finish(nav) end
     if #list == #active.list then return end
@@ -180,8 +259,9 @@ end
 local function watch() ticker = ticker or C_Timer.NewTicker(STEP, tick) end
 
 function Route.Start(entry)
-    if active then Route.Stop() end
+    halt()
     if Route.State(entry) ~= "go" then return false end
+    clear(entry)
     local _, north, west = Places.Here()
     active = { entry = entry, list = Route.Order(Places.Missing(entry), north, west), tried = {} }
     LaurelsCharDB.route = entry[1]
@@ -192,18 +272,28 @@ function Route.Start(entry)
 end
 -- Un solo punto: { place, name }. Pulsarlo otra vez lo quita.
 function Route.Point(entry, stop)
-    local again = Route.Points(entry, stop)
-    if active then Route.Stop() end
+    local again, key = Route.Points(entry, stop), keyOf(entry, stop.place[2])
+    halt()
+    if marks[key] then
+        unmark(stops(), key)
+        rest()
+        changed()
+    end
     if again then return false end
     local nav = reachable(stop.place[3])
-    local mark = not nav and onMap(stop.place) or nil
-    if not nav and not mark then return false end
-    active = { entry = entry, list = { stop }, tried = {}, one = stop.place[2], mark = mark }
+    if nav and stops() and addMark(nav, entry, stop) then
+        watch()
+        changed()
+        return true
+    end
+    local pin = not nav and onMap(stop.place) or nil
+    if not nav and not pin then return false end
+    active = { entry = entry, list = { stop }, tried = {}, one = stop.place[2], mark = pin }
     LaurelsCharDB.route, LaurelsCharDB.routeStop = entry[1], active.one
     if nav then
         guide(nav)
     else
-        C_Map.SetUserWaypoint(UiMapPoint.CreateFromCoordinates(mark[1], mark[2], mark[3]))
+        C_Map.SetUserWaypoint(UiMapPoint.CreateFromCoordinates(pin[1], pin[2], pin[3]))
         Read.Call(Read.Api("C_SuperTrack", "SetSuperTrackedUserWaypoint"), true)
     end
     watch()
@@ -212,17 +302,15 @@ function Route.Point(entry, stop)
 end
 function Route.Resume(entry, key)
     if not key then return Route.Start(entry) end
-    local door = Places.Door(entry)
-    if door then return Route.Point(entry, door) end
-    for _, stop in ipairs(Places.Missing(entry)) do
-        if stop.place[2] == key then return Route.Point(entry, stop) end
-    end
+    local stop = Places.Door(entry) or find(entry, key)
+    return stop ~= nil and (Route.Points(entry, stop) or Route.Point(entry, stop))
 end
 function Route.Toggle(entry)
-    if Route.Active(entry) then return Route.Stop() end
+    if guiding(entry) then return halt() end
+    if markOf(entry, true) then return clear(entry) end
     local door = Places.Door(entry)
     if door then return Route.Point(entry, door) end
     Route.Start(entry)
 end
 
-NS.Events:On("PLAYER_ENTERING_WORLD", function() if LaurelsCharDB.route then watch() end end)
+NS.Events:On("PLAYER_ENTERING_WORLD", function() if LaurelsCharDB.route or next(LaurelsCharDB.marks or {}) then watch() end end)

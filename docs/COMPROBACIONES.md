@@ -2,6 +2,15 @@
 
 Una sección por versión. Márcala cuando se haya probado en el juego y anota el resultado en la columna «Probada» de `docs/PUBLICACIONES.md`.
 
+## 0.7.1
+
+Con Trailwise 0.5.6 y su ruta de misiones encendida:
+
+- [ ] Clic en una zona que falta: sale en el mapa y en la lista de paradas de Trailwise, con el icono del logro y su nombre.
+- [ ] Marcar una segunda zona no quita la primera.
+- [ ] Se quita sola al descubrirla, con otro clic en el logro o desde Trailwise.
+- [ ] Tras `/reload` siguen todas.
+
 ## 0.7.0
 
 - [ ] Abrir un logro de exploración pendiente: cada zona que falta lleva una chincheta. Un clic lleva hasta ella y se queda en dorado; otro clic la quita.

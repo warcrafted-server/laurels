@@ -143,7 +143,7 @@ local last = follows[#follows]
 assert(last.title == far.name and last[2] == far.place[4] and last.detail == (A.Text(entry)) and #Trailwise.tail == 0)
 assert(R.Covers(entry, far.place[2]) and not R.Covers(entry, missing[1].place[2]))
 assert(LaurelsCharDB.routeStop == far.place[2])
-R.Resume(entry, LaurelsCharDB.routeStop)
+R.Point(entry, far)
 assert(not R.Active(), "volver a pulsarlo lo quita")
 R.Point(entry, missing[1])
 R.Point(entry, far)
@@ -163,6 +163,72 @@ at = { follows[#follows][2] + 10, follows[#follows][3], 0, 0 }
 mock.pass(3)
 assert(not R.Active() and Trailwise.owner == nil)
 at = { -5600, -500, 0, 0 }
+
+-- Con un Trailwise que admite paradas, cada punto es una suya: puede haber varias y no se le quita la guía a nadie.
+local stops, uids, reached = {}, 0, {}
+function Trailwise:AddStop(map, north, west, opts)
+    uids = uids + 1
+    stops[uids] = { map = map, north = north, west = west, opts = opts }
+    return uids
+end
+function Trailwise:HasStop(uid) return stops[uid] ~= nil, stops[uid] ~= nil and stops[uid].guided end
+function Trailwise:RemoveStop(uid, arrived) stops[uid], reached[uid] = nil, arrived or false end
+local function count() local n = 0 for _ in pairs(stops) do n = n + 1 end return n end
+missing = P.Missing(entry)
+local near
+near, far = missing[1], missing[2]
+Trailwise.owner = "route"
+assert(R.Point(entry, near) and R.Point(entry, far) and R.Point(dungeon, P.Door(dungeon)) and count() == 3)
+assert(Trailwise.owner == "route" and not LaurelsCharDB.route)
+assert(stops[1].opts.title == near.name and stops[1].opts.detail == (A.Text(entry)) and stops[1].opts.icon == (entry[5] or 134400)
+    and stops[1].opts.from == "Laurels" and stops[1].north == near.place[4])
+assert(R.Points(entry, near) and R.Points(entry, far) and R.Active(entry) and R.Covers(entry, far.place[2]))
+assert(R.State(entry) == "go" and R.State(dungeon) == "stop", "con puntos sueltos, la ficha sigue ofreciendo la ruta entera")
+mock.pass(3)
+assert(count() == 3)
+-- Quitarla en Trailwise la quita aquí, y pulsarla otra vez la quita allí.
+stops[1] = nil
+mock.pass(3)
+assert(not R.Points(entry, near) and R.Points(entry, far))
+R.Toggle(dungeon)
+assert(count() == 1 and R.State(dungeon) == "door" and reached[3] == false)
+-- La mazmorra, al llegar.
+R.Toggle(dungeon)
+at = { P.Door(dungeon).place[4] + 10, P.Door(dungeon).place[5], 0, 0 }
+mock.pass(3)
+assert(reached[4] == true and count() == 1)
+-- Allí sin que se descubra, se da por vista pasado un rato.
+at = { far.place[4] + 5, far.place[5], 0, 0 }
+mock.pass(10)
+assert(count() == 1)
+mock.pass(12)
+assert(count() == 0 and reached[2] == true and not R.Active() and not next(LaurelsCharDB.marks))
+at = { -5600, -500, 0, 0 }
+-- Descubierta.
+R.Point(entry, near)
+discovered[near.name == NS.Read.Zone(627).rows[1].label and 1 or 2] = true
+mock.pass(3)
+assert(count() == 0 and not R.Active())
+discovered = {}
+NS.Read.Begin()
+-- La ruta entera sustituye a los puntos de su logro, y un punto nuevo la termina.
+R.Point(entry, far)
+R.Toggle(entry)
+assert(count() == 0 and Trailwise.owner == "laurels" and R.State(entry) == "stop" and Trailwise.tail[1].title)
+R.Point(entry, far)
+assert(count() == 1 and Trailwise.owner == nil and R.State(entry) == "go")
+R.Stop()
+assert(count() == 0 and not R.Active())
+-- Lo guardado vuelve al entrar, también el punto de una versión anterior; lo que ya no falta se olvida.
+LaurelsCharDB.marks = { [entry[1] .. "|" .. near.place[2]] = true, [entry[1] .. "|999999"] = true,
+    [dungeon[1] .. "|" .. P.Door(dungeon).place[2]] = true }
+LaurelsCharDB.route, LaurelsCharDB.routeStop = entry[1], far.place[2]
+mock.event("PLAYER_ENTERING_WORLD")
+mock.pass(5)
+assert(count() == 3 and R.Points(entry, near) and R.Points(entry, far) and R.State(dungeon) == "stop" and not LaurelsCharDB.route)
+assert(not LaurelsCharDB.marks[entry[1] .. "|999999"])
+R.Stop()
+assert(count() == 0 and not next(LaurelsCharDB.marks))
 
 -- Sin Trailwise se usa la marca del mapa del juego, y solo se quita si sigue siendo la nuestra.
 Trailwise = nil

@@ -18,7 +18,7 @@ Get it from CurseForge, or copy the `Laurels` folder from the latest [release](h
 - **No legacy yet:** click the minimap button to open the same pages in their own window.
 - Pick a category on the left, search by name, or show only the earned or the incomplete ones. Click an achievement to see what is left.
 - A toast appears when you earn one; click it to open that achievement.
-- **Go to what is missing:** open an exploration achievement and click an area with the pin, or click **Go** on a dungeon one. It is marked on the game map; with Trailwise, you are guided along the way. Click again to remove it.
+- **Go to what is missing:** open an exploration achievement and click an area with the pin, or click **Go** on a dungeon one. It is marked on the game map; with Trailwise, it becomes one more stop of its route and you can mark several. Click again to remove it.
 - **Exploration route (optional):** with [Trailwise](https://campfire.techmarc.es/trailwise) installed, pending exploration achievements have a **Route** button that guides you through the areas you are missing. Without it, everything else works the same.
 
 ## What counts, and since when
