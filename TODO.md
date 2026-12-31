@@ -3,7 +3,6 @@
 ## Con la 0.1.0
 
 - [ ] Comprobar en el juego lo que falta de `docs/COMPROBACIONES.md`, con LuaGuard activo.
-- [ ] Pegar en CurseForge el texto entero de `LICENSE` (ahora hay un enlace).
 
 ## Para siguientes versiones
 
